@@ -3735,12 +3735,27 @@ extern volatile PMD2BITS PMD2bits __attribute__((__sfr__));
   asm volatile ("disi #0x3FFF"); \
   SRbits.IPL = ipl;              \
   DISICNT = DISI_save; } (void) 0;
-
+/*
 #define SET_AND_SAVE_CPU_IPL(save_to, ipl) { \
   save_to = SRbits.IPL; \
   SET_CPU_IPL(ipl); } (void) 0;
 
 #define RESTORE_CPU_IPL(saved_to) SET_CPU_IPL(saved_to)
+*/
+/* P0-2: EEPROMÐ´Èë°²È«ºê ¡ª ±£´æ/»Ö¸´IPL + DISIÖÐ¶ÏÆÁ±Î */
+#define SET_AND_SAVE_CPU_IPL(save_to, ipl)  \
+	do {                                     \
+		save_to = SR & 0x07;                 \
+		SET_CPU_IPL(ipl);                    \
+		DISICNT = 0;                         \
+		__builtin_disi(8);                   \
+	} while(0)
+
+#define RESTORE_CPU_IPL(saved)               \
+	do {                                     \
+		DISICNT = 0;                         \
+		SET_CPU_IPL(saved);                  \
+	} while(0)
 
 #endif
 

@@ -102,7 +102,7 @@ unsigned int Dsp_State_Start=0;
 
 
 _FOSC(CSW_FSCM_OFF & XT_PLL8);
-_FWDT(WDT_OFF);
+_FWDT(WDT_ON & WDTPSA_512);
 _FBS(NO_BOOT_RAM);
 _FSS(NO_SEC_RAM);
 //_FGS(HIGH_PROT);

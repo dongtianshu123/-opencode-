@@ -588,12 +588,13 @@ void EEWrFaultLastTime()
 {
 	if(MainParams.FaultLastTime != Fault.Byte)
 	{
-		SET_CPU_IPL(7);	
+        unsigned int savedIPL;
+		SET_AND_SAVE_CPU_IPL(savedIPL, 7);	
 		EEPROMADDR = 0xFC00 + 2*30;
 		EraseEE(__builtin_tblpage(&EPConfigS[0]),EEPROMADDR, WORD);
 		WriteEE(&Fault.Byte,__builtin_tblpage(&EPConfigS[0]),EEPROMADDR, WORD);
 		MainParams.FaultLastTime = Fault.Byte;
-		SET_CPU_IPL(3);	
+		RESTORE_CPU_IPL(savedIPL);	
 	}
 }
 /*
@@ -604,12 +605,13 @@ void EEWrLastStartTime()
 {
 	if(MainParams.LastStartTime != StartParams.StartTime1s)
 	{
-		SET_CPU_IPL(7);	
+        unsigned int savedIPL;
+		SET_AND_SAVE_CPU_IPL(savedIPL, 7);	
 		EEPROMADDR = 0xFC00 + 2*31;
 		EraseEE(__builtin_tblpage(&EPConfigS[0]),EEPROMADDR, WORD);
 		WriteEE(&StartParams.StartTime1s,__builtin_tblpage(&EPConfigS[0]),EEPROMADDR, WORD);
 		MainParams.LastStartTime = StartParams.StartTime1s;
-		SET_CPU_IPL(3);	
+		RESTORE_CPU_IPL(savedIPL);
 	}
 }
 

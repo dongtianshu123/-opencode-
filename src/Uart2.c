@@ -254,7 +254,8 @@ void Uart2TxSetSuccess4()   //读参数4成功报文  200421
 void EEWriteApp()
 {	
 	unsigned int i = 0;
-	SET_CPU_IPL(7);	
+	unsigned int savedIPL;
+	SET_AND_SAVE_CPU_IPL(savedIPL, 7);
     IEC0bits.ADIE = 0;
 	for(i = 0; i < 14; i ++)
     {
@@ -263,14 +264,15 @@ void EEWriteApp()
 		WriteEE(&U2TxRx.RxData16Bits[i],__builtin_tblpage(&EPConfigS[0]),EEPROMADDR, WORD);
 	}
 	
-	SET_CPU_IPL(3);	
+	RESTORE_CPU_IPL(savedIPL);	
    IEC0bits.ADIE = 1;
 }	
 
 void EEWriteApp2()
 {	
 	unsigned int i = 0;
-	SET_CPU_IPL(7);	
+	unsigned int savedIPL;
+	SET_AND_SAVE_CPU_IPL(savedIPL, 7);
 IEC0bits.ADIE = 0;
 	for(i = 0; i < 30; i ++)
     {
@@ -279,14 +281,15 @@ IEC0bits.ADIE = 0;
 		WriteEE(&U2TxRx.RxData16Bits[i],__builtin_tblpage(&EPConfigS[0]),EEPROMADDR, WORD);
 	}
 	
-	SET_CPU_IPL(3);	
+	RESTORE_CPU_IPL(savedIPL);
 IEC0bits.ADIE = 1;
 }	
 
 void EEWriteApp3()
 {	
 	unsigned int i = 0,j=0;
-	SET_CPU_IPL(7);
+	unsigned int savedIPL;
+	SET_AND_SAVE_CPU_IPL(savedIPL, 7);
 IEC0bits.ADIE = 0;	
 	for(i = 32; i < 62; i ++)
     {
@@ -296,14 +299,15 @@ IEC0bits.ADIE = 0;
         j++;
 	}
 	
-	SET_CPU_IPL(3);	
+	RESTORE_CPU_IPL(savedIPL);
 IEC0bits.ADIE = 1;
 }
 
 void EEWriteApp4()
 {	
 	unsigned int i = 0,j=0;
-	SET_CPU_IPL(7);
+	unsigned int savedIPL;
+	SET_AND_SAVE_CPU_IPL(savedIPL, 7);
 IEC0bits.ADIE = 0;	
 	for(i = 62; i < 92; i ++)
     {
@@ -313,7 +317,7 @@ IEC0bits.ADIE = 0;
         j++;
 	}
 	
-	SET_CPU_IPL(3);	
+	RESTORE_CPU_IPL(savedIPL);
 IEC0bits.ADIE = 1;
 }
 /*
