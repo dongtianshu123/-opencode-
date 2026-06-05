@@ -73,7 +73,7 @@
 #define		FEEDBACK_C			PORTDbits.RD4
 
 //************** ∞Ê±æ–≈œ¢ **************
-#define Version  2012
+#define Version  2013
 
 #endif
 
