@@ -248,8 +248,7 @@ void RelayFlow(void)
 {                  //等待
    	if(step11==0 && Input.Ready && (ProtectParams.faultflag==0) && (StartOFTOK==1)&&(Functionswitch.FBstart==0))
 				{
-					if((MainParams.Temperature < ProtectParams.Temperature)|| (Functionswitch.TDetection==0))
-					{
+
 						SysStatus = READY;
                          step11=1;
 						OUTPUT_READY = 1;
@@ -259,7 +258,7 @@ void RelayFlow(void)
                         OUTPUT_EXTERN_ALARM	 = 0;
                         ProtectParams.phase=0; //相序检测清0
 
-					}	
+						
 				 }
 
    else if(step11==1)   //备妥
@@ -271,13 +270,7 @@ void RelayFlow(void)
 					OUTPUT_READY = 0;
 					OUTPUT_EXTERN_READY = 0;	
 				}
-				if(MainParams.Temperature > ProtectParams.Temperature && Functionswitch.TDetection==1)
-				{
-					SysStatus = WAIT;
-                    step11=0;
-					OUTPUT_READY = 0;
-					OUTPUT_EXTERN_READY = 0;
-				}
+
                 if(Functionswitch.FBstart==1)
                 {	SysStatus = WAIT;
                     step11=0;

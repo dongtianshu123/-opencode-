@@ -258,6 +258,7 @@ typedef struct{
     unsigned long Data;
     unsigned int OutData;
     unsigned int LoopData;
+    unsigned int LoopData_slow;
  	unsigned int MaxLoopData;
     unsigned long StartTimeCount;
     unsigned int AdjustData;

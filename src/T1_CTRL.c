@@ -176,18 +176,18 @@ void SoftStart(void)//1ms执行周期
 			{
 				if(MainParams.Ia < ProtectParams.FastCurrent)//Ib小于0.8倍的限流定制时
 				{
-						StartParams.Data = StartParams.Data - (StartParams.LoopData*StartParams.K1);
+						StartParams.Data = StartParams.Data - (StartParams.LoopData_slow*StartParams.K1);
 	
 						
 				}
 				else if(MainParams.Ia < ProtectParams.FastCurrent1)//Ib小于0.9倍的限流定制时
 				{
-						StartParams.Data = StartParams.Data - (StartParams.LoopData*StartParams.K2);
+						StartParams.Data = StartParams.Data - (StartParams.LoopData_slow*StartParams.K2);
 				}
 
 				else
 				{
-					StartParams.Data = StartParams.Data - (StartParams.LoopData/StartParams.K3);//Ib大于0.9倍限流定值时，步长除2
+					StartParams.Data = StartParams.Data - (StartParams.LoopData_slow/StartParams.K3);//Ib大于0.9倍限流定值时，步长除2
 				}
 	
 											
@@ -199,7 +199,7 @@ void SoftStart(void)//1ms执行周期
               }
                 
               else{
-               StartParams.Data = StartParams.Data - (StartParams.LoopData/StartParams.K4);
+               StartParams.Data = StartParams.Data - (StartParams.LoopData_slow/StartParams.K4);
                 }
             }//Ib大于等于限流定值时，步长缩小4倍除4
 		
