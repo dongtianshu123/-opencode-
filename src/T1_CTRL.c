@@ -288,19 +288,51 @@ void SoftStart(void)//1ms执行周期
 
     }
 	else if(StartParams.ControlMode == 4)
-		{
-			
-			StartParams.Data=StartParams.Data_remote;
-			
-			if(StartParams.Data < StartParams.Ugmin)
-			{
-				StartParams.Data = StartParams.Ugmin;
-			
-			}
+	 {
+          // 目标值：Modbus写入的Data（经Ugmin限幅）
+         if(StartParams.Data < StartParams.Ugmin)
+         {
+           StartParams.Data = StartParams.Ugmin;
+         }
+         unsigned long target_upper = StartParams.Data_remote+StartParams.LoopData;
+         unsigned long target_lower = StartParams.Data_remote-StartParams.LoopData;
 
+         if(StartParams.FirstReachFlag == 0)
+         {
+
+            if(StartParams.Data>target_lower  && StartParams.Data<target_upper)
+              {
+                   StartParams.Data = StartParams.Data_remote;
+                   StartParams.FirstReachFlag = 1;  // 首次到位，之后不再渐变
+              }
+            else
+              {
+                              // === 首次启动：LoopData步进渐变 ===
+                   if( StartParams.Data < StartParams.Data_remote)
+                    {
+                      StartParams.Data += StartParams.LoopData;
+                     }
+                  else if(StartParams.Data > StartParams.Data_remote)
+                     {
+                      StartParams.Data -= StartParams.LoopData;
+                     }
+                  else
+                    {
+
+                    }
+
+              }
+
+         }
+        else
+          {
+           // === 首次到位后：直接跟随目标值，跳变 ===
+            StartParams.Data=StartParams.Data_remote;
+          }			
+				
 				
 			StartParams.OutData = StartParams.Data >> 10;
-		}
+	  }
 
 
 

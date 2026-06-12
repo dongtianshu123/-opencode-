@@ -342,6 +342,8 @@ unsigned int K8_relay;
 unsigned int start_class;
 unsigned int run_class;
 
+unsigned int FirstReachFlag;
+
 }tStartParams;
 
 

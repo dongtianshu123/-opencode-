@@ -127,6 +127,7 @@ else
     overInCnt1=0;
     unbalanceICnt1=0;
     noPowerCnt1=0;
+    StartParams.FirstReachFlag = 0;
 		
 }
 void StopFlow(void)
@@ -305,6 +306,7 @@ void RelayFlow(void)
                 AdcParams.acos_max=0;
 	            AdcParams.Imax=0;
                 AdcParams.Laststarttime=0;
+                
 				}
             }
   else  if (step11==2)   //Æð¶¯ÑÓÊ±
