@@ -26,7 +26,7 @@ extern unsigned int PULSEWidth1;
 extern unsigned int pwturnflag;
 
 unsigned int step11=0; //�𶯲���
-unsigned int step12=0; //���з�����ⲽ��
+unsigned int step12=0; //���з�����ⲽ��?
 
 unsigned int normalstopCnt;
 
@@ -250,10 +250,10 @@ void RelayFlow(void)
 
     /*
      * 故障处理提前至函数顶部，并用 return 提前退出：
-     * - 故障具有最高优先级，一旦发生应立即停止一切正常流程
-     * - 使用 if(step11 != 7) 防止每周期重复执行 StopFlow() 和 EEPROM 擦写
-     * - 旧代码将故障处理放在函数末尾，导致故障周期内仍执行部分正常流程
-     * - RunOpenPulse() 必须在 return 前调用：RequestRunOpenPulse() 只设标志位，
+     * - 故障具有最高优先级，一旦发生应立即停止一切正常流�?
+     * - 使用 if(step11 != 7) 防止每周期重复执�?StopFlow() �?EEPROM 擦写
+     * - 旧代码将故障处理放在函数末尾，导致故障周期内仍执行部分正常流�?
+     * - RunOpenPulse() 必须�?return 前调用：RequestRunOpenPulse() 只设标志位，
      *   RunOpenPulse() 才是真正执行分闸脉冲时序的函数，缺少会导致故障时接触器无法断开
      */
     if(Fault.Byte != 0)
@@ -279,6 +279,20 @@ void RelayFlow(void)
             SysStatus = WAIT;
             step11 = 7;
         }
+       else
+        {
+   	        if (Uart2.commandreset==1)
+              {ProtectParams.faultflag=0;
+               Relay.Sco=1;
+               Fault.Byte=0;
+               Uart2.commandreset=0;
+               OUTPUT_ALARM=0;
+               OUTPUT_EXTERN_TRIP=0;
+               OUTPUT_EXTERN_ALARM = 0;
+               OUTPUT_RUN_OFF =0;
+               step11=0;
+              }
+       }
         RunOpenPulse(); // 必须在return前执行：完成分闸脉冲时序，确保故障时接触器可靠断开
         return;
     }
@@ -384,7 +398,7 @@ void RelayFlow(void)
 		        StartState.PulseF = 1;
                 
                 StartState.stopflag=0;               
-                 ProtectParams.intevalmin=MainParams.SaveParams[18];//���𶯹�Ƶʱ��д���𶯼����������ʱ
+                 ProtectParams.intevalmin=MainParams.SaveParams[18];//���𶯹�Ƶʱ��д���𶯼�����������?
 
                  ProtectParams.intevalsec=0;
                  StartOFTOK=0;
@@ -419,7 +433,7 @@ void RelayFlow(void)
    {
 		   StartState.PulseF = 1;
                 StartState.stopflag=0;               
-                 ProtectParams.intevalmin=MainParams.SaveParams[18];//���𶯹�Ƶʱ��д���𶯼����������ʱ
+                 ProtectParams.intevalmin=MainParams.SaveParams[18];//���𶯹�Ƶʱ��д���𶯼�����������?
                  ProtectParams.intevalsec=0;
                  StartOFTOK=0;
 
@@ -481,11 +495,11 @@ else if (step11==13)
   	       if(Input.RunCheck==0 && step12 ==0)
 			{step12=1;}
              /*
-              * 运行切入条件增强：在原有 RunCheck 基础上增加三重安全校验
+              * 运行切入条件增强：在原有 RunCheck 基础上增加三重安全校�?
               * - Fault.Byte==0      : 有故障时禁止切入运行
               * - faultflag==0       : 保护已触发时禁止切入运行
               * - !Input.Stop        : 有停止信号时禁止切入运行
-              * 旧代码仅检查 RunCheck==1，存在故障态误入运行的风险
+              * 旧代码仅检�?RunCheck==1，存在故障态误入运行的风险
               */
              if ((Input.RunCheck==1)&&(Functionswitch.Runcheckswitch==1)&&(Fault.Byte==0)&&(ProtectParams.faultflag==0)&&(!Input.Stop) && step12 ==1)
                   {
@@ -503,8 +517,8 @@ else if (step11==13)
 
                   }
             /*
-             * 起动中切入运行条件增强：与 step12==1 路径使用相同的安全校验
-             * 增加 Fault.Byte/faultflag/!Stop 三重检查，防止故障态误入运行
+             * 起动中切入运行条件增强：�?step12==1 路径使用相同的安全校�?
+             * 增加 Fault.Byte/faultflag/!Stop 三重检查，防止故障态误入运�?
              */
             if ((Input.RunCheck==1)&&(Functionswitch.Runcheckswitch==1)&&(Fault.Byte==0)&&(ProtectParams.faultflag==0)&&(!Input.Stop) && step11 <=3)
             {
@@ -521,11 +535,11 @@ else if (step11==13)
 /*******************停止逻辑************************************/
     /*
      * 停止逻辑分为三个分支，按优先级排列：
-     * 1. 运行中 + 配置软停时间 → 走软停流程 (step11=10)
-     * 2. 起动中 + 配置软停时间 → 保存当前值后再进入软停 (step11=17)
-     * 3. 未配置软停时间(StopTime==0) → 直接进入立即停机分支 (step11=5)
+     * 1. 运行�?+ 配置软停时间 �?走软停流�?(step11=10)
+     * 2. 起动�?+ 配置软停时间 �?保存当前值后再进入软�?(step11=17)
+     * 3. 未配置软停时�?StopTime==0) �?直接进入立即停机分支 (step11=5)
      */
- if (Input.Stop==1 && step11==4 && StartParams.StopTime!=0) // 运行中且配置了软停时间：走软停流程
+ if (Input.Stop==1 && step11==4 && StartParams.StopTime!=0) // 运行中且配置了软停时间：走软停流�?
     {           step3=0;
                 
                 StartParams.StartTimeCount=0;
