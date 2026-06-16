@@ -1,5 +1,5 @@
                                                       #include <p30F5011.h>
-#include "variable.h"	//ϵͳȫ�ֱ����������ֲ������ڶ�Ӧ�ļ�������
+#include "variable.h"	//ϵͳȫ�ֱ����������ֲ������ڶ�Ӧ�ļ�������
 #include "UserParams.h"
 
 #define START_DELAY_CNT 100
@@ -25,8 +25,8 @@ extern unsigned int PULSEWidth;
 extern unsigned int PULSEWidth1;
 extern unsigned int pwturnflag;
 
-unsigned int step11=0; //�𶯲���
-unsigned int step12=0; //���з�����ⲽ��
+unsigned int step11=0; //�𶯲���
+unsigned int step12=0; //���з�����ⲽ��
 
 unsigned int normalstopCnt;
 
@@ -244,9 +244,45 @@ void NormalStop(void)
 
 
 
-/***********************************���߼�*****************************************/
+/***********************************���߼�*****************************************/
 void RelayFlow(void)
-{                  //�ȴ�
+{                  //�ȴ�
+
+    /*
+     * 故障处理提前至函数顶部，并用 return 提前退出：
+     * - 故障具有最高优先级，一旦发生应立即停止一切正常流程
+     * - 使用 if(step11 != 7) 防止每周期重复执行 StopFlow() 和 EEPROM 擦写
+     * - 旧代码将故障处理放在函数末尾，导致故障周期内仍执行部分正常流程
+     * - RunOpenPulse() 必须在 return 前调用：RequestRunOpenPulse() 只设标志位，
+     *   RunOpenPulse() 才是真正执行分闸脉冲时序的函数，缺少会导致故障时接触器无法断开
+     */
+    if(Fault.Byte != 0)
+    {
+        if(step11 != 7)
+        {
+            RequestRunOpenPulse();
+            StopFlow();
+            OUTPUT_READY = 0;
+            OUTPUT_EXTERN_READY = 0;
+            OUTPUT_ALARM = 1;
+            OUTPUT_EXTERN_ALARM = 1;
+            Relay.Sco = 1;
+            Relay.Scc = 0;
+            if(OUTPUT_RUN_ON == 0)
+            {
+                OUTPUT_EXTERN_TRIP = 1;
+            }
+            EEWrFaultLastTime();
+            StartParams.StartTime1s = 0;
+            EEWrLastStartTime();
+            ProtectParams.faultflag = 1;
+            SysStatus = WAIT;
+            step11 = 7;
+        }
+        RunOpenPulse(); // 必须在return前执行：完成分闸脉冲时序，确保故障时接触器可靠断开
+        return;
+    }
+
    	if(step11==0 && Input.Ready && (ProtectParams.faultflag==0) && (StartOFTOK==1)&&(Functionswitch.FBstart==0))
 				{
 
@@ -257,12 +293,12 @@ void RelayFlow(void)
                         OUTPUT_ALARM=0;
                         OUTPUT_EXTERN_TRIP=0;
                         OUTPUT_EXTERN_ALARM	 = 0;
-                        ProtectParams.phase=0; //��������0
+                        ProtectParams.phase=0; //��������0
 
 						
 				 }
 
-   else if(step11==1)   //����
+   else if(step11==1)   //����
             {
                 if(!Input.Ready)
 				{
@@ -283,7 +319,7 @@ void RelayFlow(void)
 				if(Input.Start)
 				{   
                     if(Functionswitch.Contactor==1)
-                    {Relay.Scc=1;} //�𶯽Ӵ����պ�����
+                    {Relay.Scc=1;} //�𶯽Ӵ����պ�����
 					SysStatus = START_DELAY;
                     feedBackACnt = 0;
 		            feedBackBCnt = 0;
@@ -309,7 +345,7 @@ void RelayFlow(void)
                 
 				}
             }
-  else  if (step11==2)   //����ʱ
+  else  if (step11==2)   //����ʱ
       {	         
         startDelayCnt++;
 		if(startDelayCnt > START_DELAY_CNT )
@@ -343,12 +379,12 @@ void RelayFlow(void)
       
 
                    } 
-   else if (step11==3) //��
+   else if (step11==3) //��
       {
 		        StartState.PulseF = 1;
                 
                 StartState.stopflag=0;               
-                 ProtectParams.intevalmin=MainParams.SaveParams[18];//���𶯹�Ƶʱ��д���𶯼����������ʱ
+                 ProtectParams.intevalmin=MainParams.SaveParams[18];//���𶯹�Ƶʱ��д���𶯼����������ʱ
 
                  ProtectParams.intevalsec=0;
                  StartOFTOK=0;
@@ -358,12 +394,12 @@ void RelayFlow(void)
 
 
       }
-   else if (step11==5) //����ͣ��
+   else if (step11==5) //����ͣ��
        {NormalStop();
    
        }
 
-  else if (step11==7)  //����
+  else if (step11==7)  //����
      {
    	   if (Uart2.commandreset==1)
          {ProtectParams.faultflag=0;
@@ -379,25 +415,25 @@ void RelayFlow(void)
 
 
      }
- else if (step11==8)  //ͻ��
+ else if (step11==8)  //ͻ��
    {
 		   StartState.PulseF = 1;
                 StartState.stopflag=0;               
-                 ProtectParams.intevalmin=MainParams.SaveParams[18];//���𶯹�Ƶʱ��д���𶯼����������ʱ
+                 ProtectParams.intevalmin=MainParams.SaveParams[18];//���𶯹�Ƶʱ��д���𶯼����������ʱ
                  ProtectParams.intevalsec=0;
                  StartOFTOK=0;
 
-        StartParams.Data =((8000 - MainParams.SaveParams[0])*(100-StartParams.StepVoltage)/100+StartParams.Ugmin);//װ��ͻ����ѹ
+        StartParams.Data =((8000 - MainParams.SaveParams[0])*(100-StartParams.StepVoltage)/100+StartParams.Ugmin);//װ��ͻ����ѹ
 	 StartParams.OutData = StartParams.Data >> 10;
 
-           if(StartParams.StartTimeCount>(StartParams.StepDelay*10))//2s��ͨ�ǻص���ʼ��ѹ
+           if(StartParams.StartTimeCount>(StartParams.StepDelay*10))//2s��ͨ�ǻص���ʼ��ѹ
              {step11=3;
               StartParams.Data = StartParams.BeginVoltage;
              }
 
    }
  
-  else if (step11==10)  // ȷ����ͣ
+  else if (step11==10)  // ȷ����ͣ
     {
         OUTPUT_START = 1;
 		//OUTPUT_TRIGGER = 1;
@@ -412,7 +448,7 @@ void RelayFlow(void)
                    step11=11;
              }
    }
- else if (step11==11) //���뵼ͨ�Ǽ�С�߼��������߼�1msɨ������   SoftStop1Ms()
+ else if (step11==11) //���뵼ͨ�Ǽ�С�߼��������߼�1msɨ������   SoftStop1Ms()
    {  step11=12;
    } 
 else if (step11==17)
@@ -441,10 +477,17 @@ else if (step11==13)
 
   else {}
 
-/******************�����߼�***********************************/
+/******************�����߼�***********************************/
   	       if(Input.RunCheck==0 && step12 ==0)
 			{step12=1;}
-             if (Input.RunCheck==1 && step12 ==1)
+             /*
+              * 运行切入条件增强：在原有 RunCheck 基础上增加三重安全校验
+              * - Fault.Byte==0      : 有故障时禁止切入运行
+              * - faultflag==0       : 保护已触发时禁止切入运行
+              * - !Input.Stop        : 有停止信号时禁止切入运行
+              * 旧代码仅检查 RunCheck==1，存在故障态误入运行的风险
+              */
+             if ((Input.RunCheck==1)&&(Functionswitch.Runcheckswitch==1)&&(Fault.Byte==0)&&(ProtectParams.faultflag==0)&&(!Input.Stop) && step12 ==1)
                   {
                 step12=2;
 				SysStatus = RUN;
@@ -459,7 +502,11 @@ else if (step11==13)
                     
 
                   }
-            if ((Input.RunCheck==1)&&(Functionswitch.Runcheckswitch==1) && step11 <=3)
+            /*
+             * 起动中切入运行条件增强：与 step12==1 路径使用相同的安全校验
+             * 增加 Fault.Byte/faultflag/!Stop 三重检查，防止故障态误入运行
+             */
+            if ((Input.RunCheck==1)&&(Functionswitch.Runcheckswitch==1)&&(Fault.Byte==0)&&(ProtectParams.faultflag==0)&&(!Input.Stop) && step11 <=3)
             {
 				SysStatus = RUN;
                 step11=4;
@@ -471,9 +518,14 @@ else if (step11==13)
             else
              {}
 
-/*******************ͣ���߼�************************************/
-           
- if (Input.Stop==1 && step11==4 && StartParams.StopTime!=0) //��ͣ
+/*******************停止逻辑************************************/
+    /*
+     * 停止逻辑分为三个分支，按优先级排列：
+     * 1. 运行中 + 配置软停时间 → 走软停流程 (step11=10)
+     * 2. 起动中 + 配置软停时间 → 保存当前值后再进入软停 (step11=17)
+     * 3. 未配置软停时间(StopTime==0) → 直接进入立即停机分支 (step11=5)
+     */
+ if (Input.Stop==1 && step11==4 && StartParams.StopTime!=0) // 运行中且配置了软停时间：走软停流程
     {           step3=0;
                 
                 StartParams.StartTimeCount=0;
@@ -484,7 +536,7 @@ else if (step11==13)
            OUTPUT_READY = 0;
 		   OUTPUT_EXTERN_READY = 0;
     }
-else if (Input.Stop==1 && step11>=2 && step11<=3 && StartParams.StopTime!=0)
+else if (Input.Stop==1 && step11>=2 && step11<=3 && StartParams.StopTime!=0) // 起动中且配置了软停时间：先保存当前值再进入软停
     {
               
               step11=17;  
@@ -493,7 +545,7 @@ else if (Input.Stop==1 && step11>=2 && step11<=3 && StartParams.StopTime!=0)
           StartParams.Datastore=StartParams.Data;
           
    }
-else if  (Input.Stop==1 &&  StartParams.StopTime==0 && step11 >=2 && step11 <=4) //����ͣ��
+else if  (Input.Stop==1 &&  StartParams.StopTime==0 && step11 >=2 && step11 <=4) // 未配置软停时间：直接进入立即停机分支
     {
             RequestRunOpenPulse();
             step11=5;   
@@ -510,28 +562,7 @@ else if  (Input.Stop==1 &&  StartParams.StopTime==0 && step11 >=2 && step11 <=4)
 
 
 
-/******************�����߼�***********************************/
-  if (Fault.Byte !=0  ) //���ϴ���
-     {
-                RequestRunOpenPulse();
-      		    StopFlow();             //???
-				OUTPUT_READY = 0;
-				OUTPUT_EXTERN_READY = 0;
-				OUTPUT_ALARM = 1;
-				OUTPUT_EXTERN_ALARM	 = 1;
-                Relay.Sco=1;
-                Relay.Scc=0;
-           if(OUTPUT_RUN_ON==0)
-			{OUTPUT_EXTERN_TRIP = 1;}
-				EEWrFaultLastTime(); 
-                
-				StartParams.StartTime1s = 0; 
-				EEWrLastStartTime();
-           ProtectParams.faultflag=1;     //??
-              SysStatus = WAIT;
-               step11=7;
-
-     }
+/******************�����߼�***********************************/
 
 /*************************************************************/
 
@@ -556,7 +587,7 @@ else if  (Input.Stop==1 &&  StartParams.StopTime==0 && step11 >=2 && step11 <=4)
 
     }
 
-    if((SysStatus == WAIT)||(SysStatus == READY))    //����ģʽ
+    if((SysStatus == WAIT)||(SysStatus == READY))    //����ģʽ
     {
     if ((Input.NoUse==1)||(Uart2.commandtest==1))
      {lowVoltageTest = 0xaaaa;
