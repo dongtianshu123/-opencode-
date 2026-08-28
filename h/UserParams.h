@@ -1,31 +1,31 @@
-//Ïå·®´óÁ¦¹¤Òµ¿ØÖÆ¹É·ÝÓÐÏÞ¹«Ë¾£¬¸ßÑ¹¹ÌÌ¬Æð¶¯×°ÖÃ£¬DSPIC30F5011ÏµÍ³
-//ÓÃ»§ÏµÍ³ÅäÖÃ£¬³£Êý¶¨Òå¼°ÅäÖÃÖµ UserParms.h
+//ï¿½å·®ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òµï¿½ï¿½ï¿½Æ¹É·ï¿½ï¿½ï¿½ï¿½Þ¹ï¿½Ë¾ï¿½ï¿½ï¿½ï¿½Ñ¹ï¿½ï¿½Ì¬ï¿½ï¿½×°ï¿½Ã£ï¿½DSPIC30F5011ÏµÍ³
+//ï¿½Ã»ï¿½ÏµÍ³ï¿½ï¿½ï¿½Ã£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½å¼°ï¿½ï¿½ï¿½ï¿½Öµ UserParms.h
 
 
 #ifndef UserParams_H
 #define UserParams_H
 
-//**************  Oscillator £¨¾§Õñ£© **************
-#define dFoscExt        4000000					// Íâ²¿¾§ÕñÆµÂÊ(Hz)
-#define dPLL            8						// PLL±¶Êý
-#define dTimer1         0.001					// ¶¨Ê±Æ÷1ÖÐ¶ÏÊ±¼ä(s)
+//**************  Oscillator ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ **************
+#define dFoscExt        4000000					// ï¿½â²¿ï¿½ï¿½ï¿½ï¿½Æµï¿½ï¿½(Hz)
+#define dPLL            8						// PLLï¿½ï¿½ï¿½ï¿½
+#define dTimer1         0.001					// ï¿½ï¿½Ê±ï¿½ï¿½1ï¿½Ð¶ï¿½Ê±ï¿½ï¿½(s)
 
 //*************   Derived   *****************************
-#define dFosc       	(dFoscExt*dPLL)     					// ÄÚ²¿Ê±ÖÓÆµÂÊ					
-#define dFcy        	(dFosc/4)           					// Ö¸ÁîÆµÂÊ						
-#define dTcy        	(1.0/dFcy)          					// Ö¸ÁîÖÜÆÚÊ±¼ä					
-#define dTImer1Tcy  	(int)(dTimer1*dFcy) 					// ¶¨Ê±Æ÷1¼ÆÊýÖµ
-#define dTImer2Tcy  	(int)(dFcy*8) 							// ¶¨Ê±Æ÷2ÆµÂÊÖµ
+#define dFosc       	(dFoscExt*dPLL)     					// ï¿½Ú²ï¿½Ê±ï¿½ï¿½Æµï¿½ï¿½					
+#define dFcy        	(dFosc/4)           					// Ö¸ï¿½ï¿½Æµï¿½ï¿½						
+#define dTcy        	(1.0/dFcy)          					// Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½					
+#define dTImer1Tcy  	(int)(dTimer1*dFcy) 					// ï¿½ï¿½Ê±ï¿½ï¿½1ï¿½ï¿½ï¿½ï¿½Öµ
+#define dTImer2Tcy  	(int)(dFcy*8) 							// ï¿½ï¿½Ê±ï¿½ï¿½2Æµï¿½ï¿½Öµ
 
 
-//****************** EEPROM ´æ´¢µ¥Ôª³£Êý ***********************
-#define 				WORD    		1						//EEPROM¶ÁÐ´²ÎÊý
+//****************** EEPROM ï¿½æ´¢ï¿½ï¿½Ôªï¿½ï¿½ï¿½ï¿½ ***********************
+#define 				WORD    		1						//EEPROMï¿½ï¿½Ð´ï¿½ï¿½ï¿½ï¿½
 #define 				ROW     		16
 #define 				ALL_EEPROM      0xFFFF
-#define 				ERROREE 		-1						//EEPROM¶ÁÐ´²ÎÊý±äÁ¿
+#define 				ERROREE 		-1						//EEPROMï¿½ï¿½Ð´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 
-//************** ÏµÍ³²ÎÊý¶¨±êÏµÊý **************
+//************** ÏµÍ³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ïµï¿½ï¿½ **************
 #define		dFcyTime3		(dFcy/8)
 #define		ActiveTime		0.004
 #define		ActivePWM		(ActiveTime * dFcyTime3)
@@ -33,10 +33,10 @@
 #define		UgMinTime		(0.02 * 60 / 360) 
 #define		UgMin			(UgMinTime * dFcyTime3 * 375)
 
-#define		MAXSTEP_TIME	2000  //2ÃëÖÓÄÚ
-#define		MINANGLE_TIME	2000  //ÒÑµ½×îÐ¡½Ç¶ÈºóµÄÑÓÊ±
+#define		MAXSTEP_TIME	2000  //2ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+#define		MINANGLE_TIME	2000  //ï¿½Ñµï¿½ï¿½ï¿½Ð¡ï¿½Ç¶Èºï¿½ï¿½ï¿½ï¿½Ê±
 
-//************** ÏµÍ³IO¿ØÖÆ **************
+//************** ÏµÍ³IOï¿½ï¿½ï¿½ï¿½ **************
 #define		INPUT_START			PORTDbits.RD7	
 #define		INPUT_STOP			PORTFbits.RF0
 #define		INPUT_READY			PORTFbits.RF1
@@ -72,8 +72,8 @@
 #define		FEEDBACK_B			PORTDbits.RD5
 #define		FEEDBACK_C			PORTDbits.RD4
 
-//************** °æ±¾ÐÅÏ¢ **************
-#define Version  2013
+//************** ï¿½æ±¾ï¿½ï¿½Ï¢ **************
+#define Version  2014
 
 #endif
 
