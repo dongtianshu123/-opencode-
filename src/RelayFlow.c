@@ -246,7 +246,7 @@ void NormalStop(void)
 /***********************************Æð¶¯Âß¼­*****************************************/
 void RelayFlow(void)
 {                  //µÈ´ý
-   	if(step11==0 && Input.Ready && (ProtectParams.faultflag==0) && (StartOFTOK==1)&&(Functionswitch.FBstart==0))
+    if(step11==0 && AdcZeroReady && Input.Ready && (ProtectParams.faultflag==0) && (StartOFTOK==1)&&(Functionswitch.FBstart==0))
 				{
 					if((MainParams.Temperature < ProtectParams.Temperature)|| (Functionswitch.TDetection==0))
 					{

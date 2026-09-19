@@ -1,5 +1,4 @@
-Microchip Technology Inc, vv3_25 (A) fio‰¢-(
-
+Microchip Technology Inc, vv3_25 (A) Ô
 
 Tool Name:
   c:\program files (x86)\microchip\mplabc30\v3.25\bin\bin\..\bin/pic30-coff-ld.exe
@@ -111,19 +110,19 @@ Program Memory  [Origin = 0x100, Length = 0xaf00]
 section                    address   length (PC units)   length (bytes) (dec)
 -------                    -------   -----------------   --------------------
 .text                        0x100               0x454           0x67e  (1662)
-.text                        0x554              0x53b6          0x7d91  (32145)
-.dinit                      0x590a                0x9c            0xea  (234)
-.text                       0x59a6                0x62            0x93  (147)
-.isr                        0x5a08                 0x2             0x3  (3)
+.text                        0x554              0x5450          0x7e78  (32376)
+.dinit                      0x59a4                0x9e            0xed  (237)
+.text                       0x5a42                0x62            0x93  (147)
+.isr                        0x5aa4                 0x2             0x3  (3)
 
-                     Total program memory used (bytes):         0x858f  (34191) 50%
+                     Total program memory used (bytes):         0x8679  (34425) 51%
 
 
 Data EEPROM Memory  [Origin = 0x7ffc00, Length = 0x400]
 
 section                    address   length (PC units)   length (bytes) (dec)
 -------                    -------   -----------------   --------------------
-_0334c1506a227bd0         0x7ffc00               0x100           0x100  (256)
+_0344c1506aae32cf         0x7ffc00               0x100           0x100  (256)
 
                         Total data EEPROM used (bytes):          0x100  (256) 25%
 
@@ -132,15 +131,15 @@ Data Memory  [Origin = 0x800, Length = 0x1000]
 
 section                    address      alignment gaps    total length  (dec)
 -------                    -------      --------------    -------------------
-.nbss                        0x800                   0           0xe88  (3720)
-.ndata                      0x1688                   0            0x1c  (28)
-.nbss                       0x16a4                   0            0x12  (18)
-.ndata                      0x16b6                   0             0xc  (12)
-.nbss                       0x16c2                   0             0x2  (2)
-.ndata                      0x16c4                   0             0x4  (4)
-.nbss                       0x16c8                   0             0x2  (2)
+.nbss                        0x800                   0           0xe94  (3732)
+.ndata                      0x1694                   0            0x1c  (28)
+.nbss                       0x16b0                   0            0x12  (18)
+.ndata                      0x16c2                   0             0xe  (14)
+.nbss                       0x16d0                   0             0x2  (2)
+.ndata                      0x16d2                   0             0x4  (4)
+.nbss                       0x16d6                   0             0x2  (2)
 
-                        Total data memory used (bytes):          0xeca  (3786) 92%
+                        Total data memory used (bytes):          0xed8  (3800) 92%
 
 
 Dynamic Memory Usage
@@ -148,408 +147,410 @@ Dynamic Memory Usage
 region                     address                      maximum length  (dec)
 ------                     -------                      ---------------------
 heap                             0                                   0  (0)
-stack                       0x16ca                               0x136  (310)
+stack                       0x16d8                               0x128  (296)
 
-                        Maximum dynamic memory (bytes):          0x136  (310)
+                        Maximum dynamic memory (bytes):          0x128  (296)
 
 
 External Symbols in Data Memory (by address):
 
-                    0x0800                  _Ia_im
-                    0x0802                  _Ic_im
-                    0x0804                  _ADI
-                    0x0822                  _filter_bufUab
-                    0x08ec                  _filter_bufUbc
-                    0x09b6                  _filter_bufUca
-                    0x0a80                  _filter_bufIa
-                    0x0b4a                  _filter_bufIb
-                    0x0c14                  _filter_bufIc
-                    0x0cde                  _filter_bufIn
-                    0x0da8                  _filter_bufPa
-                    0x0f3e                  _EEPROMADDR
-                    0x0f40                  _lowVoltageTest
-                    0x0f42                  _Fault
-                    0x0f44                  _Functionswitch
-                    0x0f46                  _Protectswitch
-                    0x0f48                  _Protectswitch1
-                    0x0f4a                  _MainParams
-                    0x0ff2                  _StartState
-                    0x0ff4                  _StartParams
-                    0x10c0                  _ProtectParams
-                    0x10f8                  _AdcParams
-                    0x11ae                  _zcd_mgr
-                    0x11c2                  _MB
-                    0x12cc                  _powerOnDly1
-                    0x12ce                  _lowVoltageCnt
-                    0x12d0                  _Ia_imcont
-                    0x12d2                  _Ic_imcont
-                    0x12d4                  _Uart2
-                    0x12d6                  _U2TxRx
-                    0x1474                  _SystemStatusBits
-                    0x1476                  _inputBits
-                    0x1478                  _outputBits
-                    0x147a                  _Uart232
-                    0x147c                  _Modbus_Regs
-                    0x157c                  _ulTempCalc
-                    0x1580                  _uSpan
-                    0x1584                  _OUTPUT_EXTERN_READY
-                    0x1586                  _OUTPUT_EXTERN_ALARM
-                    0x1588                  _OUTPUT_EXTERN_TRIP
-                    0x158a                  _OUTPUT_NO_USE
-                    0x158c                  _OUTPUT_EXTERN_TRIGGER
-                    0x158e                  _Input
-                    0x1590                  _inputStartCnt1
-                    0x1592                  _inputStartCnt2
-                    0x1594                  _inputStartCnt3
-                    0x1596                  _inputStartCnt4
-                    0x1598                  _inputStopCnt1
-                    0x159a                  _inputStopCnt2
-                    0x159c                  _inputStopCnt3
-                    0x159e                  _inputStopCnt4
-                    0x15a0                  _inputReadyCnt1
-                    0x15a2                  _inputReadyCnt2
-                    0x15a4                  _inputRunCheckCnt1
-                    0x15a6                  _inputRunCheckCnt2
-                    0x15a8                  _inputNoUseCnt1
-                    0x15aa                  _inputNoUseCnt2
-                    0x15ac                  _input_in6Cnt1
-                    0x15ae                  _input_in6Cnt2
-                    0x15b0                  _input_in7Cnt1
-                    0x15b2                  _input_in7Cnt2
-                    0x15b4                  _input_in8Cnt1
-                    0x15b6                  _input_in8Cnt2
-                    0x15b8                  _output_sccCnt1
-                    0x15ba                  _output_scoCnt1
-                    0x15bc                  _inputStartCnt11
-                    0x15be                  _inputStopCnt11
-                    0x15c0                  _inputReadyCnt11
-                    0x15c2                  _inputRunCheckCnt11
-                    0x15c4                  _inputNoUseCnt11
-                    0x15c6                  _outputcnt
-                    0x15c8                  _inputX1
-                    0x15ca                  _inputX2
-                    0x15cc                  _inputX3
-                    0x15ce                  _inputX4
-                    0x15d0                  _inputX5
-                    0x15d2                  _inputX6
-                    0x15d4                  _inputX7
-                    0x15d6                  _inputX8
-                    0x15d8                  _inputX9
-                    0x15da                  _outputY1
-                    0x15dc                  _outputY2
-                    0x15de                  _outputY3
-                    0x15e0                  _outputY4
-                    0x15e2                  _outputY5
-                    0x15e4                  _outputY6
-                    0x15e6                  _outputY7
-                    0x15e8                  _outputY8
-                    0x15ea                  _outputY9
-                    0x15ec                  _phasecompareError
-                    0x15ee                  _compareACnt
-                    0x15f0                  _buf
-                    0x15f2                  _poweroffcnt
-                    0x15f4                  _phaseErrCnt1
-                    0x15f6                  _phaseErrCnt2
-                    0x15f8                  _phaseErrCnt3
-                    0x15fa                  _uaCnt1
-                    0x15fc                  _ubCnt1
-                    0x15fe                  _ucCnt1
-                    0x1600                  _uaCnt3
-                    0x1602                  _ubCnt3
-                    0x1604                  _ucCnt3
-                    0x1606                  _overIaCnt1
-                    0x1608                  _overIcCnt1
-                    0x160a                  _overTCnt1
-                    0x160c                  _LowerIaCnt1
-                    0x160e                  _LowerIcCnt1
-                    0x1610                  _RoverIaCnt1
-                    0x1612                  _RoverIaCnt2
-                    0x1614                  _RoverIcCnt1
-                    0x1616                  _overInCnt1
-                    0x1618                  _unbalanceICnt1
-                    0x161a                  _noPowerCnt1
-                    0x161c                  _ATSTcnt1
-                    0x161e                  _StartOFTOK
-                    0x1620                  _phaseACnt
-                    0x1622                  _newPhaseACnt
-                    0x1624                  _oldPhaseACnt
-                    0x1626                  _Acnt
-                    0x1628                  _newState
-                    0x162a                  _oldState
-                    0x162c                  _newcompareACnt
-                    0x162e                  _oldcompareACnt
-                    0x1630                  _phasecompareOKcnt
-                    0x1632                  _phasecompareErrorcnt
-                    0x1634                  _wt1
-                    0x1638                  _Dlta_t
-                    0x163c                  _Dltat
-                    0x1642                  _zeroCrossCnt1
-                    0x1644                  _Feedback
-                    0x1646                  _feedBackACnt
-                    0x1648                  _feedBackBCnt
-                    0x164a                  _feedBackCCnt
-                    0x164c                  _actual_zero_flag
-                    0x164d                  _actual_zero_flag1
-                    0x164e                  _phaseFcnt
-                    0x1650                  _phaseRcnt
-                    0x1652                  _phaseEcnt
-                    0x1654                  _compareACnt1
-                    0x1656                  _newcompareACnt1
-                    0x1658                  _oldcompareACnt1
-                    0x165a                  _current_capture
-                    0x165c                  _interval
-                    0x165e                  _Relay
-                    0x1660                  _SysStatus
-                    0x1662                  _stopFlag
-                    0x1664                  _startDelayCnt
-                    0x1666                  _startcompare
-                    0x1668                  _stopDelayCnt
-                    0x166a                  _orderClose
-                    0x166c                  _orderCloseCnt
-                    0x166e                  _orderOpen
-                    0x1670                  _turnRunCnt
-                    0x1672                  _normalstopCnt
-                    0x1674                  _Delay2sCnt1
-                    0x1676                  _Delay2sCnt2
-                    0x1678                  _samcnt1
-                    0x167a                  _reducecnt1
-                    0x167c                  _reducecnt2
-                    0x167e                  _ulCofTemp1
-                    0x1682                  _TemporaryAdcDescend
-                    0x1684                  _pwturnflag
-                    0x1686                  _PULSEWidth1
-                    0x1688                  _stopFlowCnt
-                    0x168a                  _stopAppCnt
-                    0x168c                  _runOpenCmd
-                    0x168e                  _runOpenCnt
-                    0x1690                  _runCloseCnt
-                    0x1692                  _runfeedbackcnt
-                    0x1694                  _step11
-                    0x1696                  _step12
-                    0x1698                  _ICflag
-                    0x1699                  _ICcnt
-                    0x169a                  _step4
-                    0x169c                  _step5
-                    0x169e                  _step6
-                    0x16a0                  _step7
-                    0x16a2                  _last_capture
-                    0x16a4                  _SysTime
-                    0x16a6                  _sysTimeCnt1
-                    0x16a8                  _sysTimeCnt2
-                    0x16aa                  _sysTimeCnt3
-                    0x16ac                  _sysTimeCnt4
-                    0x16ae                  _msCnt1
-                    0x16b0                  _dlyCnt1
-                    0x16b2                  _dlyCnt2
-                    0x16b4                  _dlyCnt3
-                    0x16b6                  _step1
-                    0x16b8                  _step13
-                    0x16ba                  _step14
-                    0x16bc                  _LT
-                    0x16be                  _step2
-                    0x16c0                  _adii
-                    0x16c2                  _PULSEWidth
-                    0x16c4                  _Dsp_State_Start
-                    0x16c6                  _step3
+                    0x080c                  _Ia_im
+                    0x080e                  _Ic_im
+                    0x0810                  _ADI
+                    0x082e                  _filter_bufUab
+                    0x08f8                  _filter_bufUbc
+                    0x09c2                  _filter_bufUca
+                    0x0a8c                  _filter_bufIa
+                    0x0b56                  _filter_bufIb
+                    0x0c20                  _filter_bufIc
+                    0x0cea                  _filter_bufIn
+                    0x0db4                  _filter_bufPa
+                    0x0f4a                  _EEPROMADDR
+                    0x0f4c                  _lowVoltageTest
+                    0x0f4e                  _Fault
+                    0x0f50                  _Functionswitch
+                    0x0f52                  _Protectswitch
+                    0x0f54                  _Protectswitch1
+                    0x0f56                  _MainParams
+                    0x0ffe                  _StartState
+                    0x1000                  _StartParams
+                    0x10cc                  _ProtectParams
+                    0x1104                  _AdcParams
+                    0x11ba                  _zcd_mgr
+                    0x11ce                  _MB
+                    0x12d8                  _powerOnDly1
+                    0x12da                  _lowVoltageCnt
+                    0x12dc                  _Ia_imcont
+                    0x12de                  _Ic_imcont
+                    0x12e0                  _Uart2
+                    0x12e2                  _U2TxRx
+                    0x1480                  _SystemStatusBits
+                    0x1482                  _inputBits
+                    0x1484                  _outputBits
+                    0x1486                  _Uart232
+                    0x1488                  _Modbus_Regs
+                    0x1588                  _ulTempCalc
+                    0x158c                  _uSpan
+                    0x1590                  _OUTPUT_EXTERN_READY
+                    0x1592                  _OUTPUT_EXTERN_ALARM
+                    0x1594                  _OUTPUT_EXTERN_TRIP
+                    0x1596                  _OUTPUT_NO_USE
+                    0x1598                  _OUTPUT_EXTERN_TRIGGER
+                    0x159a                  _Input
+                    0x159c                  _inputStartCnt1
+                    0x159e                  _inputStartCnt2
+                    0x15a0                  _inputStartCnt3
+                    0x15a2                  _inputStartCnt4
+                    0x15a4                  _inputStopCnt1
+                    0x15a6                  _inputStopCnt2
+                    0x15a8                  _inputStopCnt3
+                    0x15aa                  _inputStopCnt4
+                    0x15ac                  _inputReadyCnt1
+                    0x15ae                  _inputReadyCnt2
+                    0x15b0                  _inputRunCheckCnt1
+                    0x15b2                  _inputRunCheckCnt2
+                    0x15b4                  _inputNoUseCnt1
+                    0x15b6                  _inputNoUseCnt2
+                    0x15b8                  _input_in6Cnt1
+                    0x15ba                  _input_in6Cnt2
+                    0x15bc                  _input_in7Cnt1
+                    0x15be                  _input_in7Cnt2
+                    0x15c0                  _input_in8Cnt1
+                    0x15c2                  _input_in8Cnt2
+                    0x15c4                  _output_sccCnt1
+                    0x15c6                  _output_scoCnt1
+                    0x15c8                  _inputStartCnt11
+                    0x15ca                  _inputStopCnt11
+                    0x15cc                  _inputReadyCnt11
+                    0x15ce                  _inputRunCheckCnt11
+                    0x15d0                  _inputNoUseCnt11
+                    0x15d2                  _outputcnt
+                    0x15d4                  _inputX1
+                    0x15d6                  _inputX2
+                    0x15d8                  _inputX3
+                    0x15da                  _inputX4
+                    0x15dc                  _inputX5
+                    0x15de                  _inputX6
+                    0x15e0                  _inputX7
+                    0x15e2                  _inputX8
+                    0x15e4                  _inputX9
+                    0x15e6                  _outputY1
+                    0x15e8                  _outputY2
+                    0x15ea                  _outputY3
+                    0x15ec                  _outputY4
+                    0x15ee                  _outputY5
+                    0x15f0                  _outputY6
+                    0x15f2                  _outputY7
+                    0x15f4                  _outputY8
+                    0x15f6                  _outputY9
+                    0x15f8                  _phasecompareError
+                    0x15fa                  _compareACnt
+                    0x15fc                  _buf
+                    0x15fe                  _poweroffcnt
+                    0x1600                  _phaseErrCnt1
+                    0x1602                  _phaseErrCnt2
+                    0x1604                  _phaseErrCnt3
+                    0x1606                  _uaCnt1
+                    0x1608                  _ubCnt1
+                    0x160a                  _ucCnt1
+                    0x160c                  _uaCnt3
+                    0x160e                  _ubCnt3
+                    0x1610                  _ucCnt3
+                    0x1612                  _overIaCnt1
+                    0x1614                  _overIcCnt1
+                    0x1616                  _overTCnt1
+                    0x1618                  _LowerIaCnt1
+                    0x161a                  _LowerIcCnt1
+                    0x161c                  _RoverIaCnt1
+                    0x161e                  _RoverIaCnt2
+                    0x1620                  _RoverIcCnt1
+                    0x1622                  _overInCnt1
+                    0x1624                  _unbalanceICnt1
+                    0x1626                  _noPowerCnt1
+                    0x1628                  _ATSTcnt1
+                    0x162a                  _StartOFTOK
+                    0x162c                  _phaseACnt
+                    0x162e                  _newPhaseACnt
+                    0x1630                  _oldPhaseACnt
+                    0x1632                  _Acnt
+                    0x1634                  _newState
+                    0x1636                  _oldState
+                    0x1638                  _newcompareACnt
+                    0x163a                  _oldcompareACnt
+                    0x163c                  _phasecompareOKcnt
+                    0x163e                  _phasecompareErrorcnt
+                    0x1640                  _wt1
+                    0x1644                  _Dlta_t
+                    0x1648                  _Dltat
+                    0x164e                  _zeroCrossCnt1
+                    0x1650                  _Feedback
+                    0x1652                  _feedBackACnt
+                    0x1654                  _feedBackBCnt
+                    0x1656                  _feedBackCCnt
+                    0x1658                  _actual_zero_flag
+                    0x1659                  _actual_zero_flag1
+                    0x165a                  _phaseFcnt
+                    0x165c                  _phaseRcnt
+                    0x165e                  _phaseEcnt
+                    0x1660                  _compareACnt1
+                    0x1662                  _newcompareACnt1
+                    0x1664                  _oldcompareACnt1
+                    0x1666                  _current_capture
+                    0x1668                  _interval
+                    0x166a                  _Relay
+                    0x166c                  _SysStatus
+                    0x166e                  _stopFlag
+                    0x1670                  _startDelayCnt
+                    0x1672                  _startcompare
+                    0x1674                  _stopDelayCnt
+                    0x1676                  _orderClose
+                    0x1678                  _orderCloseCnt
+                    0x167a                  _orderOpen
+                    0x167c                  _turnRunCnt
+                    0x167e                  _normalstopCnt
+                    0x1680                  _Delay2sCnt1
+                    0x1682                  _Delay2sCnt2
+                    0x1684                  _samcnt1
+                    0x1686                  _reducecnt1
+                    0x1688                  _reducecnt2
+                    0x168a                  _ulCofTemp1
+                    0x168e                  _TemporaryAdcDescend
+                    0x1690                  _pwturnflag
+                    0x1692                  _PULSEWidth1
+                    0x1694                  _stopFlowCnt
+                    0x1696                  _stopAppCnt
+                    0x1698                  _runOpenCmd
+                    0x169a                  _runOpenCnt
+                    0x169c                  _runCloseCnt
+                    0x169e                  _runfeedbackcnt
+                    0x16a0                  _step11
+                    0x16a2                  _step12
+                    0x16a4                  _ICflag
+                    0x16a5                  _ICcnt
+                    0x16a6                  _step4
+                    0x16a8                  _step5
+                    0x16aa                  _step6
+                    0x16ac                  _step7
+                    0x16ae                  _last_capture
+                    0x16b0                  _SysTime
+                    0x16b2                  _sysTimeCnt1
+                    0x16b4                  _sysTimeCnt2
+                    0x16b6                  _sysTimeCnt3
+                    0x16b8                  _sysTimeCnt4
+                    0x16ba                  _msCnt1
+                    0x16bc                  _dlyCnt1
+                    0x16be                  _dlyCnt2
+                    0x16c0                  _dlyCnt3
+                    0x16c2                  _step1
+                    0x16c4                  _step13
+                    0x16c6                  _step14
+                    0x16c8                  _adii
+                    0x16ca                  _AdcZeroReady
+                    0x16cc                  _LT
+                    0x16ce                  _step2
+                    0x16d0                  _PULSEWidth
+                    0x16d2                  _Dsp_State_Start
+                    0x16d4                  _step3
 
 External Symbols in Data Memory (by name):
 
-                    0x0804                  _ADI
-                    0x161c                  _ATSTcnt1
-                    0x1626                  _Acnt
-                    0x10f8                  _AdcParams
-                    0x1674                  _Delay2sCnt1
-                    0x1676                  _Delay2sCnt2
-                    0x1638                  _Dlta_t
-                    0x163c                  _Dltat
-                    0x16c4                  _Dsp_State_Start
-                    0x0f3e                  _EEPROMADDR
-                    0x0f42                  _Fault
-                    0x1644                  _Feedback
-                    0x0f44                  _Functionswitch
-                    0x1699                  _ICcnt
-                    0x1698                  _ICflag
-                    0x0800                  _Ia_im
-                    0x12d0                  _Ia_imcont
-                    0x0802                  _Ic_im
-                    0x12d2                  _Ic_imcont
-                    0x158e                  _Input
-                    0x16bc                  _LT
-                    0x160c                  _LowerIaCnt1
-                    0x160e                  _LowerIcCnt1
-                    0x11c2                  _MB
-                    0x0f4a                  _MainParams
-                    0x147c                  _Modbus_Regs
-                    0x1586                  _OUTPUT_EXTERN_ALARM
-                    0x1584                  _OUTPUT_EXTERN_READY
-                    0x158c                  _OUTPUT_EXTERN_TRIGGER
-                    0x1588                  _OUTPUT_EXTERN_TRIP
-                    0x158a                  _OUTPUT_NO_USE
-                    0x16c2                  _PULSEWidth
-                    0x1686                  _PULSEWidth1
-                    0x10c0                  _ProtectParams
-                    0x0f46                  _Protectswitch
-                    0x0f48                  _Protectswitch1
-                    0x165e                  _Relay
-                    0x1610                  _RoverIaCnt1
-                    0x1612                  _RoverIaCnt2
-                    0x1614                  _RoverIcCnt1
-                    0x161e                  _StartOFTOK
-                    0x0ff4                  _StartParams
-                    0x0ff2                  _StartState
-                    0x1660                  _SysStatus
-                    0x16a4                  _SysTime
-                    0x1474                  _SystemStatusBits
-                    0x1682                  _TemporaryAdcDescend
-                    0x12d6                  _U2TxRx
-                    0x12d4                  _Uart2
-                    0x147a                  _Uart232
-                    0x164c                  _actual_zero_flag
-                    0x164d                  _actual_zero_flag1
-                    0x16c0                  _adii
-                    0x15f0                  _buf
-                    0x15ee                  _compareACnt
-                    0x1654                  _compareACnt1
-                    0x165a                  _current_capture
-                    0x16b0                  _dlyCnt1
-                    0x16b2                  _dlyCnt2
-                    0x16b4                  _dlyCnt3
-                    0x1646                  _feedBackACnt
-                    0x1648                  _feedBackBCnt
-                    0x164a                  _feedBackCCnt
-                    0x0a80                  _filter_bufIa
-                    0x0b4a                  _filter_bufIb
-                    0x0c14                  _filter_bufIc
-                    0x0cde                  _filter_bufIn
-                    0x0da8                  _filter_bufPa
-                    0x0822                  _filter_bufUab
-                    0x08ec                  _filter_bufUbc
-                    0x09b6                  _filter_bufUca
-                    0x1476                  _inputBits
-                    0x15a8                  _inputNoUseCnt1
-                    0x15c4                  _inputNoUseCnt11
-                    0x15aa                  _inputNoUseCnt2
-                    0x15a0                  _inputReadyCnt1
-                    0x15c0                  _inputReadyCnt11
-                    0x15a2                  _inputReadyCnt2
-                    0x15a4                  _inputRunCheckCnt1
-                    0x15c2                  _inputRunCheckCnt11
-                    0x15a6                  _inputRunCheckCnt2
-                    0x1590                  _inputStartCnt1
-                    0x15bc                  _inputStartCnt11
-                    0x1592                  _inputStartCnt2
-                    0x1594                  _inputStartCnt3
-                    0x1596                  _inputStartCnt4
-                    0x1598                  _inputStopCnt1
-                    0x15be                  _inputStopCnt11
-                    0x159a                  _inputStopCnt2
-                    0x159c                  _inputStopCnt3
-                    0x159e                  _inputStopCnt4
-                    0x15c8                  _inputX1
-                    0x15ca                  _inputX2
-                    0x15cc                  _inputX3
-                    0x15ce                  _inputX4
-                    0x15d0                  _inputX5
-                    0x15d2                  _inputX6
-                    0x15d4                  _inputX7
-                    0x15d6                  _inputX8
-                    0x15d8                  _inputX9
-                    0x15ac                  _input_in6Cnt1
-                    0x15ae                  _input_in6Cnt2
-                    0x15b0                  _input_in7Cnt1
-                    0x15b2                  _input_in7Cnt2
-                    0x15b4                  _input_in8Cnt1
-                    0x15b6                  _input_in8Cnt2
-                    0x165c                  _interval
-                    0x16a2                  _last_capture
-                    0x12ce                  _lowVoltageCnt
-                    0x0f40                  _lowVoltageTest
-                    0x16ae                  _msCnt1
-                    0x1622                  _newPhaseACnt
-                    0x1628                  _newState
-                    0x162c                  _newcompareACnt
-                    0x1656                  _newcompareACnt1
-                    0x161a                  _noPowerCnt1
-                    0x1672                  _normalstopCnt
-                    0x1624                  _oldPhaseACnt
-                    0x162a                  _oldState
-                    0x162e                  _oldcompareACnt
-                    0x1658                  _oldcompareACnt1
-                    0x166a                  _orderClose
-                    0x166c                  _orderCloseCnt
-                    0x166e                  _orderOpen
-                    0x1478                  _outputBits
-                    0x15da                  _outputY1
-                    0x15dc                  _outputY2
-                    0x15de                  _outputY3
-                    0x15e0                  _outputY4
-                    0x15e2                  _outputY5
-                    0x15e4                  _outputY6
-                    0x15e6                  _outputY7
-                    0x15e8                  _outputY8
-                    0x15ea                  _outputY9
-                    0x15b8                  _output_sccCnt1
-                    0x15ba                  _output_scoCnt1
-                    0x15c6                  _outputcnt
-                    0x1606                  _overIaCnt1
-                    0x1608                  _overIcCnt1
-                    0x1616                  _overInCnt1
-                    0x160a                  _overTCnt1
-                    0x1620                  _phaseACnt
-                    0x1652                  _phaseEcnt
-                    0x15f4                  _phaseErrCnt1
-                    0x15f6                  _phaseErrCnt2
-                    0x15f8                  _phaseErrCnt3
-                    0x164e                  _phaseFcnt
-                    0x1650                  _phaseRcnt
-                    0x15ec                  _phasecompareError
-                    0x1632                  _phasecompareErrorcnt
-                    0x1630                  _phasecompareOKcnt
-                    0x12cc                  _powerOnDly1
-                    0x15f2                  _poweroffcnt
-                    0x1684                  _pwturnflag
-                    0x167a                  _reducecnt1
-                    0x167c                  _reducecnt2
-                    0x1690                  _runCloseCnt
-                    0x168c                  _runOpenCmd
-                    0x168e                  _runOpenCnt
-                    0x1692                  _runfeedbackcnt
-                    0x1678                  _samcnt1
-                    0x1664                  _startDelayCnt
-                    0x1666                  _startcompare
-                    0x16b6                  _step1
-                    0x1694                  _step11
-                    0x1696                  _step12
-                    0x16b8                  _step13
-                    0x16ba                  _step14
-                    0x16be                  _step2
-                    0x16c6                  _step3
-                    0x169a                  _step4
-                    0x169c                  _step5
-                    0x169e                  _step6
-                    0x16a0                  _step7
-                    0x168a                  _stopAppCnt
-                    0x1668                  _stopDelayCnt
-                    0x1662                  _stopFlag
-                    0x1688                  _stopFlowCnt
-                    0x16a6                  _sysTimeCnt1
-                    0x16a8                  _sysTimeCnt2
-                    0x16aa                  _sysTimeCnt3
-                    0x16ac                  _sysTimeCnt4
-                    0x1670                  _turnRunCnt
-                    0x1580                  _uSpan
-                    0x15fa                  _uaCnt1
-                    0x1600                  _uaCnt3
-                    0x15fc                  _ubCnt1
-                    0x1602                  _ubCnt3
-                    0x15fe                  _ucCnt1
-                    0x1604                  _ucCnt3
-                    0x167e                  _ulCofTemp1
-                    0x157c                  _ulTempCalc
-                    0x1618                  _unbalanceICnt1
-                    0x1634                  _wt1
-                    0x11ae                  _zcd_mgr
-                    0x1642                  _zeroCrossCnt1
+                    0x0810                  _ADI
+                    0x1628                  _ATSTcnt1
+                    0x1632                  _Acnt
+                    0x1104                  _AdcParams
+                    0x16ca                  _AdcZeroReady
+                    0x1680                  _Delay2sCnt1
+                    0x1682                  _Delay2sCnt2
+                    0x1644                  _Dlta_t
+                    0x1648                  _Dltat
+                    0x16d2                  _Dsp_State_Start
+                    0x0f4a                  _EEPROMADDR
+                    0x0f4e                  _Fault
+                    0x1650                  _Feedback
+                    0x0f50                  _Functionswitch
+                    0x16a5                  _ICcnt
+                    0x16a4                  _ICflag
+                    0x080c                  _Ia_im
+                    0x12dc                  _Ia_imcont
+                    0x080e                  _Ic_im
+                    0x12de                  _Ic_imcont
+                    0x159a                  _Input
+                    0x16cc                  _LT
+                    0x1618                  _LowerIaCnt1
+                    0x161a                  _LowerIcCnt1
+                    0x11ce                  _MB
+                    0x0f56                  _MainParams
+                    0x1488                  _Modbus_Regs
+                    0x1592                  _OUTPUT_EXTERN_ALARM
+                    0x1590                  _OUTPUT_EXTERN_READY
+                    0x1598                  _OUTPUT_EXTERN_TRIGGER
+                    0x1594                  _OUTPUT_EXTERN_TRIP
+                    0x1596                  _OUTPUT_NO_USE
+                    0x16d0                  _PULSEWidth
+                    0x1692                  _PULSEWidth1
+                    0x10cc                  _ProtectParams
+                    0x0f52                  _Protectswitch
+                    0x0f54                  _Protectswitch1
+                    0x166a                  _Relay
+                    0x161c                  _RoverIaCnt1
+                    0x161e                  _RoverIaCnt2
+                    0x1620                  _RoverIcCnt1
+                    0x162a                  _StartOFTOK
+                    0x1000                  _StartParams
+                    0x0ffe                  _StartState
+                    0x166c                  _SysStatus
+                    0x16b0                  _SysTime
+                    0x1480                  _SystemStatusBits
+                    0x168e                  _TemporaryAdcDescend
+                    0x12e2                  _U2TxRx
+                    0x12e0                  _Uart2
+                    0x1486                  _Uart232
+                    0x1658                  _actual_zero_flag
+                    0x1659                  _actual_zero_flag1
+                    0x16c8                  _adii
+                    0x15fc                  _buf
+                    0x15fa                  _compareACnt
+                    0x1660                  _compareACnt1
+                    0x1666                  _current_capture
+                    0x16bc                  _dlyCnt1
+                    0x16be                  _dlyCnt2
+                    0x16c0                  _dlyCnt3
+                    0x1652                  _feedBackACnt
+                    0x1654                  _feedBackBCnt
+                    0x1656                  _feedBackCCnt
+                    0x0a8c                  _filter_bufIa
+                    0x0b56                  _filter_bufIb
+                    0x0c20                  _filter_bufIc
+                    0x0cea                  _filter_bufIn
+                    0x0db4                  _filter_bufPa
+                    0x082e                  _filter_bufUab
+                    0x08f8                  _filter_bufUbc
+                    0x09c2                  _filter_bufUca
+                    0x1482                  _inputBits
+                    0x15b4                  _inputNoUseCnt1
+                    0x15d0                  _inputNoUseCnt11
+                    0x15b6                  _inputNoUseCnt2
+                    0x15ac                  _inputReadyCnt1
+                    0x15cc                  _inputReadyCnt11
+                    0x15ae                  _inputReadyCnt2
+                    0x15b0                  _inputRunCheckCnt1
+                    0x15ce                  _inputRunCheckCnt11
+                    0x15b2                  _inputRunCheckCnt2
+                    0x159c                  _inputStartCnt1
+                    0x15c8                  _inputStartCnt11
+                    0x159e                  _inputStartCnt2
+                    0x15a0                  _inputStartCnt3
+                    0x15a2                  _inputStartCnt4
+                    0x15a4                  _inputStopCnt1
+                    0x15ca                  _inputStopCnt11
+                    0x15a6                  _inputStopCnt2
+                    0x15a8                  _inputStopCnt3
+                    0x15aa                  _inputStopCnt4
+                    0x15d4                  _inputX1
+                    0x15d6                  _inputX2
+                    0x15d8                  _inputX3
+                    0x15da                  _inputX4
+                    0x15dc                  _inputX5
+                    0x15de                  _inputX6
+                    0x15e0                  _inputX7
+                    0x15e2                  _inputX8
+                    0x15e4                  _inputX9
+                    0x15b8                  _input_in6Cnt1
+                    0x15ba                  _input_in6Cnt2
+                    0x15bc                  _input_in7Cnt1
+                    0x15be                  _input_in7Cnt2
+                    0x15c0                  _input_in8Cnt1
+                    0x15c2                  _input_in8Cnt2
+                    0x1668                  _interval
+                    0x16ae                  _last_capture
+                    0x12da                  _lowVoltageCnt
+                    0x0f4c                  _lowVoltageTest
+                    0x16ba                  _msCnt1
+                    0x162e                  _newPhaseACnt
+                    0x1634                  _newState
+                    0x1638                  _newcompareACnt
+                    0x1662                  _newcompareACnt1
+                    0x1626                  _noPowerCnt1
+                    0x167e                  _normalstopCnt
+                    0x1630                  _oldPhaseACnt
+                    0x1636                  _oldState
+                    0x163a                  _oldcompareACnt
+                    0x1664                  _oldcompareACnt1
+                    0x1676                  _orderClose
+                    0x1678                  _orderCloseCnt
+                    0x167a                  _orderOpen
+                    0x1484                  _outputBits
+                    0x15e6                  _outputY1
+                    0x15e8                  _outputY2
+                    0x15ea                  _outputY3
+                    0x15ec                  _outputY4
+                    0x15ee                  _outputY5
+                    0x15f0                  _outputY6
+                    0x15f2                  _outputY7
+                    0x15f4                  _outputY8
+                    0x15f6                  _outputY9
+                    0x15c4                  _output_sccCnt1
+                    0x15c6                  _output_scoCnt1
+                    0x15d2                  _outputcnt
+                    0x1612                  _overIaCnt1
+                    0x1614                  _overIcCnt1
+                    0x1622                  _overInCnt1
+                    0x1616                  _overTCnt1
+                    0x162c                  _phaseACnt
+                    0x165e                  _phaseEcnt
+                    0x1600                  _phaseErrCnt1
+                    0x1602                  _phaseErrCnt2
+                    0x1604                  _phaseErrCnt3
+                    0x165a                  _phaseFcnt
+                    0x165c                  _phaseRcnt
+                    0x15f8                  _phasecompareError
+                    0x163e                  _phasecompareErrorcnt
+                    0x163c                  _phasecompareOKcnt
+                    0x12d8                  _powerOnDly1
+                    0x15fe                  _poweroffcnt
+                    0x1690                  _pwturnflag
+                    0x1686                  _reducecnt1
+                    0x1688                  _reducecnt2
+                    0x169c                  _runCloseCnt
+                    0x1698                  _runOpenCmd
+                    0x169a                  _runOpenCnt
+                    0x169e                  _runfeedbackcnt
+                    0x1684                  _samcnt1
+                    0x1670                  _startDelayCnt
+                    0x1672                  _startcompare
+                    0x16c2                  _step1
+                    0x16a0                  _step11
+                    0x16a2                  _step12
+                    0x16c4                  _step13
+                    0x16c6                  _step14
+                    0x16ce                  _step2
+                    0x16d4                  _step3
+                    0x16a6                  _step4
+                    0x16a8                  _step5
+                    0x16aa                  _step6
+                    0x16ac                  _step7
+                    0x1696                  _stopAppCnt
+                    0x1674                  _stopDelayCnt
+                    0x166e                  _stopFlag
+                    0x1694                  _stopFlowCnt
+                    0x16b2                  _sysTimeCnt1
+                    0x16b4                  _sysTimeCnt2
+                    0x16b6                  _sysTimeCnt3
+                    0x16b8                  _sysTimeCnt4
+                    0x167c                  _turnRunCnt
+                    0x158c                  _uSpan
+                    0x1606                  _uaCnt1
+                    0x160c                  _uaCnt3
+                    0x1608                  _ubCnt1
+                    0x160e                  _ubCnt3
+                    0x160a                  _ucCnt1
+                    0x1610                  _ucCnt3
+                    0x168a                  _ulCofTemp1
+                    0x1588                  _ulTempCalc
+                    0x1624                  _unbalanceICnt1
+                    0x1640                  _wt1
+                    0x11ba                  _zcd_mgr
+                    0x164e                  _zeroCrossCnt1
 
 External Symbols in Data EEPROM (by address):
 
@@ -633,95 +634,95 @@ External Symbols in Program Memory (by address):
                   0x00346a                  _RunClose
                   0x0034c8                  _NormalStop
                   0x00352e                  _RelayFlow
-                  0x0039a6                  _EEWrFaultLastTime
-                  0x003a0a                  _EEWrLastStartTime
-                  0x003a6e                  _phasecompare
-                  0x003b24                  _Frequencydetect1
-                  0x003c04                  _SR_overload
-                  0x003cc2                  _StartOFTProtect
-                  0x003d22                  _UProtect1
-                  0x003d8a                  _UProtect2
-                  0x003dfa                  _ZeroIprotect
-                  0x003e1e                  _OverIProtect
-                  0x003e60                  _LowerIProtect
-                  0x003ea2                  _OverTProtect
-                  0x003ec6                  _UnbalanceIProtect
-                  0x003fae                  _poweroffprotect
-                  0x003fd2                  _SCRProtect
-                  0x004016                  _NoPowerCheck
-                  0x00403c                  _Protect
-                  0x004100                  __T1Interrupt
-                  0x0041a8                  _SoftStart
-                  0x0045a2                  _SoftStop1Ms
-                  0x004666                  _SoftStop2
-                  0x0046e8                  _IORead
-                  0x004cc4                  _AdcDescend
-                  0x004f42                  _CurrentCheck
-                  0x005202                  _InitAD
-                  0x0052b4                  __ADCInterrupt
-                  0x00571a                  _switch_signal_source
-                  0x005746                  _monitor_signal_quality
-                  0x005770                  _main
-                  0x00585c                  _ReadEE
-                  0x005876                  _EraseEE
-                  0x0058be                  _WriteEE
-                  0x0059a6                  _Delay10ms
-                  0x0059c4                  _Delay3s
-                  0x0059e2                  _Delay60ms
-                  0x005a08                  __DefaultInterrupt
+                  0x0039ac                  _EEWrFaultLastTime
+                  0x003a10                  _EEWrLastStartTime
+                  0x003a74                  _phasecompare
+                  0x003b2a                  _Frequencydetect1
+                  0x003c0a                  _SR_overload
+                  0x003cc8                  _StartOFTProtect
+                  0x003d28                  _UProtect1
+                  0x003d90                  _UProtect2
+                  0x003e00                  _ZeroIprotect
+                  0x003e24                  _OverIProtect
+                  0x003e66                  _LowerIProtect
+                  0x003ea8                  _OverTProtect
+                  0x003ecc                  _UnbalanceIProtect
+                  0x003fb4                  _poweroffprotect
+                  0x003fd8                  _SCRProtect
+                  0x00401c                  _NoPowerCheck
+                  0x004042                  _Protect
+                  0x004106                  __T1Interrupt
+                  0x0041ae                  _SoftStart
+                  0x0045a8                  _SoftStop1Ms
+                  0x00466c                  _SoftStop2
+                  0x0046ee                  _IORead
+                  0x004cca                  _InitAD
+                  0x004d9c                  __ADCInterrupt
+                  0x005276                  _AdcDescend
+                  0x0054f4                  _CurrentCheck
+                  0x0057b4                  _switch_signal_source
+                  0x0057e0                  _monitor_signal_quality
+                  0x00580a                  _main
+                  0x0058f6                  _ReadEE
+                  0x005910                  _EraseEE
+                  0x005958                  _WriteEE
+                  0x005a42                  _Delay10ms
+                  0x005a60                  _Delay3s
+                  0x005a7e                  _Delay60ms
+                  0x005aa4                  __DefaultInterrupt
                   0xf80006                  __FBS.sec
                   0xf80008                  __FSS.sec
                   0xf8000a                  __FGS.sec
 
 External Symbols in Program Memory (by name):
 
-                  0x004cc4                  _AdcDescend
+                  0x005276                  _AdcDescend
                   0x0032aa                  _CRC16_Check
-                  0x004f42                  _CurrentCheck
-                  0x0059a6                  _Delay10ms
-                  0x0059c4                  _Delay3s
-                  0x0059e2                  _Delay60ms
-                  0x0039a6                  _EEWrFaultLastTime
-                  0x003a0a                  _EEWrLastStartTime
+                  0x0054f4                  _CurrentCheck
+                  0x005a42                  _Delay10ms
+                  0x005a60                  _Delay3s
+                  0x005a7e                  _Delay60ms
+                  0x0039ac                  _EEWrFaultLastTime
+                  0x003a10                  _EEWrLastStartTime
                   0x00070c                  _EEWriteApp
                   0x000796                  _EEWriteApp2
                   0x000820                  _EEWriteApp3
                   0x0008b6                  _EEWriteApp4
-                  0x005876                  _EraseEE
-                  0x003b24                  _Frequencydetect1
-                  0x0046e8                  _IORead
-                  0x005202                  _InitAD
+                  0x005910                  _EraseEE
+                  0x003b2a                  _Frequencydetect1
+                  0x0046ee                  _IORead
+                  0x004cca                  _InitAD
                   0x0022dc                  _InitCN
                   0x00240c                  _InitIC
                   0x00229e                  _InitTmr1
                   0x002440                  _InitTmr2
                   0x0015de                  _InitUART2
                   0x002e1c                  _InitUart1
-                  0x003e60                  _LowerIProtect
+                  0x003e66                  _LowerIProtect
                   0x002b60                  _Modbus_Slave_App
                   0x002ec2                  _Modbus_Start_Transmit
-                  0x004016                  _NoPowerCheck
+                  0x00401c                  _NoPowerCheck
                   0x0034c8                  _NormalStop
-                  0x003e1e                  _OverIProtect
-                  0x003ea2                  _OverTProtect
-                  0x00403c                  _Protect
-                  0x00585c                  _ReadEE
+                  0x003e24                  _OverIProtect
+                  0x003ea8                  _OverTProtect
+                  0x004042                  _Protect
+                  0x0058f6                  _ReadEE
                   0x00352e                  _RelayFlow
                   0x003422                  _RequestRunOpenPulse
                   0x00346a                  _RunClose
                   0x003440                  _RunOpenPulse
-                  0x003fd2                  _SCRProtect
-                  0x003c04                  _SR_overload
+                  0x003fd8                  _SCRProtect
+                  0x003c0a                  _SR_overload
                   0x002250                  _SetupPorts
-                  0x0041a8                  _SoftStart
-                  0x0045a2                  _SoftStop1Ms
-                  0x004666                  _SoftStop2
+                  0x0041ae                  _SoftStart
+                  0x0045a8                  _SoftStop1Ms
+                  0x00466c                  _SoftStop2
                   0x00331a                  _StartDataIni
-                  0x003cc2                  _StartOFTProtect
+                  0x003cc8                  _StartOFTProtect
                   0x00195a                  _StateInit
                   0x0033f4                  _StopFlow
-                  0x003d22                  _UProtect1
-                  0x003d8a                  _UProtect2
+                  0x003d28                  _UProtect1
+                  0x003d90                  _UProtect2
                   0x00058c                  _Uart2App
                   0x001804                  _Uart2RxApp
                   0x000554                  _Uart2RxErrApp
@@ -737,19 +738,19 @@ External Symbols in Program Memory (by name):
                   0x0006a6                  _Uart2TxSetSuccess2
                   0x0006c8                  _Uart2TxSetSuccess3
                   0x0006ea                  _Uart2TxSetSuccess4
-                  0x003ec6                  _UnbalanceIProtect
+                  0x003ecc                  _UnbalanceIProtect
                   0x002fa8                  _Update_Modbus_Registers
-                  0x0058be                  _WriteEE
+                  0x005958                  _WriteEE
                   0x00321a                  _Write_Modbus_Command
-                  0x003dfa                  _ZeroIprotect
-                  0x0052b4                  __ADCInterrupt
+                  0x003e00                  _ZeroIprotect
+                  0x004d9c                  __ADCInterrupt
                   0x0029ec                  __CNInterrupt
-                  0x005a08                  __DefaultInterrupt
+                  0x005aa4                  __DefaultInterrupt
                   0xf80006                  __FBS.sec
                   0xf8000a                  __FGS.sec
                   0xf80008                  __FSS.sec
                   0x00250e                  __IC4Interrupt
-                  0x004100                  __T1Interrupt
+                  0x004106                  __T1Interrupt
                   0x00270e                  __T2Interrupt
                   0x00299a                  __T4Interrupt
                   0x0025ba                  __T5Interrupt
@@ -778,13 +779,13 @@ External Symbols in Program Memory (by name):
                   0x000100                  __resetPRI
                   0x002316                  _calculate_average_interval
                   0x002356                  _check_signal_quality
-                  0x005770                  _main
-                  0x005746                  _monitor_signal_quality
-                  0x003a6e                  _phasecompare
-                  0x003fae                  _poweroffprotect
+                  0x00580a                  _main
+                  0x0057e0                  _monitor_signal_quality
+                  0x003a74                  _phasecompare
+                  0x003fb4                  _poweroffprotect
                   0x0023b2                  _reset_timer4
                   0x000204                  _sqrtf
-                  0x00571a                  _switch_signal_source
+                  0x0057b4                  _switch_signal_source
                   0x0023c6                  _zero_cross_processing
 
 Memory Configuration
@@ -981,132 +982,132 @@ userdata
  *(.debug_aranges)
 
 .ivt              0x000004         0x7c
-                  0x000004          0x4 LONG 0x5a08 DEFINED (__ReservedTrap0)?<code 339> (__ReservedTrap0):<code 339> (__DefaultInterrupt)
-                  0x000006          0x4 LONG 0x5a08 DEFINED (__OscillatorFail)?<code 339> (__OscillatorFail):<code 339> (__DefaultInterrupt)
-                  0x000008          0x4 LONG 0x5a08 DEFINED (__AddressError)?<code 339> (__AddressError):<code 339> (__DefaultInterrupt)
-                  0x00000a          0x4 LONG 0x5a08 DEFINED (__StackError)?<code 339> (__StackError):<code 339> (__DefaultInterrupt)
-                  0x00000c          0x4 LONG 0x5a08 DEFINED (__MathError)?<code 339> (__MathError):<code 339> (__DefaultInterrupt)
-                  0x00000e          0x4 LONG 0x5a08 DEFINED (__ReservedTrap5)?<code 339> (__ReservedTrap5):<code 339> (__DefaultInterrupt)
-                  0x000010          0x4 LONG 0x5a08 DEFINED (__ReservedTrap6)?<code 339> (__ReservedTrap6):<code 339> (__DefaultInterrupt)
-                  0x000012          0x4 LONG 0x5a08 DEFINED (__ReservedTrap7)?<code 339> (__ReservedTrap7):<code 339> (__DefaultInterrupt)
-                  0x000014          0x4 LONG 0x5a08 DEFINED (__INT0Interrupt)?<code 339> (__INT0Interrupt):<code 339> (__DefaultInterrupt)
-                  0x000016          0x4 LONG 0x5a08 DEFINED (__IC1Interrupt)?<code 339> (__IC1Interrupt):<code 339> (__DefaultInterrupt)
-                  0x000018          0x4 LONG 0x5a08 DEFINED (__OC1Interrupt)?<code 339> (__OC1Interrupt):<code 339> (__DefaultInterrupt)
-                  0x00001a          0x4 LONG 0x4100 DEFINED (__T1Interrupt)?<code 339> (__T1Interrupt):<code 339> (__DefaultInterrupt)
-                  0x00001c          0x4 LONG 0x5a08 DEFINED (__IC2Interrupt)?<code 339> (__IC2Interrupt):<code 339> (__DefaultInterrupt)
-                  0x00001e          0x4 LONG 0x5a08 DEFINED (__OC2Interrupt)?<code 339> (__OC2Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000004          0x4 LONG 0x5aa4 DEFINED (__ReservedTrap0)?<code 339> (__ReservedTrap0):<code 339> (__DefaultInterrupt)
+                  0x000006          0x4 LONG 0x5aa4 DEFINED (__OscillatorFail)?<code 339> (__OscillatorFail):<code 339> (__DefaultInterrupt)
+                  0x000008          0x4 LONG 0x5aa4 DEFINED (__AddressError)?<code 339> (__AddressError):<code 339> (__DefaultInterrupt)
+                  0x00000a          0x4 LONG 0x5aa4 DEFINED (__StackError)?<code 339> (__StackError):<code 339> (__DefaultInterrupt)
+                  0x00000c          0x4 LONG 0x5aa4 DEFINED (__MathError)?<code 339> (__MathError):<code 339> (__DefaultInterrupt)
+                  0x00000e          0x4 LONG 0x5aa4 DEFINED (__ReservedTrap5)?<code 339> (__ReservedTrap5):<code 339> (__DefaultInterrupt)
+                  0x000010          0x4 LONG 0x5aa4 DEFINED (__ReservedTrap6)?<code 339> (__ReservedTrap6):<code 339> (__DefaultInterrupt)
+                  0x000012          0x4 LONG 0x5aa4 DEFINED (__ReservedTrap7)?<code 339> (__ReservedTrap7):<code 339> (__DefaultInterrupt)
+                  0x000014          0x4 LONG 0x5aa4 DEFINED (__INT0Interrupt)?<code 339> (__INT0Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000016          0x4 LONG 0x5aa4 DEFINED (__IC1Interrupt)?<code 339> (__IC1Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000018          0x4 LONG 0x5aa4 DEFINED (__OC1Interrupt)?<code 339> (__OC1Interrupt):<code 339> (__DefaultInterrupt)
+                  0x00001a          0x4 LONG 0x4106 DEFINED (__T1Interrupt)?<code 339> (__T1Interrupt):<code 339> (__DefaultInterrupt)
+                  0x00001c          0x4 LONG 0x5aa4 DEFINED (__IC2Interrupt)?<code 339> (__IC2Interrupt):<code 339> (__DefaultInterrupt)
+                  0x00001e          0x4 LONG 0x5aa4 DEFINED (__OC2Interrupt)?<code 339> (__OC2Interrupt):<code 339> (__DefaultInterrupt)
                   0x000020          0x4 LONG 0x270e DEFINED (__T2Interrupt)?<code 339> (__T2Interrupt):<code 339> (__DefaultInterrupt)
-                  0x000022          0x4 LONG 0x5a08 DEFINED (__T3Interrupt)?<code 339> (__T3Interrupt):<code 339> (__DefaultInterrupt)
-                  0x000024          0x4 LONG 0x5a08 DEFINED (__SPI1Interrupt)?<code 339> (__SPI1Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000022          0x4 LONG 0x5aa4 DEFINED (__T3Interrupt)?<code 339> (__T3Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000024          0x4 LONG 0x5aa4 DEFINED (__SPI1Interrupt)?<code 339> (__SPI1Interrupt):<code 339> (__DefaultInterrupt)
                   0x000026          0x4 LONG 0x2e4c DEFINED (__U1RXInterrupt)?<code 339> (__U1RXInterrupt):<code 339> (__DefaultInterrupt)
                   0x000028          0x4 LONG 0x2f62 DEFINED (__U1TXInterrupt)?<code 339> (__U1TXInterrupt):<code 339> (__DefaultInterrupt)
-                  0x00002a          0x4 LONG 0x52b4 DEFINED (__ADCInterrupt)?<code 339> (__ADCInterrupt):<code 339> (__DefaultInterrupt)
-                  0x00002c          0x4 LONG 0x5a08 DEFINED (__NVMInterrupt)?<code 339> (__NVMInterrupt):<code 339> (__DefaultInterrupt)
-                  0x00002e          0x4 LONG 0x5a08 DEFINED (__SI2CInterrupt)?<code 339> (__SI2CInterrupt):<code 339> (__DefaultInterrupt)
-                  0x000030          0x4 LONG 0x5a08 DEFINED (__MI2CInterrupt)?<code 339> (__MI2CInterrupt):<code 339> (__DefaultInterrupt)
+                  0x00002a          0x4 LONG 0x4d9c DEFINED (__ADCInterrupt)?<code 339> (__ADCInterrupt):<code 339> (__DefaultInterrupt)
+                  0x00002c          0x4 LONG 0x5aa4 DEFINED (__NVMInterrupt)?<code 339> (__NVMInterrupt):<code 339> (__DefaultInterrupt)
+                  0x00002e          0x4 LONG 0x5aa4 DEFINED (__SI2CInterrupt)?<code 339> (__SI2CInterrupt):<code 339> (__DefaultInterrupt)
+                  0x000030          0x4 LONG 0x5aa4 DEFINED (__MI2CInterrupt)?<code 339> (__MI2CInterrupt):<code 339> (__DefaultInterrupt)
                   0x000032          0x4 LONG 0x29ec DEFINED (__CNInterrupt)?<code 339> (__CNInterrupt):<code 339> (__DefaultInterrupt)
-                  0x000034          0x4 LONG 0x5a08 DEFINED (__INT1Interrupt)?<code 339> (__INT1Interrupt):<code 339> (__DefaultInterrupt)
-                  0x000036          0x4 LONG 0x5a08 DEFINED (__IC7Interrupt)?<code 339> (__IC7Interrupt):<code 339> (__DefaultInterrupt)
-                  0x000038          0x4 LONG 0x5a08 DEFINED (__IC8Interrupt)?<code 339> (__IC8Interrupt):<code 339> (__DefaultInterrupt)
-                  0x00003a          0x4 LONG 0x5a08 DEFINED (__OC3Interrupt)?<code 339> (__OC3Interrupt):<code 339> (__DefaultInterrupt)
-                  0x00003c          0x4 LONG 0x5a08 DEFINED (__OC4Interrupt)?<code 339> (__OC4Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000034          0x4 LONG 0x5aa4 DEFINED (__INT1Interrupt)?<code 339> (__INT1Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000036          0x4 LONG 0x5aa4 DEFINED (__IC7Interrupt)?<code 339> (__IC7Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000038          0x4 LONG 0x5aa4 DEFINED (__IC8Interrupt)?<code 339> (__IC8Interrupt):<code 339> (__DefaultInterrupt)
+                  0x00003a          0x4 LONG 0x5aa4 DEFINED (__OC3Interrupt)?<code 339> (__OC3Interrupt):<code 339> (__DefaultInterrupt)
+                  0x00003c          0x4 LONG 0x5aa4 DEFINED (__OC4Interrupt)?<code 339> (__OC4Interrupt):<code 339> (__DefaultInterrupt)
                   0x00003e          0x4 LONG 0x299a DEFINED (__T4Interrupt)?<code 339> (__T4Interrupt):<code 339> (__DefaultInterrupt)
                   0x000040          0x4 LONG 0x25ba DEFINED (__T5Interrupt)?<code 339> (__T5Interrupt):<code 339> (__DefaultInterrupt)
-                  0x000042          0x4 LONG 0x5a08 DEFINED (__INT2Interrupt)?<code 339> (__INT2Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000042          0x4 LONG 0x5aa4 DEFINED (__INT2Interrupt)?<code 339> (__INT2Interrupt):<code 339> (__DefaultInterrupt)
                   0x000044          0x4 LONG 0x162e DEFINED (__U2RXInterrupt)?<code 339> (__U2RXInterrupt):<code 339> (__DefaultInterrupt)
                   0x000046          0x4 LONG 0x176e DEFINED (__U2TXInterrupt)?<code 339> (__U2TXInterrupt):<code 339> (__DefaultInterrupt)
-                  0x000048          0x4 LONG 0x5a08 DEFINED (__SPI2Interrupt)?<code 339> (__SPI2Interrupt):<code 339> (__DefaultInterrupt)
-                  0x00004a          0x4 LONG 0x5a08 DEFINED (__C1Interrupt)?<code 339> (__C1Interrupt):<code 339> (__DefaultInterrupt)
-                  0x00004c          0x4 LONG 0x5a08 DEFINED (__IC3Interrupt)?<code 339> (__IC3Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000048          0x4 LONG 0x5aa4 DEFINED (__SPI2Interrupt)?<code 339> (__SPI2Interrupt):<code 339> (__DefaultInterrupt)
+                  0x00004a          0x4 LONG 0x5aa4 DEFINED (__C1Interrupt)?<code 339> (__C1Interrupt):<code 339> (__DefaultInterrupt)
+                  0x00004c          0x4 LONG 0x5aa4 DEFINED (__IC3Interrupt)?<code 339> (__IC3Interrupt):<code 339> (__DefaultInterrupt)
                   0x00004e          0x4 LONG 0x250e DEFINED (__IC4Interrupt)?<code 339> (__IC4Interrupt):<code 339> (__DefaultInterrupt)
-                  0x000050          0x4 LONG 0x5a08 DEFINED (__IC5Interrupt)?<code 339> (__IC5Interrupt):<code 339> (__DefaultInterrupt)
-                  0x000052          0x4 LONG 0x5a08 DEFINED (__IC6Interrupt)?<code 339> (__IC6Interrupt):<code 339> (__DefaultInterrupt)
-                  0x000054          0x4 LONG 0x5a08 DEFINED (__OC5Interrupt)?<code 339> (__OC5Interrupt):<code 339> (__DefaultInterrupt)
-                  0x000056          0x4 LONG 0x5a08 DEFINED (__OC6Interrupt)?<code 339> (__OC6Interrupt):<code 339> (__DefaultInterrupt)
-                  0x000058          0x4 LONG 0x5a08 DEFINED (__OC7Interrupt)?<code 339> (__OC7Interrupt):<code 339> (__DefaultInterrupt)
-                  0x00005a          0x4 LONG 0x5a08 DEFINED (__OC8Interrupt)?<code 339> (__OC8Interrupt):<code 339> (__DefaultInterrupt)
-                  0x00005c          0x4 LONG 0x5a08 DEFINED (__INT3Interrupt)?<code 339> (__INT3Interrupt):<code 339> (__DefaultInterrupt)
-                  0x00005e          0x4 LONG 0x5a08 DEFINED (__INT4Interrupt)?<code 339> (__INT4Interrupt):<code 339> (__DefaultInterrupt)
-                  0x000060          0x4 LONG 0x5a08 DEFINED (__C2Interrupt)?<code 339> (__C2Interrupt):<code 339> (__DefaultInterrupt)
-                  0x000062          0x4 LONG 0x5a08 DEFINED (__PWMInterrupt)?<code 339> (__PWMInterrupt):<code 339> (__DefaultInterrupt)
-                  0x000064          0x4 LONG 0x5a08 DEFINED (__QEIInterrupt)?<code 339> (__QEIInterrupt):<code 339> (__DefaultInterrupt)
-                  0x000066          0x4 LONG 0x5a08 DEFINED (__DCIInterrupt)?<code 339> (__DCIInterrupt):<code 339> (__DefaultInterrupt)
-                  0x000068          0x4 LONG 0x5a08 DEFINED (__LVDInterrupt)?<code 339> (__LVDInterrupt):<code 339> (__DefaultInterrupt)
-                  0x00006a          0x4 LONG 0x5a08 DEFINED (__FLTAInterrupt)?<code 339> (__FLTAInterrupt):<code 339> (__DefaultInterrupt)
-                  0x00006c          0x4 LONG 0x5a08 DEFINED (__FLTBInterrupt)?<code 339> (__FLTBInterrupt):<code 339> (__DefaultInterrupt)
-                  0x00006e          0x4 LONG 0x5a08 DEFINED (__Interrupt45)?<code 339> (__Interrupt45):<code 339> (__DefaultInterrupt)
-                  0x000070          0x4 LONG 0x5a08 DEFINED (__Interrupt46)?<code 339> (__Interrupt46):<code 339> (__DefaultInterrupt)
-                  0x000072          0x4 LONG 0x5a08 DEFINED (__Interrupt47)?<code 339> (__Interrupt47):<code 339> (__DefaultInterrupt)
-                  0x000074          0x4 LONG 0x5a08 DEFINED (__Interrupt48)?<code 339> (__Interrupt48):<code 339> (__DefaultInterrupt)
-                  0x000076          0x4 LONG 0x5a08 DEFINED (__Interrupt49)?<code 339> (__Interrupt49):<code 339> (__DefaultInterrupt)
-                  0x000078          0x4 LONG 0x5a08 DEFINED (__Interrupt50)?<code 339> (__Interrupt50):<code 339> (__DefaultInterrupt)
-                  0x00007a          0x4 LONG 0x5a08 DEFINED (__Interrupt51)?<code 339> (__Interrupt51):<code 339> (__DefaultInterrupt)
-                  0x00007c          0x4 LONG 0x5a08 DEFINED (__Interrupt52)?<code 339> (__Interrupt52):<code 339> (__DefaultInterrupt)
-                  0x00007e          0x4 LONG 0x5a08 DEFINED (__Interrupt53)?<code 339> (__Interrupt53):<code 339> (__DefaultInterrupt)
+                  0x000050          0x4 LONG 0x5aa4 DEFINED (__IC5Interrupt)?<code 339> (__IC5Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000052          0x4 LONG 0x5aa4 DEFINED (__IC6Interrupt)?<code 339> (__IC6Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000054          0x4 LONG 0x5aa4 DEFINED (__OC5Interrupt)?<code 339> (__OC5Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000056          0x4 LONG 0x5aa4 DEFINED (__OC6Interrupt)?<code 339> (__OC6Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000058          0x4 LONG 0x5aa4 DEFINED (__OC7Interrupt)?<code 339> (__OC7Interrupt):<code 339> (__DefaultInterrupt)
+                  0x00005a          0x4 LONG 0x5aa4 DEFINED (__OC8Interrupt)?<code 339> (__OC8Interrupt):<code 339> (__DefaultInterrupt)
+                  0x00005c          0x4 LONG 0x5aa4 DEFINED (__INT3Interrupt)?<code 339> (__INT3Interrupt):<code 339> (__DefaultInterrupt)
+                  0x00005e          0x4 LONG 0x5aa4 DEFINED (__INT4Interrupt)?<code 339> (__INT4Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000060          0x4 LONG 0x5aa4 DEFINED (__C2Interrupt)?<code 339> (__C2Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000062          0x4 LONG 0x5aa4 DEFINED (__PWMInterrupt)?<code 339> (__PWMInterrupt):<code 339> (__DefaultInterrupt)
+                  0x000064          0x4 LONG 0x5aa4 DEFINED (__QEIInterrupt)?<code 339> (__QEIInterrupt):<code 339> (__DefaultInterrupt)
+                  0x000066          0x4 LONG 0x5aa4 DEFINED (__DCIInterrupt)?<code 339> (__DCIInterrupt):<code 339> (__DefaultInterrupt)
+                  0x000068          0x4 LONG 0x5aa4 DEFINED (__LVDInterrupt)?<code 339> (__LVDInterrupt):<code 339> (__DefaultInterrupt)
+                  0x00006a          0x4 LONG 0x5aa4 DEFINED (__FLTAInterrupt)?<code 339> (__FLTAInterrupt):<code 339> (__DefaultInterrupt)
+                  0x00006c          0x4 LONG 0x5aa4 DEFINED (__FLTBInterrupt)?<code 339> (__FLTBInterrupt):<code 339> (__DefaultInterrupt)
+                  0x00006e          0x4 LONG 0x5aa4 DEFINED (__Interrupt45)?<code 339> (__Interrupt45):<code 339> (__DefaultInterrupt)
+                  0x000070          0x4 LONG 0x5aa4 DEFINED (__Interrupt46)?<code 339> (__Interrupt46):<code 339> (__DefaultInterrupt)
+                  0x000072          0x4 LONG 0x5aa4 DEFINED (__Interrupt47)?<code 339> (__Interrupt47):<code 339> (__DefaultInterrupt)
+                  0x000074          0x4 LONG 0x5aa4 DEFINED (__Interrupt48)?<code 339> (__Interrupt48):<code 339> (__DefaultInterrupt)
+                  0x000076          0x4 LONG 0x5aa4 DEFINED (__Interrupt49)?<code 339> (__Interrupt49):<code 339> (__DefaultInterrupt)
+                  0x000078          0x4 LONG 0x5aa4 DEFINED (__Interrupt50)?<code 339> (__Interrupt50):<code 339> (__DefaultInterrupt)
+                  0x00007a          0x4 LONG 0x5aa4 DEFINED (__Interrupt51)?<code 339> (__Interrupt51):<code 339> (__DefaultInterrupt)
+                  0x00007c          0x4 LONG 0x5aa4 DEFINED (__Interrupt52)?<code 339> (__Interrupt52):<code 339> (__DefaultInterrupt)
+                  0x00007e          0x4 LONG 0x5aa4 DEFINED (__Interrupt53)?<code 339> (__Interrupt53):<code 339> (__DefaultInterrupt)
 
 .aivt             0x000084         0x7c
-                  0x000084          0x4 LONG 0x5a08 DEFINED (__AltReservedTrap0)?<code 339> (__AltReservedTrap0):DEFINED (__ReservedTrap0)?<code 339> (__ReservedTrap0):<code 339> (__DefaultInterrupt)
-                  0x000086          0x4 LONG 0x5a08 DEFINED (__AltOscillatorFail)?<code 339> (__AltOscillatorFail):DEFINED (__OscillatorFail)?<code 339> (__OscillatorFail):<code 339> (__DefaultInterrupt)
-                  0x000088          0x4 LONG 0x5a08 DEFINED (__AltAddressError)?<code 339> (__AltAddressError):DEFINED (__AddressError)?<code 339> (__AddressError):<code 339> (__DefaultInterrupt)
-                  0x00008a          0x4 LONG 0x5a08 DEFINED (__AltStackError)?<code 339> (__AltStackError):DEFINED (__StackError)?<code 339> (__StackError):<code 339> (__DefaultInterrupt)
-                  0x00008c          0x4 LONG 0x5a08 DEFINED (__AltMathError)?<code 339> (__AltMathError):DEFINED (__MathError)?<code 339> (__MathError):<code 339> (__DefaultInterrupt)
-                  0x00008e          0x4 LONG 0x5a08 DEFINED (__AltReservedTrap5)?<code 339> (__AltReservedTrap5):DEFINED (__ReservedTrap5)?<code 339> (__ReservedTrap5):<code 339> (__DefaultInterrupt)
-                  0x000090          0x4 LONG 0x5a08 DEFINED (__AltReservedTrap6)?<code 339> (__AltReservedTrap6):DEFINED (__ReservedTrap6)?<code 339> (__ReservedTrap6):<code 339> (__DefaultInterrupt)
-                  0x000092          0x4 LONG 0x5a08 DEFINED (__AltReservedTrap7)?<code 339> (__AltReservedTrap7):DEFINED (__ReservedTrap7)?<code 339> (__ReservedTrap7):<code 339> (__DefaultInterrupt)
-                  0x000094          0x4 LONG 0x5a08 DEFINED (__AltINT0Interrupt)?<code 339> (__AltINT0Interrupt):DEFINED (__INT0Interrupt)?<code 339> (__INT0Interrupt):<code 339> (__DefaultInterrupt)
-                  0x000096          0x4 LONG 0x5a08 DEFINED (__AltIC1Interrupt)?<code 339> (__AltIC1Interrupt):DEFINED (__IC1Interrupt)?<code 339> (__IC1Interrupt):<code 339> (__DefaultInterrupt)
-                  0x000098          0x4 LONG 0x5a08 DEFINED (__AltOC1Interrupt)?<code 339> (__AltOC1Interrupt):DEFINED (__OC1Interrupt)?<code 339> (__OC1Interrupt):<code 339> (__DefaultInterrupt)
-                  0x00009a          0x4 LONG 0x4100 DEFINED (__AltT1Interrupt)?<code 339> (__AltT1Interrupt):DEFINED (__T1Interrupt)?<code 339> (__T1Interrupt):<code 339> (__DefaultInterrupt)
-                  0x00009c          0x4 LONG 0x5a08 DEFINED (__AltIC2Interrupt)?<code 339> (__AltIC2Interrupt):DEFINED (__IC2Interrupt)?<code 339> (__IC2Interrupt):<code 339> (__DefaultInterrupt)
-                  0x00009e          0x4 LONG 0x5a08 DEFINED (__AltOC2Interrupt)?<code 339> (__AltOC2Interrupt):DEFINED (__OC2Interrupt)?<code 339> (__OC2Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000084          0x4 LONG 0x5aa4 DEFINED (__AltReservedTrap0)?<code 339> (__AltReservedTrap0):DEFINED (__ReservedTrap0)?<code 339> (__ReservedTrap0):<code 339> (__DefaultInterrupt)
+                  0x000086          0x4 LONG 0x5aa4 DEFINED (__AltOscillatorFail)?<code 339> (__AltOscillatorFail):DEFINED (__OscillatorFail)?<code 339> (__OscillatorFail):<code 339> (__DefaultInterrupt)
+                  0x000088          0x4 LONG 0x5aa4 DEFINED (__AltAddressError)?<code 339> (__AltAddressError):DEFINED (__AddressError)?<code 339> (__AddressError):<code 339> (__DefaultInterrupt)
+                  0x00008a          0x4 LONG 0x5aa4 DEFINED (__AltStackError)?<code 339> (__AltStackError):DEFINED (__StackError)?<code 339> (__StackError):<code 339> (__DefaultInterrupt)
+                  0x00008c          0x4 LONG 0x5aa4 DEFINED (__AltMathError)?<code 339> (__AltMathError):DEFINED (__MathError)?<code 339> (__MathError):<code 339> (__DefaultInterrupt)
+                  0x00008e          0x4 LONG 0x5aa4 DEFINED (__AltReservedTrap5)?<code 339> (__AltReservedTrap5):DEFINED (__ReservedTrap5)?<code 339> (__ReservedTrap5):<code 339> (__DefaultInterrupt)
+                  0x000090          0x4 LONG 0x5aa4 DEFINED (__AltReservedTrap6)?<code 339> (__AltReservedTrap6):DEFINED (__ReservedTrap6)?<code 339> (__ReservedTrap6):<code 339> (__DefaultInterrupt)
+                  0x000092          0x4 LONG 0x5aa4 DEFINED (__AltReservedTrap7)?<code 339> (__AltReservedTrap7):DEFINED (__ReservedTrap7)?<code 339> (__ReservedTrap7):<code 339> (__DefaultInterrupt)
+                  0x000094          0x4 LONG 0x5aa4 DEFINED (__AltINT0Interrupt)?<code 339> (__AltINT0Interrupt):DEFINED (__INT0Interrupt)?<code 339> (__INT0Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000096          0x4 LONG 0x5aa4 DEFINED (__AltIC1Interrupt)?<code 339> (__AltIC1Interrupt):DEFINED (__IC1Interrupt)?<code 339> (__IC1Interrupt):<code 339> (__DefaultInterrupt)
+                  0x000098          0x4 LONG 0x5aa4 DEFINED (__AltOC1Interrupt)?<code 339> (__AltOC1Interrupt):DEFINED (__OC1Interrupt)?<code 339> (__OC1Interrupt):<code 339> (__DefaultInterrupt)
+                  0x00009a          0x4 LONG 0x4106 DEFINED (__AltT1Interrupt)?<code 339> (__AltT1Interrupt):DEFINED (__T1Interrupt)?<code 339> (__T1Interrupt):<code 339> (__DefaultInterrupt)
+                  0x00009c          0x4 LONG 0x5aa4 DEFINED (__AltIC2Interrupt)?<code 339> (__AltIC2Interrupt):DEFINED (__IC2Interrupt)?<code 339> (__IC2Interrupt):<code 339> (__DefaultInterrupt)
+                  0x00009e          0x4 LONG 0x5aa4 DEFINED (__AltOC2Interrupt)?<code 339> (__AltOC2Interrupt):DEFINED (__OC2Interrupt)?<code 339> (__OC2Interrupt):<code 339> (__DefaultInterrupt)
                   0x0000a0          0x4 LONG 0x270e DEFINED (__AltT2Interrupt)?<code 339> (__AltT2Interrupt):DEFINED (__T2Interrupt)?<code 339> (__T2Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000a2          0x4 LONG 0x5a08 DEFINED (__AltT3Interrupt)?<code 339> (__AltT3Interrupt):DEFINED (__T3Interrupt)?<code 339> (__T3Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000a4          0x4 LONG 0x5a08 DEFINED (__AltSPI1Interrupt)?<code 339> (__AltSPI1Interrupt):DEFINED (__SPI1Interrupt)?<code 339> (__SPI1Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000a2          0x4 LONG 0x5aa4 DEFINED (__AltT3Interrupt)?<code 339> (__AltT3Interrupt):DEFINED (__T3Interrupt)?<code 339> (__T3Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000a4          0x4 LONG 0x5aa4 DEFINED (__AltSPI1Interrupt)?<code 339> (__AltSPI1Interrupt):DEFINED (__SPI1Interrupt)?<code 339> (__SPI1Interrupt):<code 339> (__DefaultInterrupt)
                   0x0000a6          0x4 LONG 0x2e4c DEFINED (__AltU1RXInterrupt)?<code 339> (__AltU1RXInterrupt):DEFINED (__U1RXInterrupt)?<code 339> (__U1RXInterrupt):<code 339> (__DefaultInterrupt)
                   0x0000a8          0x4 LONG 0x2f62 DEFINED (__AltU1TXInterrupt)?<code 339> (__AltU1TXInterrupt):DEFINED (__U1TXInterrupt)?<code 339> (__U1TXInterrupt):<code 339> (__DefaultInterrupt)
-                  0x0000aa          0x4 LONG 0x52b4 DEFINED (__AltADCInterrupt)?<code 339> (__AltADCInterrupt):DEFINED (__ADCInterrupt)?<code 339> (__ADCInterrupt):<code 339> (__DefaultInterrupt)
-                  0x0000ac          0x4 LONG 0x5a08 DEFINED (__AltNVMInterrupt)?<code 339> (__AltNVMInterrupt):DEFINED (__NVMInterrupt)?<code 339> (__NVMInterrupt):<code 339> (__DefaultInterrupt)
-                  0x0000ae          0x4 LONG 0x5a08 DEFINED (__AltSI2CInterrupt)?<code 339> (__AltSI2CInterrupt):DEFINED (__SI2CInterrupt)?<code 339> (__SI2CInterrupt):<code 339> (__DefaultInterrupt)
-                  0x0000b0          0x4 LONG 0x5a08 DEFINED (__AltMI2CInterrupt)?<code 339> (__AltMI2CInterrupt):DEFINED (__MI2CInterrupt)?<code 339> (__MI2CInterrupt):<code 339> (__DefaultInterrupt)
+                  0x0000aa          0x4 LONG 0x4d9c DEFINED (__AltADCInterrupt)?<code 339> (__AltADCInterrupt):DEFINED (__ADCInterrupt)?<code 339> (__ADCInterrupt):<code 339> (__DefaultInterrupt)
+                  0x0000ac          0x4 LONG 0x5aa4 DEFINED (__AltNVMInterrupt)?<code 339> (__AltNVMInterrupt):DEFINED (__NVMInterrupt)?<code 339> (__NVMInterrupt):<code 339> (__DefaultInterrupt)
+                  0x0000ae          0x4 LONG 0x5aa4 DEFINED (__AltSI2CInterrupt)?<code 339> (__AltSI2CInterrupt):DEFINED (__SI2CInterrupt)?<code 339> (__SI2CInterrupt):<code 339> (__DefaultInterrupt)
+                  0x0000b0          0x4 LONG 0x5aa4 DEFINED (__AltMI2CInterrupt)?<code 339> (__AltMI2CInterrupt):DEFINED (__MI2CInterrupt)?<code 339> (__MI2CInterrupt):<code 339> (__DefaultInterrupt)
                   0x0000b2          0x4 LONG 0x29ec DEFINED (__AltCNInterrupt)?<code 339> (__AltCNInterrupt):DEFINED (__CNInterrupt)?<code 339> (__CNInterrupt):<code 339> (__DefaultInterrupt)
-                  0x0000b4          0x4 LONG 0x5a08 DEFINED (__AltINT1Interrupt)?<code 339> (__AltINT1Interrupt):DEFINED (__INT1Interrupt)?<code 339> (__INT1Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000b6          0x4 LONG 0x5a08 DEFINED (__AltIC7Interrupt)?<code 339> (__AltIC7Interrupt):DEFINED (__IC7Interrupt)?<code 339> (__IC7Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000b8          0x4 LONG 0x5a08 DEFINED (__AltIC8Interrupt)?<code 339> (__AltIC8Interrupt):DEFINED (__IC8Interrupt)?<code 339> (__IC8Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000ba          0x4 LONG 0x5a08 DEFINED (__AltOC3Interrupt)?<code 339> (__AltOC3Interrupt):DEFINED (__OC3Interrupt)?<code 339> (__OC3Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000bc          0x4 LONG 0x5a08 DEFINED (__AltOC4Interrupt)?<code 339> (__AltOC4Interrupt):DEFINED (__OC4Interrupt)?<code 339> (__OC4Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000b4          0x4 LONG 0x5aa4 DEFINED (__AltINT1Interrupt)?<code 339> (__AltINT1Interrupt):DEFINED (__INT1Interrupt)?<code 339> (__INT1Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000b6          0x4 LONG 0x5aa4 DEFINED (__AltIC7Interrupt)?<code 339> (__AltIC7Interrupt):DEFINED (__IC7Interrupt)?<code 339> (__IC7Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000b8          0x4 LONG 0x5aa4 DEFINED (__AltIC8Interrupt)?<code 339> (__AltIC8Interrupt):DEFINED (__IC8Interrupt)?<code 339> (__IC8Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000ba          0x4 LONG 0x5aa4 DEFINED (__AltOC3Interrupt)?<code 339> (__AltOC3Interrupt):DEFINED (__OC3Interrupt)?<code 339> (__OC3Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000bc          0x4 LONG 0x5aa4 DEFINED (__AltOC4Interrupt)?<code 339> (__AltOC4Interrupt):DEFINED (__OC4Interrupt)?<code 339> (__OC4Interrupt):<code 339> (__DefaultInterrupt)
                   0x0000be          0x4 LONG 0x299a DEFINED (__AltT4Interrupt)?<code 339> (__AltT4Interrupt):DEFINED (__T4Interrupt)?<code 339> (__T4Interrupt):<code 339> (__DefaultInterrupt)
                   0x0000c0          0x4 LONG 0x25ba DEFINED (__AltT5Interrupt)?<code 339> (__AltT5Interrupt):DEFINED (__T5Interrupt)?<code 339> (__T5Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000c2          0x4 LONG 0x5a08 DEFINED (__AltINT2Interrupt)?<code 339> (__AltINT2Interrupt):DEFINED (__INT2Interrupt)?<code 339> (__INT2Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000c2          0x4 LONG 0x5aa4 DEFINED (__AltINT2Interrupt)?<code 339> (__AltINT2Interrupt):DEFINED (__INT2Interrupt)?<code 339> (__INT2Interrupt):<code 339> (__DefaultInterrupt)
                   0x0000c4          0x4 LONG 0x162e DEFINED (__AltU2RXInterrupt)?<code 339> (__AltU2RXInterrupt):DEFINED (__U2RXInterrupt)?<code 339> (__U2RXInterrupt):<code 339> (__DefaultInterrupt)
                   0x0000c6          0x4 LONG 0x176e DEFINED (__AltU2TXInterrupt)?<code 339> (__AltU2TXInterrupt):DEFINED (__U2TXInterrupt)?<code 339> (__U2TXInterrupt):<code 339> (__DefaultInterrupt)
-                  0x0000c8          0x4 LONG 0x5a08 DEFINED (__AltSPI2Interrupt)?<code 339> (__AltSPI2Interrupt):DEFINED (__SPI2Interrupt)?<code 339> (__SPI2Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000ca          0x4 LONG 0x5a08 DEFINED (__AltC1Interrupt)?<code 339> (__AltC1Interrupt):DEFINED (__C1Interrupt)?<code 339> (__C1Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000cc          0x4 LONG 0x5a08 DEFINED (__AltIC3Interrupt)?<code 339> (__AltIC3Interrupt):DEFINED (__IC3Interrupt)?<code 339> (__IC3Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000c8          0x4 LONG 0x5aa4 DEFINED (__AltSPI2Interrupt)?<code 339> (__AltSPI2Interrupt):DEFINED (__SPI2Interrupt)?<code 339> (__SPI2Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000ca          0x4 LONG 0x5aa4 DEFINED (__AltC1Interrupt)?<code 339> (__AltC1Interrupt):DEFINED (__C1Interrupt)?<code 339> (__C1Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000cc          0x4 LONG 0x5aa4 DEFINED (__AltIC3Interrupt)?<code 339> (__AltIC3Interrupt):DEFINED (__IC3Interrupt)?<code 339> (__IC3Interrupt):<code 339> (__DefaultInterrupt)
                   0x0000ce          0x4 LONG 0x250e DEFINED (__AltIC4Interrupt)?<code 339> (__AltIC4Interrupt):DEFINED (__IC4Interrupt)?<code 339> (__IC4Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000d0          0x4 LONG 0x5a08 DEFINED (__AltIC5Interrupt)?<code 339> (__AltIC5Interrupt):DEFINED (__IC5Interrupt)?<code 339> (__IC5Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000d2          0x4 LONG 0x5a08 DEFINED (__AltIC6Interrupt)?<code 339> (__AltIC6Interrupt):DEFINED (__IC6Interrupt)?<code 339> (__IC6Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000d4          0x4 LONG 0x5a08 DEFINED (__AltOC5Interrupt)?<code 339> (__AltOC5Interrupt):DEFINED (__OC5Interrupt)?<code 339> (__OC5Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000d6          0x4 LONG 0x5a08 DEFINED (__AltOC6Interrupt)?<code 339> (__AltOC6Interrupt):DEFINED (__OC6Interrupt)?<code 339> (__OC6Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000d8          0x4 LONG 0x5a08 DEFINED (__AltOC7Interrupt)?<code 339> (__AltOC7Interrupt):DEFINED (__OC7Interrupt)?<code 339> (__OC7Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000da          0x4 LONG 0x5a08 DEFINED (__AltOC8Interrupt)?<code 339> (__AltOC8Interrupt):DEFINED (__OC8Interrupt)?<code 339> (__OC8Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000dc          0x4 LONG 0x5a08 DEFINED (__AltINT3Interrupt)?<code 339> (__AltINT3Interrupt):DEFINED (__INT3Interrupt)?<code 339> (__INT3Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000de          0x4 LONG 0x5a08 DEFINED (__AltINT4Interrupt)?<code 339> (__AltINT4Interrupt):DEFINED (__INT4Interrupt)?<code 339> (__INT4Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000e0          0x4 LONG 0x5a08 DEFINED (__AltC2Interrupt)?<code 339> (__AltC2Interrupt):DEFINED (__C2Interrupt)?<code 339> (__C2Interrupt):<code 339> (__DefaultInterrupt)
-                  0x0000e2          0x4 LONG 0x5a08 DEFINED (__AltPWMInterrupt)?<code 339> (__AltPWMInterrupt):DEFINED (__PWMInterrupt)?<code 339> (__PWMInterrupt):<code 339> (__DefaultInterrupt)
-                  0x0000e4          0x4 LONG 0x5a08 DEFINED (__AltQEIInterrupt)?<code 339> (__AltQEIInterrupt):DEFINED (__QEIInterrupt)?<code 339> (__QEIInterrupt):<code 339> (__DefaultInterrupt)
-                  0x0000e6          0x4 LONG 0x5a08 DEFINED (__AltDCIInterrupt)?<code 339> (__AltDCIInterrupt):DEFINED (__DCIInterrupt)?<code 339> (__DCIInterrupt):<code 339> (__DefaultInterrupt)
-                  0x0000e8          0x4 LONG 0x5a08 DEFINED (__AltLVDInterrupt)?<code 339> (__AltLVDInterrupt):DEFINED (__LVDInterrupt)?<code 339> (__LVDInterrupt):<code 339> (__DefaultInterrupt)
-                  0x0000ea          0x4 LONG 0x5a08 DEFINED (__AltFLTAInterrupt)?<code 339> (__AltFLTAInterrupt):DEFINED (__FLTAInterrupt)?<code 339> (__FLTAInterrupt):<code 339> (__DefaultInterrupt)
-                  0x0000ec          0x4 LONG 0x5a08 DEFINED (__AltFLTBInterrupt)?<code 339> (__AltFLTBInterrupt):DEFINED (__FLTBInterrupt)?<code 339> (__FLTBInterrupt):<code 339> (__DefaultInterrupt)
-                  0x0000ee          0x4 LONG 0x5a08 DEFINED (__AltInterrupt45)?<code 339> (__AltInterrupt45):DEFINED (__Interrupt45)?<code 339> (__Interrupt45):<code 339> (__DefaultInterrupt)
-                  0x0000f0          0x4 LONG 0x5a08 DEFINED (__AltInterrupt46)?<code 339> (__AltInterrupt46):DEFINED (__Interrupt46)?<code 339> (__Interrupt46):<code 339> (__DefaultInterrupt)
-                  0x0000f2          0x4 LONG 0x5a08 DEFINED (__AltInterrupt47)?<code 339> (__AltInterrupt47):DEFINED (__Interrupt47)?<code 339> (__Interrupt47):<code 339> (__DefaultInterrupt)
-                  0x0000f4          0x4 LONG 0x5a08 DEFINED (__AltInterrupt48)?<code 339> (__AltInterrupt48):DEFINED (__Interrupt48)?<code 339> (__Interrupt48):<code 339> (__DefaultInterrupt)
-                  0x0000f6          0x4 LONG 0x5a08 DEFINED (__AltInterrupt49)?<code 339> (__AltInterrupt49):DEFINED (__Interrupt49)?<code 339> (__Interrupt49):<code 339> (__DefaultInterrupt)
-                  0x0000f8          0x4 LONG 0x5a08 DEFINED (__AltInterrupt50)?<code 339> (__AltInterrupt50):DEFINED (__Interrupt50)?<code 339> (__Interrupt50):<code 339> (__DefaultInterrupt)
-                  0x0000fa          0x4 LONG 0x5a08 DEFINED (__AltInterrupt51)?<code 339> (__AltInterrupt51):DEFINED (__Interrupt51)?<code 339> (__Interrupt51):<code 339> (__DefaultInterrupt)
-                  0x0000fc          0x4 LONG 0x5a08 DEFINED (__AltInterrupt52)?<code 339> (__AltInterrupt52):DEFINED (__Interrupt52)?<code 339> (__Interrupt52):<code 339> (__DefaultInterrupt)
-                  0x0000fe          0x4 LONG 0x5a08 DEFINED (__AltInterrupt53)?<code 339> (__AltInterrupt53):DEFINED (__Interrupt53)?<code 339> (__Interrupt53):<code 339> (__DefaultInterrupt)
+                  0x0000d0          0x4 LONG 0x5aa4 DEFINED (__AltIC5Interrupt)?<code 339> (__AltIC5Interrupt):DEFINED (__IC5Interrupt)?<code 339> (__IC5Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000d2          0x4 LONG 0x5aa4 DEFINED (__AltIC6Interrupt)?<code 339> (__AltIC6Interrupt):DEFINED (__IC6Interrupt)?<code 339> (__IC6Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000d4          0x4 LONG 0x5aa4 DEFINED (__AltOC5Interrupt)?<code 339> (__AltOC5Interrupt):DEFINED (__OC5Interrupt)?<code 339> (__OC5Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000d6          0x4 LONG 0x5aa4 DEFINED (__AltOC6Interrupt)?<code 339> (__AltOC6Interrupt):DEFINED (__OC6Interrupt)?<code 339> (__OC6Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000d8          0x4 LONG 0x5aa4 DEFINED (__AltOC7Interrupt)?<code 339> (__AltOC7Interrupt):DEFINED (__OC7Interrupt)?<code 339> (__OC7Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000da          0x4 LONG 0x5aa4 DEFINED (__AltOC8Interrupt)?<code 339> (__AltOC8Interrupt):DEFINED (__OC8Interrupt)?<code 339> (__OC8Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000dc          0x4 LONG 0x5aa4 DEFINED (__AltINT3Interrupt)?<code 339> (__AltINT3Interrupt):DEFINED (__INT3Interrupt)?<code 339> (__INT3Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000de          0x4 LONG 0x5aa4 DEFINED (__AltINT4Interrupt)?<code 339> (__AltINT4Interrupt):DEFINED (__INT4Interrupt)?<code 339> (__INT4Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000e0          0x4 LONG 0x5aa4 DEFINED (__AltC2Interrupt)?<code 339> (__AltC2Interrupt):DEFINED (__C2Interrupt)?<code 339> (__C2Interrupt):<code 339> (__DefaultInterrupt)
+                  0x0000e2          0x4 LONG 0x5aa4 DEFINED (__AltPWMInterrupt)?<code 339> (__AltPWMInterrupt):DEFINED (__PWMInterrupt)?<code 339> (__PWMInterrupt):<code 339> (__DefaultInterrupt)
+                  0x0000e4          0x4 LONG 0x5aa4 DEFINED (__AltQEIInterrupt)?<code 339> (__AltQEIInterrupt):DEFINED (__QEIInterrupt)?<code 339> (__QEIInterrupt):<code 339> (__DefaultInterrupt)
+                  0x0000e6          0x4 LONG 0x5aa4 DEFINED (__AltDCIInterrupt)?<code 339> (__AltDCIInterrupt):DEFINED (__DCIInterrupt)?<code 339> (__DCIInterrupt):<code 339> (__DefaultInterrupt)
+                  0x0000e8          0x4 LONG 0x5aa4 DEFINED (__AltLVDInterrupt)?<code 339> (__AltLVDInterrupt):DEFINED (__LVDInterrupt)?<code 339> (__LVDInterrupt):<code 339> (__DefaultInterrupt)
+                  0x0000ea          0x4 LONG 0x5aa4 DEFINED (__AltFLTAInterrupt)?<code 339> (__AltFLTAInterrupt):DEFINED (__FLTAInterrupt)?<code 339> (__FLTAInterrupt):<code 339> (__DefaultInterrupt)
+                  0x0000ec          0x4 LONG 0x5aa4 DEFINED (__AltFLTBInterrupt)?<code 339> (__AltFLTBInterrupt):DEFINED (__FLTBInterrupt)?<code 339> (__FLTBInterrupt):<code 339> (__DefaultInterrupt)
+                  0x0000ee          0x4 LONG 0x5aa4 DEFINED (__AltInterrupt45)?<code 339> (__AltInterrupt45):DEFINED (__Interrupt45)?<code 339> (__Interrupt45):<code 339> (__DefaultInterrupt)
+                  0x0000f0          0x4 LONG 0x5aa4 DEFINED (__AltInterrupt46)?<code 339> (__AltInterrupt46):DEFINED (__Interrupt46)?<code 339> (__Interrupt46):<code 339> (__DefaultInterrupt)
+                  0x0000f2          0x4 LONG 0x5aa4 DEFINED (__AltInterrupt47)?<code 339> (__AltInterrupt47):DEFINED (__Interrupt47)?<code 339> (__Interrupt47):<code 339> (__DefaultInterrupt)
+                  0x0000f4          0x4 LONG 0x5aa4 DEFINED (__AltInterrupt48)?<code 339> (__AltInterrupt48):DEFINED (__Interrupt48)?<code 339> (__Interrupt48):<code 339> (__DefaultInterrupt)
+                  0x0000f6          0x4 LONG 0x5aa4 DEFINED (__AltInterrupt49)?<code 339> (__AltInterrupt49):DEFINED (__Interrupt49)?<code 339> (__Interrupt49):<code 339> (__DefaultInterrupt)
+                  0x0000f8          0x4 LONG 0x5aa4 DEFINED (__AltInterrupt50)?<code 339> (__AltInterrupt50):DEFINED (__Interrupt50)?<code 339> (__Interrupt50):<code 339> (__DefaultInterrupt)
+                  0x0000fa          0x4 LONG 0x5aa4 DEFINED (__AltInterrupt51)?<code 339> (__AltInterrupt51):DEFINED (__Interrupt51)?<code 339> (__Interrupt51):<code 339> (__DefaultInterrupt)
+                  0x0000fc          0x4 LONG 0x5aa4 DEFINED (__AltInterrupt52)?<code 339> (__AltInterrupt52):DEFINED (__Interrupt52)?<code 339> (__Interrupt52):<code 339> (__DefaultInterrupt)
+                  0x0000fe          0x4 LONG 0x5aa4 DEFINED (__AltInterrupt53)?<code 339> (__AltInterrupt53):DEFINED (__Interrupt53)?<code 339> (__Interrupt53):<code 339> (__DefaultInterrupt)
                     0x0000                  WREG0 = 0x0
                     0x0000                  _WREG0 = 0x0
                     0x0002                  WREG1 = 0x2
@@ -2419,238 +2420,239 @@ __c30_signature
  __c30_signature
                   0x0000a2          0x6 c:/program files (x86)/microchip/mplabc30/v3.25/bin/bin/../../lib\libm-coff.a(funpack2.o)
 
-.nbss               0x0800        0xe88
- .nbss              0x0800        0x73c ADInterrupt.o
-                    0x0800                  Ia_im
-                    0x0802                  Ic_im
-                    0x0804                  ADI
-                    0x0822                  filter_bufUab
-                    0x08ec                  filter_bufUbc
-                    0x09b6                  filter_bufUca
-                    0x0a80                  filter_bufIa
-                    0x0b4a                  filter_bufIb
-                    0x0c14                  filter_bufIc
-                    0x0cde                  filter_bufIn
-                    0x0da8                  filter_bufPa
- .nbss              0x0f3c        0x398 MainCont.o
-                    0x0f3e                  EEPROMADDR
-                    0x0f40                  lowVoltageTest
-                    0x0f42                  Fault
-                    0x0f44                  Functionswitch
-                    0x0f46                  Protectswitch
-                    0x0f48                  Protectswitch1
-                    0x0f4a                  MainParams
-                    0x0ff2                  StartState
-                    0x0ff4                  StartParams
-                    0x10c0                  ProtectParams
-                    0x10f8                  AdcParams
-                    0x11ae                  zcd_mgr
-                    0x11c2                  MB
-                    0x12cc                  powerOnDly1
-                    0x12ce                  lowVoltageCnt
-                    0x12d0                  Ia_imcont
-                    0x12d2                  Ic_imcont
- .nbss              0x12d4        0x1a8 Uart2.o
-                    0x12d4                  Uart2
-                    0x12d6                  U2TxRx
-                    0x1474                  SystemStatusBits
-                    0x1476                  inputBits
-                    0x1478                  outputBits
-                    0x147a                  Uart232
- .nbss              0x147c        0x108 Uart1ModBus.o
-                    0x147c                  Modbus_Regs
-                    0x157c                  ulTempCalc
-                    0x1580                  uSpan
- .nbss              0x1584         0x68 IO.o
-                    0x1584                  OUTPUT_EXTERN_READY
-                    0x1586                  OUTPUT_EXTERN_ALARM
-                    0x1588                  OUTPUT_EXTERN_TRIP
-                    0x158a                  OUTPUT_NO_USE
-                    0x158c                  OUTPUT_EXTERN_TRIGGER
-                    0x158e                  Input
-                    0x1590                  inputStartCnt1
-                    0x1592                  inputStartCnt2
-                    0x1594                  inputStartCnt3
-                    0x1596                  inputStartCnt4
-                    0x1598                  inputStopCnt1
-                    0x159a                  inputStopCnt2
-                    0x159c                  inputStopCnt3
-                    0x159e                  inputStopCnt4
-                    0x15a0                  inputReadyCnt1
-                    0x15a2                  inputReadyCnt2
-                    0x15a4                  inputRunCheckCnt1
-                    0x15a6                  inputRunCheckCnt2
-                    0x15a8                  inputNoUseCnt1
-                    0x15aa                  inputNoUseCnt2
-                    0x15ac                  input_in6Cnt1
-                    0x15ae                  input_in6Cnt2
-                    0x15b0                  input_in7Cnt1
-                    0x15b2                  input_in7Cnt2
-                    0x15b4                  input_in8Cnt1
-                    0x15b6                  input_in8Cnt2
-                    0x15b8                  output_sccCnt1
-                    0x15ba                  output_scoCnt1
-                    0x15bc                  inputStartCnt11
-                    0x15be                  inputStopCnt11
-                    0x15c0                  inputReadyCnt11
-                    0x15c2                  inputRunCheckCnt11
-                    0x15c4                  inputNoUseCnt11
-                    0x15c6                  outputcnt
-                    0x15c8                  inputX1
-                    0x15ca                  inputX2
-                    0x15cc                  inputX3
-                    0x15ce                  inputX4
-                    0x15d0                  inputX5
-                    0x15d2                  inputX6
-                    0x15d4                  inputX7
-                    0x15d6                  inputX8
-                    0x15d8                  inputX9
-                    0x15da                  outputY1
-                    0x15dc                  outputY2
-                    0x15de                  outputY3
-                    0x15e0                  outputY4
-                    0x15e2                  outputY5
-                    0x15e4                  outputY6
-                    0x15e6                  outputY7
-                    0x15e8                  outputY8
-                    0x15ea                  outputY9
- .nbss              0x15ec         0x54 Protect1.o
-                    0x15ec                  phasecompareError
-                    0x15ee                  compareACnt
-                    0x15f0                  buf
-                    0x15f2                  poweroffcnt
-                    0x15f4                  phaseErrCnt1
-                    0x15f6                  phaseErrCnt2
-                    0x15f8                  phaseErrCnt3
-                    0x15fa                  uaCnt1
-                    0x15fc                  ubCnt1
-                    0x15fe                  ucCnt1
-                    0x1600                  uaCnt3
-                    0x1602                  ubCnt3
-                    0x1604                  ucCnt3
-                    0x1606                  overIaCnt1
-                    0x1608                  overIcCnt1
-                    0x160a                  overTCnt1
-                    0x160c                  LowerIaCnt1
-                    0x160e                  LowerIcCnt1
-                    0x1610                  RoverIaCnt1
-                    0x1612                  RoverIaCnt2
-                    0x1614                  RoverIcCnt1
-                    0x1616                  overInCnt1
-                    0x1618                  unbalanceICnt1
-                    0x161a                  noPowerCnt1
-                    0x161c                  ATSTcnt1
-                    0x161e                  StartOFTOK
-                    0x1620                  phaseACnt
-                    0x1622                  newPhaseACnt
-                    0x1624                  oldPhaseACnt
-                    0x1626                  Acnt
-                    0x1628                  newState
-                    0x162a                  oldState
-                    0x162c                  newcompareACnt
-                    0x162e                  oldcompareACnt
-                    0x1630                  phasecompareOKcnt
-                    0x1632                  phasecompareErrorcnt
-                    0x1634                  wt1
-                    0x1638                  Dlta_t
-                    0x163c                  Dltat
- .nbss              0x1640         0x1e PhyVol.o
-                    0x1642                  zeroCrossCnt1
-                    0x1644                  Feedback
-                    0x1646                  feedBackACnt
-                    0x1648                  feedBackBCnt
-                    0x164a                  feedBackCCnt
-                    0x164c                  actual_zero_flag
-                    0x164d                  actual_zero_flag1
-                    0x164e                  phaseFcnt
-                    0x1650                  phaseRcnt
-                    0x1652                  phaseEcnt
-                    0x1654                  compareACnt1
-                    0x1656                  newcompareACnt1
-                    0x1658                  oldcompareACnt1
-                    0x165a                  current_capture
-                    0x165c                  interval
- .nbss              0x165e         0x16 RelayFlow.o
-                    0x165e                  Relay
-                    0x1660                  SysStatus
-                    0x1662                  stopFlag
-                    0x1664                  startDelayCnt
-                    0x1666                  startcompare
-                    0x1668                  stopDelayCnt
-                    0x166a                  orderClose
-                    0x166c                  orderCloseCnt
-                    0x166e                  orderOpen
-                    0x1670                  turnRunCnt
-                    0x1672                  normalstopCnt
- .nbss              0x1674         0x14 Current.o
-                    0x1674                  Delay2sCnt1
-                    0x1676                  Delay2sCnt2
-                    0x1678                  samcnt1
-                    0x167a                  reducecnt1
-                    0x167c                  reducecnt2
-                    0x167e                  ulCofTemp1
-                    0x1682                  TemporaryAdcDescend
-                    0x1684                  pwturnflag
-                    0x1686                  PULSEWidth1
+.nbss               0x0800        0xe94
+ .nbss              0x0800        0x748 ADInterrupt.o
+                    0x080c                  Ia_im
+                    0x080e                  Ic_im
+                    0x0810                  ADI
+                    0x082e                  filter_bufUab
+                    0x08f8                  filter_bufUbc
+                    0x09c2                  filter_bufUca
+                    0x0a8c                  filter_bufIa
+                    0x0b56                  filter_bufIb
+                    0x0c20                  filter_bufIc
+                    0x0cea                  filter_bufIn
+                    0x0db4                  filter_bufPa
+ .nbss              0x0f48        0x398 MainCont.o
+                    0x0f4a                  EEPROMADDR
+                    0x0f4c                  lowVoltageTest
+                    0x0f4e                  Fault
+                    0x0f50                  Functionswitch
+                    0x0f52                  Protectswitch
+                    0x0f54                  Protectswitch1
+                    0x0f56                  MainParams
+                    0x0ffe                  StartState
+                    0x1000                  StartParams
+                    0x10cc                  ProtectParams
+                    0x1104                  AdcParams
+                    0x11ba                  zcd_mgr
+                    0x11ce                  MB
+                    0x12d8                  powerOnDly1
+                    0x12da                  lowVoltageCnt
+                    0x12dc                  Ia_imcont
+                    0x12de                  Ic_imcont
+ .nbss              0x12e0        0x1a8 Uart2.o
+                    0x12e0                  Uart2
+                    0x12e2                  U2TxRx
+                    0x1480                  SystemStatusBits
+                    0x1482                  inputBits
+                    0x1484                  outputBits
+                    0x1486                  Uart232
+ .nbss              0x1488        0x108 Uart1ModBus.o
+                    0x1488                  Modbus_Regs
+                    0x1588                  ulTempCalc
+                    0x158c                  uSpan
+ .nbss              0x1590         0x68 IO.o
+                    0x1590                  OUTPUT_EXTERN_READY
+                    0x1592                  OUTPUT_EXTERN_ALARM
+                    0x1594                  OUTPUT_EXTERN_TRIP
+                    0x1596                  OUTPUT_NO_USE
+                    0x1598                  OUTPUT_EXTERN_TRIGGER
+                    0x159a                  Input
+                    0x159c                  inputStartCnt1
+                    0x159e                  inputStartCnt2
+                    0x15a0                  inputStartCnt3
+                    0x15a2                  inputStartCnt4
+                    0x15a4                  inputStopCnt1
+                    0x15a6                  inputStopCnt2
+                    0x15a8                  inputStopCnt3
+                    0x15aa                  inputStopCnt4
+                    0x15ac                  inputReadyCnt1
+                    0x15ae                  inputReadyCnt2
+                    0x15b0                  inputRunCheckCnt1
+                    0x15b2                  inputRunCheckCnt2
+                    0x15b4                  inputNoUseCnt1
+                    0x15b6                  inputNoUseCnt2
+                    0x15b8                  input_in6Cnt1
+                    0x15ba                  input_in6Cnt2
+                    0x15bc                  input_in7Cnt1
+                    0x15be                  input_in7Cnt2
+                    0x15c0                  input_in8Cnt1
+                    0x15c2                  input_in8Cnt2
+                    0x15c4                  output_sccCnt1
+                    0x15c6                  output_scoCnt1
+                    0x15c8                  inputStartCnt11
+                    0x15ca                  inputStopCnt11
+                    0x15cc                  inputReadyCnt11
+                    0x15ce                  inputRunCheckCnt11
+                    0x15d0                  inputNoUseCnt11
+                    0x15d2                  outputcnt
+                    0x15d4                  inputX1
+                    0x15d6                  inputX2
+                    0x15d8                  inputX3
+                    0x15da                  inputX4
+                    0x15dc                  inputX5
+                    0x15de                  inputX6
+                    0x15e0                  inputX7
+                    0x15e2                  inputX8
+                    0x15e4                  inputX9
+                    0x15e6                  outputY1
+                    0x15e8                  outputY2
+                    0x15ea                  outputY3
+                    0x15ec                  outputY4
+                    0x15ee                  outputY5
+                    0x15f0                  outputY6
+                    0x15f2                  outputY7
+                    0x15f4                  outputY8
+                    0x15f6                  outputY9
+ .nbss              0x15f8         0x54 Protect1.o
+                    0x15f8                  phasecompareError
+                    0x15fa                  compareACnt
+                    0x15fc                  buf
+                    0x15fe                  poweroffcnt
+                    0x1600                  phaseErrCnt1
+                    0x1602                  phaseErrCnt2
+                    0x1604                  phaseErrCnt3
+                    0x1606                  uaCnt1
+                    0x1608                  ubCnt1
+                    0x160a                  ucCnt1
+                    0x160c                  uaCnt3
+                    0x160e                  ubCnt3
+                    0x1610                  ucCnt3
+                    0x1612                  overIaCnt1
+                    0x1614                  overIcCnt1
+                    0x1616                  overTCnt1
+                    0x1618                  LowerIaCnt1
+                    0x161a                  LowerIcCnt1
+                    0x161c                  RoverIaCnt1
+                    0x161e                  RoverIaCnt2
+                    0x1620                  RoverIcCnt1
+                    0x1622                  overInCnt1
+                    0x1624                  unbalanceICnt1
+                    0x1626                  noPowerCnt1
+                    0x1628                  ATSTcnt1
+                    0x162a                  StartOFTOK
+                    0x162c                  phaseACnt
+                    0x162e                  newPhaseACnt
+                    0x1630                  oldPhaseACnt
+                    0x1632                  Acnt
+                    0x1634                  newState
+                    0x1636                  oldState
+                    0x1638                  newcompareACnt
+                    0x163a                  oldcompareACnt
+                    0x163c                  phasecompareOKcnt
+                    0x163e                  phasecompareErrorcnt
+                    0x1640                  wt1
+                    0x1644                  Dlta_t
+                    0x1648                  Dltat
+ .nbss              0x164c         0x1e PhyVol.o
+                    0x164e                  zeroCrossCnt1
+                    0x1650                  Feedback
+                    0x1652                  feedBackACnt
+                    0x1654                  feedBackBCnt
+                    0x1656                  feedBackCCnt
+                    0x1658                  actual_zero_flag
+                    0x1659                  actual_zero_flag1
+                    0x165a                  phaseFcnt
+                    0x165c                  phaseRcnt
+                    0x165e                  phaseEcnt
+                    0x1660                  compareACnt1
+                    0x1662                  newcompareACnt1
+                    0x1664                  oldcompareACnt1
+                    0x1666                  current_capture
+                    0x1668                  interval
+ .nbss              0x166a         0x16 RelayFlow.o
+                    0x166a                  Relay
+                    0x166c                  SysStatus
+                    0x166e                  stopFlag
+                    0x1670                  startDelayCnt
+                    0x1672                  startcompare
+                    0x1674                  stopDelayCnt
+                    0x1676                  orderClose
+                    0x1678                  orderCloseCnt
+                    0x167a                  orderOpen
+                    0x167c                  turnRunCnt
+                    0x167e                  normalstopCnt
+ .nbss              0x1680         0x14 Current.o
+                    0x1680                  Delay2sCnt1
+                    0x1682                  Delay2sCnt2
+                    0x1684                  samcnt1
+                    0x1686                  reducecnt1
+                    0x1688                  reducecnt2
+                    0x168a                  ulCofTemp1
+                    0x168e                  TemporaryAdcDescend
+                    0x1690                  pwturnflag
+                    0x1692                  PULSEWidth1
 
-.ndata              0x1688         0x1c
- .ndata             0x1688         0x10 RelayFlow.o
-                    0x1688                  stopFlowCnt
-                    0x168a                  stopAppCnt
-                    0x168c                  runOpenCmd
-                    0x168e                  runOpenCnt
-                    0x1690                  runCloseCnt
-                    0x1692                  runfeedbackcnt
-                    0x1694                  step11
-                    0x1696                  step12
- .ndata             0x1698          0xc PhyVol.o
-                    0x1698                  ICflag
-                    0x1699                  ICcnt
-                    0x169a                  step4
-                    0x169c                  step5
-                    0x169e                  step6
-                    0x16a0                  step7
-                    0x16a2                  last_capture
+.ndata              0x1694         0x1c
+ .ndata             0x1694         0x10 RelayFlow.o
+                    0x1694                  stopFlowCnt
+                    0x1696                  stopAppCnt
+                    0x1698                  runOpenCmd
+                    0x169a                  runOpenCnt
+                    0x169c                  runCloseCnt
+                    0x169e                  runfeedbackcnt
+                    0x16a0                  step11
+                    0x16a2                  step12
+ .ndata             0x16a4          0xc PhyVol.o
+                    0x16a4                  ICflag
+                    0x16a5                  ICcnt
+                    0x16a6                  step4
+                    0x16a8                  step5
+                    0x16aa                  step6
+                    0x16ac                  step7
+                    0x16ae                  last_capture
 
-.nbss               0x16a4         0x12
- .nbss              0x16a4          0xc T1_CTRL.o
-                    0x16a4                  SysTime
-                    0x16a6                  sysTimeCnt1
-                    0x16a8                  sysTimeCnt2
-                    0x16aa                  sysTimeCnt3
-                    0x16ac                  sysTimeCnt4
-                    0x16ae                  msCnt1
- .nbss              0x16b0          0x6 Delays.o
-                    0x16b0                  dlyCnt1
-                    0x16b2                  dlyCnt2
-                    0x16b4                  dlyCnt3
+.nbss               0x16b0         0x12
+ .nbss              0x16b0          0xc T1_CTRL.o
+                    0x16b0                  SysTime
+                    0x16b2                  sysTimeCnt1
+                    0x16b4                  sysTimeCnt2
+                    0x16b6                  sysTimeCnt3
+                    0x16b8                  sysTimeCnt4
+                    0x16ba                  msCnt1
+ .nbss              0x16bc          0x6 Delays.o
+                    0x16bc                  dlyCnt1
+                    0x16be                  dlyCnt2
+                    0x16c0                  dlyCnt3
 
-.ndata              0x16b6          0xc
- .ndata             0x16b6          0x6 IO.o
-                    0x16b6                  step1
-                    0x16b8                  step13
-                    0x16ba                  step14
- .ndata             0x16bc          0x4 Protect1.o
-                    0x16bc                  LT
-                    0x16be                  step2
- .ndata             0x16c0          0x2 ADInterrupt.o
-                    0x16c0                  adii
+.ndata              0x16c2          0xe
+ .ndata             0x16c2          0x6 IO.o
+                    0x16c2                  step1
+                    0x16c4                  step13
+                    0x16c6                  step14
+ .ndata             0x16c8          0x4 ADInterrupt.o
+                    0x16c8                  adii
+                    0x16ca                  AdcZeroReady
+ .ndata             0x16cc          0x4 Protect1.o
+                    0x16cc                  LT
+                    0x16ce                  step2
 
-.nbss               0x16c2          0x2
- .nbss              0x16c2          0x2 init5011.o
-                    0x16c2                  PULSEWidth
+.nbss               0x16d0          0x2
+ .nbss              0x16d0          0x2 init5011.o
+                    0x16d0                  PULSEWidth
 
-.ndata              0x16c4          0x4
- .ndata             0x16c4          0x2 MainCont.o
-                    0x16c4                  Dsp_State_Start
- .ndata             0x16c6          0x2 T1_CTRL.o
-                    0x16c6                  step3
+.ndata              0x16d2          0x4
+ .ndata             0x16d2          0x2 MainCont.o
+                    0x16d2                  Dsp_State_Start
+ .ndata             0x16d4          0x2 T1_CTRL.o
+                    0x16d4                  step3
 
-.nbss               0x16c8          0x2
- .nbss              0x16c8          0x2 c:/program files (x86)/microchip/mplabc30/v3.25/bin/bin/../../lib\libm-coff.a(errno.o)
-                    0x16c8                  errno
+.nbss               0x16d6          0x2
+ .nbss              0x16d6          0x2 c:/program files (x86)/microchip/mplabc30/v3.25/bin/bin/../../lib\libm-coff.a(errno.o)
+                    0x16d6                  errno
 
-.text             0x000554       0x53b6
+.text             0x000554       0x5450
  .text            0x000554       0x1406 Uart2.o
                   0x000554                  Uart2RxErrApp
                   0x00058c                  Uart2App
@@ -2700,7 +2702,7 @@ __c30_signature
                   0x002fa8                  Update_Modbus_Registers
                   0x00321a                  Write_Modbus_Command
                   0x0032aa                  CRC16_Check
- .text            0x00331a        0x754 RelayFlow.o
+ .text            0x00331a        0x75a RelayFlow.o
                   0x00331a                  StartDataIni
                   0x0033f4                  StopFlow
                   0x003422                  RequestRunOpenPulse
@@ -2708,61 +2710,61 @@ __c30_signature
                   0x00346a                  RunClose
                   0x0034c8                  NormalStop
                   0x00352e                  RelayFlow
-                  0x0039a6                  EEWrFaultLastTime
-                  0x003a0a                  EEWrLastStartTime
- .text            0x003a6e        0x692 Protect1.o
-                  0x003a6e                  phasecompare
-                  0x003b24                  Frequencydetect1
-                  0x003c04                  SR_overload
-                  0x003cc2                  StartOFTProtect
-                  0x003d22                  UProtect1
-                  0x003d8a                  UProtect2
-                  0x003dfa                  ZeroIprotect
-                  0x003e1e                  OverIProtect
-                  0x003e60                  LowerIProtect
-                  0x003ea2                  OverTProtect
-                  0x003ec6                  UnbalanceIProtect
-                  0x003fae                  poweroffprotect
-                  0x003fd2                  SCRProtect
-                  0x004016                  NoPowerCheck
-                  0x00403c                  Protect
- .text            0x004100        0x5e8 T1_CTRL.o
-                  0x004100                  _T1Interrupt
-                  0x0041a8                  SoftStart
-                  0x0045a2                  SoftStop1Ms
-                  0x004666                  SoftStop2
- .text            0x0046e8        0x5dc IO.o
-                  0x0046e8                  IORead
- .text            0x004cc4        0x53e Current.o
-                  0x004cc4                  AdcDescend
-                  0x004f42                  CurrentCheck
- .text            0x005202        0x518 ADInterrupt.o
-                  0x005202                  InitAD
-                  0x0052b4                  _ADCInterrupt
- .text            0x00571a        0x142 MainCont.o
-                  0x00571a                  switch_signal_source
-                  0x005746                  monitor_signal_quality
-                  0x005770                  main
- .text            0x00585c         0xae DataEEPROM.o
-                  0x00585c                  ReadEE
-                  0x005876                  EraseEE
-                  0x0058be                  WriteEE
+                  0x0039ac                  EEWrFaultLastTime
+                  0x003a10                  EEWrLastStartTime
+ .text            0x003a74        0x692 Protect1.o
+                  0x003a74                  phasecompare
+                  0x003b2a                  Frequencydetect1
+                  0x003c0a                  SR_overload
+                  0x003cc8                  StartOFTProtect
+                  0x003d28                  UProtect1
+                  0x003d90                  UProtect2
+                  0x003e00                  ZeroIprotect
+                  0x003e24                  OverIProtect
+                  0x003e66                  LowerIProtect
+                  0x003ea8                  OverTProtect
+                  0x003ecc                  UnbalanceIProtect
+                  0x003fb4                  poweroffprotect
+                  0x003fd8                  SCRProtect
+                  0x00401c                  NoPowerCheck
+                  0x004042                  Protect
+ .text            0x004106        0x5e8 T1_CTRL.o
+                  0x004106                  _T1Interrupt
+                  0x0041ae                  SoftStart
+                  0x0045a8                  SoftStop1Ms
+                  0x00466c                  SoftStop2
+ .text            0x0046ee        0x5dc IO.o
+                  0x0046ee                  IORead
+ .text            0x004cca        0x5ac ADInterrupt.o
+                  0x004cca                  InitAD
+                  0x004d9c                  _ADCInterrupt
+ .text            0x005276        0x53e Current.o
+                  0x005276                  AdcDescend
+                  0x0054f4                  CurrentCheck
+ .text            0x0057b4        0x142 MainCont.o
+                  0x0057b4                  switch_signal_source
+                  0x0057e0                  monitor_signal_quality
+                  0x00580a                  main
+ .text            0x0058f6         0xae DataEEPROM.o
+                  0x0058f6                  ReadEE
+                  0x005910                  EraseEE
+                  0x005958                  WriteEE
 
-.dinit            0x00590a         0x9c
- .dinit           0x00590a         0x9c data_init
+.dinit            0x0059a4         0x9e
+ .dinit           0x0059a4         0x9e data_init
 
-.text             0x0059a6         0x62
- .text            0x0059a6         0x62 Delays.o
-                  0x0059a6                  Delay10ms
-                  0x0059c4                  Delay3s
-                  0x0059e2                  Delay60ms
+.text             0x005a42         0x62
+ .text            0x005a42         0x62 Delays.o
+                  0x005a42                  Delay10ms
+                  0x005a60                  Delay3s
+                  0x005a7e                  Delay60ms
 
-.isr              0x005a08          0x2
- .isr             0x005a08          0x2 default_isr
-                  0x005a08                  _DefaultInterrupt
+.isr              0x005aa4          0x2
+ .isr             0x005aa4          0x2 default_isr
+                  0x005aa4                  _DefaultInterrupt
 
-_0334c1506a227bd0
+_0344c1506aae32cf
                     0xfc00        0x100 load address 0x7ffc00  
- _0334c1506a227bd0
+ _0344c1506aae32cf
                     0xfc00        0x100 MainCont.o
                     0xfc00                  EPConfigS

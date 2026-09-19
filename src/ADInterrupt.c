@@ -11,12 +11,29 @@ unsigned int adii=0;
 #define AD_BASE  0
 
 #define FILTER_N2 100
+#define ZERO_CAL_N 256U
+
+/* Power-on calibration requires zero current and a settled analog front end. */
+static signed long zero_sum_ia;
+static signed long zero_sum_ic;
+static unsigned int zero_count;
+static signed int zero_ic;
+volatile unsigned int AdcZeroReady = 0;
 
 unsigned int   Ia_im;
 unsigned int   Ic_im;
 
 void InitAD(void)
 {
+    IEC0bits.ADIE = 0;
+    ADCON1bits.ADON = 0;
+    zero_sum_ia = 0;
+    zero_sum_ic = 0;
+    zero_count = 0;
+    zero_ic = 0;
+    AdcParams.ad_z = 0;
+    AdcParams.Count = 0;
+    AdcZeroReady = 0;
 // 1.配置端口引脚作为模拟输入，将相应位置0
     ADPCFG = 0xFFFF;        // Set all ports digital
     ADPCFGbits.PCFG8 = 0;   // AN8 analog
@@ -79,7 +96,6 @@ void InitAD(void)
     IEC0bits.ADIE = 1;   //使能AD中断
 
 
-AdcParams.Count=0;
 }
 
 signed int filter_bufUab[FILTER_N2+1];
@@ -119,17 +135,33 @@ void __attribute__((__interrupt__)) _ADCInterrupt(void)
        long qIn1_old;
        long qPa;
        long qPa_old;
-      signed int ad_zero=20;
-      
-   if(AdcParams.Count<=AdcParams.FILTER_N)
-     {AdcParams.Count++;
-      if(ADCBUF4>0 &&ADCBUF4<ad_zero)
-      {
-      ad_zero=ADCBUF4;
-      AdcParams.ad_z=ad_zero;
-      }
-     }
-      
+       signed int raw_ia = (signed int)ADCBUF4;
+       signed int raw_ic = (signed int)ADCBUF6;
+
+   if(AdcParams.Count < AdcParams.FILTER_N)
+   {AdcParams.Count++;}
+
+   if(!AdcZeroReady)
+   {
+       if(zero_count < ZERO_CAL_N)
+       {
+           zero_sum_ia += (signed long)raw_ia;
+           zero_sum_ic += (signed long)raw_ic;
+           zero_count++;
+           if(zero_count == ZERO_CAL_N)
+           {
+               AdcParams.ad_z = (signed int)(zero_sum_ia / (signed long)ZERO_CAL_N);
+               zero_ic = (signed int)(zero_sum_ic / (signed long)ZERO_CAL_N);
+           }
+       }
+       else
+       {
+           /* Flush samples using the old offsets before allowing a start. */
+           zero_count++;
+           if(zero_count >= ZERO_CAL_N + AdcParams.FILTER_N1)
+           {AdcZeroReady = 1;}
+       }
+   }
 
          AdcParams.Uab_Iv  = ADCBUF0; //电压
          AdcParams.Ubc_Iv  = ADCBUF1; 
@@ -140,13 +172,7 @@ void __attribute__((__interrupt__)) _ADCInterrupt(void)
 
         AdcParams.In_Iv= ADCBUF3; //零序电流
         
-        AdcParams.Ia_Iv=ADCBUF4;  //A相电流
-
-        if(AdcParams.Ia_Iv>0)
-        {AdcParams.Ia_Iv=AdcParams.Ia_Iv-AdcParams.ad_z;}
-        else
-        {AdcParams.Ia_Iv=AdcParams.Ia_Iv-AdcParams.ad_z;}
-
+        AdcParams.Ia_Iv = raw_ia - AdcParams.ad_z;
        	//AdcParams.siAdTemp1 = ADCBUF4;
         //AdcParams.siAdTemp2 = AdcParams.siAdTemp1;
 
@@ -155,15 +181,7 @@ void __attribute__((__interrupt__)) _ADCInterrupt(void)
 
         
        
-         AdcParams.Ic_Iv= ADCBUF6;
-
-         if(AdcParams.Ic_Iv>0)
-        {AdcParams.Ic_Iv=AdcParams.Ic_Iv-AdcParams.ad_z;}
-        else
-        {AdcParams.Ic_Iv=AdcParams.Ic_Iv-AdcParams.ad_z;}
-
-
-
+        AdcParams.Ic_Iv = raw_ic - zero_ic;
 
        	AdcParams.Ib_Iv = -AdcParams.Ia_Iv-AdcParams.Ic_Iv;
 

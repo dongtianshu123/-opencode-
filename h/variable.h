@@ -623,6 +623,7 @@ extern tStartState StartState;
 extern tStartParams StartParams;
 extern tProtectParams ProtectParams;  
 extern tAdcParams AdcParams;
+extern volatile unsigned int AdcZeroReady;
 extern tUart2	Uart2;
 extern tInput  Input;
 extern unsigned int stopFlag;
