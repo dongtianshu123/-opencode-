@@ -258,6 +258,7 @@ typedef struct{
     unsigned long Data;
     unsigned int OutData;
     unsigned int LoopData;
+    unsigned int LoopData_slow;
  	unsigned int MaxLoopData;
     unsigned long StartTimeCount;
     unsigned int AdjustData;
@@ -340,6 +341,8 @@ unsigned int K8_relay;
 
 unsigned int start_class;
 unsigned int run_class;
+
+unsigned int FirstReachFlag;
 
 }tStartParams;
 
@@ -613,6 +616,7 @@ typedef struct {
 extern tRelay Relay;
 extern eSysStatus SysStatus;
 extern tSysTime SysTime;
+extern volatile unsigned int CurrentTick10ms;
 extern tFault Fault;
 extern tFeedback Feedback;
 extern tFunctionswitch Functionswitch;

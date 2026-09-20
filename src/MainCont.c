@@ -186,6 +186,7 @@ ProtectParams.intevalmin=StartParams.StartOverFre;  //当前允许起动间隔写为参数设
 
 		if(SysTime.Ms10)
 		{   
+            SysTime.Ms10 = 0; /* Consume before work so a new tick remains pending. */
 //            monitor_signal_quality();
             AdcDescend();
             if (StartParams.ControlMode!=4)
@@ -205,7 +206,6 @@ ProtectParams.intevalmin=StartParams.StartOverFre;  //当前允许起动间隔写为参数设
 			{SoftStop2();}
             phasecompare();
             Frequencydetect1();
-			SysTime.Ms10 = 0;
 			
             Update_Modbus_Registers();
 			Uart2RxErrApp();

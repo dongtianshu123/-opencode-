@@ -11,6 +11,10 @@
 #define	I_INCREASE		100
 
 
+/* CarUpTimesIa/Ic are timing-active markers (0/1), reset by StartDataIni. */
+static unsigned int above_since_ia;
+static unsigned int above_since_ic;
+
 unsigned int Delay2sCnt1;
 unsigned int Delay2sCnt2;
 unsigned int samcnt1;
@@ -135,6 +139,7 @@ void AdcDescend(void)
 }
 void CurrentCheck(void)
   {
+    unsigned int now = CurrentTick10ms;
 	
 	if((step11==3)&&(StartState.stopflag==0))  //锟斤拷锟斤拷锟叫伙拷锟斤拷锟斤拷锟斤拷锟斤拷模式锟铰和凤拷锟斤拷停模式锟铰诧拷锟叫讹拷
 	{
@@ -148,25 +153,30 @@ void CurrentCheck(void)
 		StartParams.StartDownCurrent = StartParams.StartCurrentOld - StartParams.StartCurrent;
 		StartParams.StartCurrentOld = StartParams.StartCurrent;
 			
-        if((MainParams.Ia > (ProtectParams.RatingCurrent )) && (StartState.UpCarIaF == 0) )
-		  {
-			
-			if(AdcParams.CarUpTimesIa < StartParams.I_increase) 
-			{
-               AdcParams.CarUpTimesIa++;
-			}
+        /* Preserve the starting peak before qualification completes. */
+        if(MainParams.Ia > AdcParams.MaxIa)
+        {AdcParams.MaxIa = MainParams.Ia;}
+
+        if(!StartState.UpCarIaF)
+        {
+            if(MainParams.Ia > ProtectParams.RatingCurrent)
+            {
+                if(AdcParams.CarUpTimesIa == 0)
+                {
+                    above_since_ia = now;
+                    AdcParams.CarUpTimesIa = 1;
+                }
+                /* Unsigned subtraction handles the 16-bit clock rollover. */
+                if((unsigned int)(now - above_since_ia) >= StartParams.I_increase)
+                {StartState.UpCarIaF = 1;}
+            }
             else
-            {StartState.UpCarIaF = 1;}
-		  }
+            {AdcParams.CarUpTimesIa = 0;}
+        }
 
         if(StartState.UpCarIaF)// 更新历史最大电流
           {
-		    if(MainParams.Ia > AdcParams.MaxIa)
-		      {
-		        AdcParams.MaxIa = MainParams.Ia;
-		      }
-                
-		    else if (MainParams.Ia < AdcParams.MaxIa )
+		    if (MainParams.Ia < AdcParams.MaxIa )
 		       {
            
 			    if(StartState.UpCarIaF && MainParams.Ua>50 )
@@ -223,26 +233,30 @@ void CurrentCheck(void)
 /***************************************************************************************************/
 /***************************************************************************************************/			
 			
-      if((MainParams.Ic > (ProtectParams.RatingCurrent )) && (StartState.UpCarIcF == 0) )
-	     {
-			
-			if(AdcParams.CarUpTimesIc < StartParams.I_increase) 
-			{
-               AdcParams.CarUpTimesIc++;
-			}
+      /* Preserve the starting peak before qualification completes. */
+        if(MainParams.Ic > AdcParams.MaxIc)
+        {AdcParams.MaxIc = MainParams.Ic;}
+
+        if(!StartState.UpCarIcF)
+        {
+            if(MainParams.Ic > ProtectParams.RatingCurrent)
+            {
+                if(AdcParams.CarUpTimesIc == 0)
+                {
+                    above_since_ic = now;
+                    AdcParams.CarUpTimesIc = 1;
+                }
+                /* Unsigned subtraction handles the 16-bit clock rollover. */
+                if((unsigned int)(now - above_since_ic) >= StartParams.I_increase)
+                {StartState.UpCarIcF = 1;}
+            }
             else
-            {StartState.UpCarIcF = 1;}
+            {AdcParams.CarUpTimesIc = 0;}
+        }
 
-
-	     }
-      if(StartState.UpCarIcF)// 更新历史最大电流
+        if(StartState.UpCarIcF)// 更新历史最大电流
          {
-		        if(MainParams.Ic > AdcParams.MaxIc)
-		          {
-		             AdcParams.MaxIc = MainParams.Ic;
-		          }
-                
-		        else if (MainParams.Ic < AdcParams.MaxIc )
+		        if (MainParams.Ic < AdcParams.MaxIc )
 		          {
            
 			        if(StartState.UpCarIcF && MainParams.Uc>50 )
@@ -299,6 +313,8 @@ void CurrentCheck(void)
           StartState.UpCarIcF=0;
           reducecnt1=0;
           reducecnt2=0;
+          Delay2sCnt1=0;
+          Delay2sCnt2=0;
           AdcParams.MaxIa=0;
           AdcParams.MaxIc=0;
 

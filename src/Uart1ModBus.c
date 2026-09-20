@@ -5,36 +5,37 @@
 *********************************************************************************************************
 */
 
-/* ¼Ä´æÆ÷µØÖ·¶¨Òå - Ó³Éäµ½ÈíÆğ¶¯Æ÷ÄÚ²¿±äÁ¿ */
-#define REG_SYS_STATUS    0x0000  // ÏµÍ³×´Ì¬ (Ö»¶Á)
-#define REG_FAULT_CODE    0x0001  // ¹ÊÕÏ´úÂë (Ö»¶Á)
-#define REG_CURRENT_A     0x0002  // AÏàµçÁ÷ (Ö»¶Á)
-#define REG_VOLTAGE_A     0x0003  // AÏàµçÑ¹ (Ö»¶Á)
-#define REG_START_CMD     0x0064  // 0x64: Ô¶³ÌÆğÍ£¿ØÖÆ (¶ÁĞ´)
-#define REG_STOP_CMD      0x0065  // 0x65: Ô¶³ÌÍ£Ö¹¿ØÖÆ
+/* å¯„å­˜å™¨åœ°å€æ˜ å°„ - æ˜ å°„åˆ°Modbuså†…éƒ¨å¯„å­˜å™¨ */
+#define REG_SYS_STATUS    0x0000  // ç³»ç»ŸçŠ¶æ€ (åªè¯»)
+#define REG_FAULT_CODE    0x0001  // æ•…éšœä»£ç  (åªè¯»)
+#define REG_CURRENT_A     0x0002  // Aç›¸ç”µæµ (åªè¯»)
+#define REG_VOLTAGE_A     0x0003  // Aç›¸ç”µå‹ (åªè¯»)
+#define REG_START_CMD     0x0064  // 0x64: è¿œç¨‹èµ·åŠ¨å‘½ä»¤ (å¯å†™)
+#define REG_STOP_CMD      0x0065  // 0x65: è¿œç¨‹åœæ­¢å‘½ä»¤
 
-#define MB_REG_MAX        128     // ¼Ä´æÆ÷³Ø´óĞ¡
+#define MB_REG_MAX        128     // å¯„å­˜å™¨åŒºå¤§å°
 #define MB_BUF_SIZE       128
 #define MB_MAX_READ_REGS  ((MB_BUF_SIZE - 5) / 2)
 #define MB_MAX_WRITE_REGS ((MB_BUF_SIZE - 9) / 2)
-unsigned int Modbus_Regs[MB_REG_MAX]; 
+unsigned int Modbus_Regs[MB_REG_MAX];
 extern unsigned int StartOFTOK;
 extern unsigned int inputBits;
 extern unsigned int outputBits;
-    unsigned long ulTempCalc;  // 32Î»ÖĞ¼ä±äÁ¿£¬·ÀÖ¹³Ë·¨Òç³ö
-    unsigned long  uSpan;       // Á¿³ÌÇø¼ä¿í¶È
+    unsigned long ulTempCalc;  // 32ä½ä¸­é—´å˜é‡ï¼Œé˜²æ­¢ä¹˜æ³•æº¢å‡º
+    unsigned long  uSpan;       // è¾“å‡ºç”µå‹è·¨åº¦
 
 /*
 *********************************************************************************************************
-* Uart1 OPERATIONS  
+* Uart1 OPERATIONS
 * Filename : PWMTest.c
 * Version : V1.0
 * Programmer(s) : JOE
 * FGK
 *********************************************************************************************************
 * Note(s) : (1)OC4 is used , it is used to be pulse phase A for MPS;20110216
-* (2) 
+* (2)
 *********************************************************************************************************
+*/
 /*
 *********************************************************************************************************
 * INCLUDE FILES
@@ -42,8 +43,8 @@ extern unsigned int outputBits;
 */
 #include <p30fxxxx.h>
 #include "UniversalDef.h"
-#include "UserParams.h"	
-#include "Function.h"	
+#include "UserParams.h"
+#include "Function.h"
 #include "Variable.h"
 /*
 *********************************************************************************************************
@@ -52,11 +53,17 @@ extern unsigned int outputBits;
 */
 #define BAUD_RATE    	((dFcy/16/StartParams.modbusbaud)-1)	/*Low speed = Fcy/16;else Fcy/4/*/
 #define RX_INTERVER_TIME    	10			/*unit (10ms)*/
+
+/* é€šä¿¡ç›‘æµ‹å‚æ•° */
+#define MB_COMM_TIMEOUT_10MS  1000       /* é€šä¿¡ä¸­æ–­åˆ¤å®šæ—¶é—´ (10mså•ä½, 200=2s) */
+#define MB_COMM_FAST_STEP     20000UL   /* é€šä¿¡ä¸­æ–­åå¿«é€Ÿæ–œå¡æ­¥è¿› (<<10ç¼©æ”¾å•ä½, çº¦1~1.3sèµ°å®Œå…¨ç¨‹) */
 /*
 *********************************************************************************************************
 * LOCAL VARIABLES
 *********************************************************************************************************
 */
+static unsigned int  Modbus_CommTimer;  /* é€šä¿¡ç©ºé—²è®¡æ—¶å™¨ (10mså•ä½) */
+static unsigned char Modbus_CommLost;   /* é€šä¿¡ä¸­æ–­æ ‡å¿—: 0=æ­£å¸¸ 1=ä¸­æ–­ */
 /*
 *********************************************************************************************************
 * GLOBAL VARIABLES
@@ -103,11 +110,11 @@ void Write_Modbus_Command(void);
 *********************************************************************************************************
 */
 /*
-/*
 *********************************************************************************************************
-* º¯ÊıÃû³Æ: Modbus_Slave_App
-* ¹¦ÄÜÃèÊö: Modbus´ÓÕ¾Ğ­Òé½âÎöÒıÇæ - ´¦Àí¶Á(03)¡¢Ğ´(06)¡¢¶àĞ´(16)
-* ÓÅ»¯ÖØµã: Ôö¼Ó 0x64/65/66/67 Ò£¿ØÒ£µ÷Âß¼­£¬Ç¿»¯Ğ´Èë°²È«ĞÔĞ£Ñé
+* å‡½æ•°åç§°: Modbus_Slave_App
+* å‡½æ•°åŠŸèƒ½: Modbusä»ç«™åè®®å¤„ç†å‡½æ•° - è¯»å–(03)å†™å…¥(06)å¤šå†™(16)
+* ä¼˜åŒ–è¦ç‚¹: å¤„ç† 0x64/65/66/67 è¿œç¨‹å¯åœé€»è¾‘åŠå¼ºåˆ¶å†™å®‰å…¨æ ¡éªŒ
+* æ–°å¢åŠŸèƒ½: é€šä¿¡ç›‘æµ‹ - æ”¶åˆ°æœ¬ç«™æœ‰æ•ˆå¸§æ—¶å¤ä½é€šä¿¡çœ‹é—¨ç‹—, åˆ¤å®šé€šä¿¡æ¢å¤
 *********************************************************************************************************
 */
 void Modbus_Slave_App(void)
@@ -116,25 +123,33 @@ void Modbus_Slave_App(void)
     unsigned int crcCalc, crcRecv;
     unsigned int writeVal;
     unsigned int byteCnt;
-    
-    if (MB.FrameReady == 0) return; // ÎŞÍêÕûÖ¡ÔòÍË³ö
 
-    // 1. Õ¾ºÅÓë³¤¶È»ù´¡Ğ£Ñé
+    if (MB.FrameReady == 0) return; // æ— å®Œæ•´å¸§åˆ™é€€å‡º
+
+    // 1. ç«™å·ä¸é•¿åº¦åŸºç¡€æ ¡éªŒ
     if (MB.RxBuf[0] != StartParams.modbusaddr || MB.RxCnt < 4) goto RESET_MB;
 
-    // 2. CRC Ğ£Ñé (µ÷ÓÃÄãÌá¹©µÄ CRC16_Check)
+    // 2. CRC æ ¡éªŒ (è°ƒç”¨åº“æä¾›çš„ CRC16_Check)
     crcCalc = CRC16_Check((unsigned char *)MB.RxBuf, MB.RxCnt - 2);
     crcRecv = (unsigned int)MB.RxBuf[MB.RxCnt - 2] << 8 | MB.RxBuf[MB.RxCnt - 1];
     if (crcCalc != crcRecv) goto RESET_MB;
 
-    // 3. ¹¦ÄÜÂë½âÎö
-    switch (MB.RxBuf[1]) 
+    /* é€šä¿¡æ­£å¸¸: å¤ä½é€šä¿¡ç›‘æµ‹è®¡æ—¶, å¹¶æ¸…é™¤é€šä¿¡ä¸­æ–­æ ‡å¿— */
+    Modbus_CommTimer = 0;
+    if (Modbus_CommLost)
     {
-        case 0x03: // --- ¶Á±£³Ö¼Ä´æÆ÷ ---
+        Modbus_CommLost = 0;                /* é€šä¿¡æ¢å¤ */
+        StartParams.FirstReachFlag = 0;     /* è®© SoftStart é‡æ–°ç¼“åŠ¨é€¼è¿‘æ–°ç›®æ ‡ */
+    }
+
+    // 3. åŠŸèƒ½ç å¤„ç†
+    switch (MB.RxBuf[1])
+    {
+        case 0x03: // --- è¯»å–å¤šä¸ªå¯„å­˜å™¨ ---
             if (MB.RxCnt != 8) break;
             startAddr = (unsigned int)MB.RxBuf[2] << 8 | MB.RxBuf[3];
             regNum    = (unsigned int)MB.RxBuf[4] << 8 | MB.RxBuf[5];
-            
+
             if (regNum == 0 || regNum > MB_MAX_READ_REGS) break;
             if (startAddr >= MB_REG_MAX || regNum > (MB_REG_MAX - startAddr)) break;
 
@@ -148,60 +163,60 @@ void Modbus_Slave_App(void)
             Modbus_Start_Transmit(3 + regNum * 2);
             break;
 
-        case 0x06: // --- Ğ´µ¥¸ö¼Ä´æÆ÷ (Ò£¿Ø/Ò£µ÷) ---
+        case 0x06: // --- å†™å…¥å•ä¸ªå¯„å­˜å™¨ (è¿œç¨‹/é¥æ§) ---
             if (MB.RxCnt != 8) break;
             startAddr = (unsigned int)MB.RxBuf[2] << 8 | MB.RxBuf[3];
             writeVal  = (unsigned int)MB.RxBuf[4] << 8 | MB.RxBuf[5];
-            
+
             if (startAddr < MB_REG_MAX) {
-                // ½«Êı¾İ´æÈëÓ³Éä±í
+                // æ›´æ–°æ•°æ®åˆ°å¯„å­˜å™¨æ˜ å°„åŒº
                 Modbus_Regs[startAddr] = writeVal;
 
-                // ¾ßÌåµÄÒ£¿ØÖ´ĞĞÂß¼­
+                // å¤„ç†è¿œç¨‹æ§åˆ¶æ‰§è¡Œé€»è¾‘
                 switch (startAddr)
                 {
-                    case 0x0064: // Ò£¿ØÆğ¶¯
+                    case 0x0064: // è¿œç¨‹èµ·åŠ¨
                         if (writeVal == 0x00AA) {
-                            Input.Start = 1; // ´¥·¢Æğ¶¯Âß¼­
+                            Input.Start = 1; // ç½®ä½èµ·åŠ¨é€»è¾‘
                         }
                         break;
 
-                    case 0x0065: // Ò£¿ØÍ£Ö¹
+                    case 0x0065: // è¿œç¨‹åœæ­¢
                         if (writeVal == 0x00BB) {
-                            Input.Stop = 1;  // ´¥·¢Í£Ö¹Âß¼­
+                            Input.Stop = 1;  // ç½®ä½åœæ­¢é€»è¾‘
                         }
                         break;
 
-                    case 0x0066: // Ò£¿Ø¹ÊÕÏ¸´Î»
+                    case 0x0066: // è¿œç¨‹æ•…éšœå¤ä½
                         if (writeVal == 0x00CC) {
-                            // Ö´ĞĞ¹ÊÕÏÇå³ıÂß¼­
+                            // æ‰§è¡Œæ•…éšœå¤ä½é€»è¾‘
                             Fault.Byte = 0;
-                            Input.reset = 1; 
+                            Input.reset = 1;
                         }
                         break;
 
-                    case 0x0067: // Ô¶³ÌÒ£µ÷Ğ´Ö¸Áî
-                        // Ö±½ÓĞ´Èëµ÷Õû²ÎÊı£¬·¶Î§ 0-0xFFFF
-                        StartParams.AdjustData = writeVal; 
+                    case 0x0067: // è¿œç¨‹é¥æ§å†™æŒ‡ä»¤
+                        // ç›´æ¥å†™å…¥æ•°æ®ï¼Œè¦†ç›–èŒƒå›´ä¸º 0-0xFFFF
+                        StartParams.AdjustData = writeVal;
                         break;
-                    case 0x0068: // µ÷ÊÔÖ¸Áî£¬ÁÙÊ±½«Ä£Ê½µ÷Õûµ½4
-                        // 
-                        StartParams.ControlMode=4; 
+                    case 0x0068: // æ¨¡å¼æŒ‡ä»¤ï¼Œä¸´æ—¶æ§åˆ¶æ¨¡å¼ä¸º4
+                        //
+                        StartParams.ControlMode=4;
                         break;
-                       
+
 
                     default:
-                        // ÆäËû¿ÉĞ´¼Ä´æÆ÷Âß¼­
+                        // å…¶ä»–å†™å¯„å­˜å™¨é€»è¾‘
                         break;
                 }
-                
-                // °´ÕÕ Modbus ±ê×¼£º06 ¹¦ÄÜÂëÏìÓ¦Ô­±¨ÎÄ
+
+                // æŒ‰ Modbus æ ‡å‡†å¯¹06 åŠŸèƒ½ç æ‰§è¡ŒåŸæ ·å›æ˜¾
                 for(i = 0; i < 6; i++) MB.TxBuf[i] = MB.RxBuf[i];
                 Modbus_Start_Transmit(6);
             }
             break;
 
-        case 0x10: // --- Ğ´¶à¸ö¼Ä´æÆ÷ ---
+        case 0x10: // --- å†™å…¥å¤šä¸ªå¯„å­˜å™¨ ---
             if (MB.RxCnt < 9) break;
             startAddr = (unsigned int)MB.RxBuf[2] << 8 | MB.RxBuf[3];
             regNum    = (unsigned int)MB.RxBuf[4] << 8 | MB.RxBuf[5];
@@ -241,103 +256,103 @@ RESET_MB:
 */
 void InitUart1(void)
 {
-    // 1. ÉèÖÃÒı½Å·½Ïò (48Òı½Å 5011 ×¨ÓÃ)
-    TRISFbits.TRISF2 = 1;     // RF2 ×÷Îª U1RX ÊäÈë
-    TRISFbits.TRISF3 = 0;     // RF3 ×÷Îª U1TX Êä³ö
-    
-    // 2. ³¹µ×¹Ø±Õ³åÍ»ÍâÉè
-    SPI1STATbits.SPIEN = 0;   // È·±£ SPI1 Ã»ÓĞÇÀÕ¼ RF2/RF3
+    // 1. é…ç½®å¼•è„šæ–¹å‘ (48å¼•è„š 5011 ä¸“ç”¨)
+    TRISFbits.TRISF2 = 1;     // RF2 è®¾ä¸º U1RX è¾“å…¥
+    TRISFbits.TRISF3 = 0;     // RF3 è®¾ä¸º U1TX è¾“å‡º
 
-    // 3. ÅäÖÃ²¨ÌØÂÊ (¼ÙÉè Fcy=7.3728M, 9600bps ÔòÎª 11, Èô Fcy=29.49M ÔòÎª 191)
-    U1BRG = BAUD_RATE; 
+    // 2. å…ˆå…³é—­å†²çªå¤–è®¾
+    SPI1STATbits.SPIEN = 0;   // ç¡®ä¿ SPI1 æ²¡æœ‰å ç”¨ RF2/RF3
 
-    // 4. ÅäÖÃÄ£Ê½
+    // 3. è®¾ç½®æ³¢ç‰¹ç‡ (æ™¶æŒ¯ Fcy=7.3728M, 9600bps ä¸º 11, å½“ Fcy=29.49M ä¸º 191)
+    U1BRG = BAUD_RATE;
+
+    // 4. é…ç½®æ¨¡å¼
     U1MODE = 0;
-    U1MODEbits.UARTEN = 1;    // ¿ªÆô UART
-    U1MODEbits.ALTIO = 0;     // 48½Å·â×°: 0 Ê¹ÓÃ RF2/RF3; 1 Ê¹ÓÃ±¸ÓÃÒı½Å(ÈçÓĞ)
-    
-    // 5. ÅäÖÃ×´Ì¬ÓëÖĞ¶Ï
+    U1MODEbits.UARTEN = 1;    // å¼€å¯ UART
+    U1MODEbits.ALTIO = 0;     // 48è„šå°è£…: 0 ä½¿ç”¨ RF2/RF3; 1 ä½¿ç”¨å¤‡ç”¨å¼•è„š(å¼‚æ­¥)
+
+    // 5. é…ç½®çŠ¶æ€æ§åˆ¶ä¸­æ–­
     U1STA = 0;
-    U1STAbits.UTXEN = 1;      // ·¢ËÍÊ¹ÄÜ
-    
+    U1STAbits.UTXEN = 1;      // å‘é€ä½¿èƒ½
+
     IFS0bits.U1RXIF = 0;
-    IEC0bits.U1RXIE = 1;      // ½ÓÊÕÖĞ¶ÏÊ¹ÄÜ
-    
-    // 6. RS485 ¿ØÖÆ (¸ßÑ¹ÈíÆğ¶¯°åÍ¨³£ 0 ÎªÊÕ£¬1 Îª·¢)
+    IEC0bits.U1RXIE = 1;      // æ¥æ”¶ä¸­æ–­ä½¿èƒ½
+
+    // 6. RS485 æ–¹å‘ (æ¥æ”¶å™¨é©±åŠ¨é€šè¿‡ 0 ä¸ºæ”¶ï¼Œ1 ä¸ºå‘)
     TRISFbits.TRISF6 = 0;
-    LATFbits.LATF6 = 1;       // Ä¬ÈÏ½øÈë¼àÌıÄ£Ê½
+    LATFbits.LATF6 = 1;       // é»˜è®¤æ¥æ”¶æ¨¡å¼
 }
 
 /*
 *********************************************************************************************************
 *********************************************************************************************************
 */
-/* UART ½ÓÊÕÖĞ¶Ï */
+/* UART æ¥æ”¶ä¸­æ–­ */
 void __attribute__((__interrupt__)) _U1RXInterrupt (void)
 {
     unsigned char temp_byte;
 
-    // --- 1. Ó²¼ş´íÎó´¦Àí (×î¸ßÓÅÏÈ¼¶) ---
-    if (U1STAbits.OERR == 1) 
+    // --- 1. ç¡¬ä»¶é”™è¯¯å¤„ç† (æœ€é«˜ä¼˜å…ˆçº§) ---
+    if (U1STAbits.OERR == 1)
     {
-        // ·¢ÉúÒç³ö´íÎó£ºÍ¨³£ÊÇÒòÎª CPU ´¦ÀíÆäËû¸ßÓÅÏÈ¼¶ÖĞ¶ÏÌ«¾Ã£¬Ã»À´µÃ¼°¶Á FIFO
-        U1STAbits.OERR = 0;   // Ó²¼ş¹æ·¶£º±ØĞëÇåÁã OERR ²ÅÄÜ¼ÌĞø½ÓÊÕ
-        MB.ErrorCount++;      // ¼ÇÂ¼´íÎó£¬ÓÃÓÚÏÖ³¡Í¨Ñ¶ÎÈ¶¨ĞÔÆÀ¹À
+        // è¿‡è½½é”™è¯¯ï¼šé€šä¿¡æ³¢ç‰¹ç‡æˆ–è€… CPU ä¸­æ–­ä¼˜å…ˆçº§å¤ªé«˜ï¼Œæ²¡æœ‰è®¾ç½®ç¡¬ä»¶ FIFO
+        U1STAbits.OERR = 0;   // ç¡¬ä»¶è§„èŒƒè¦æ±‚å¿…é¡»è½¯ä»¶æ¸…é›¶ OERR æ‰èƒ½ç»§ç»­æ¥æ”¶
+        MB.ErrorCount++;      // è®°å½•é”™è¯¯æ¬¡æ•°ï¼Œç°åœºé€šè®¯ç¨³å®šæ€§å‚è€ƒ
     }
-    
+
     if (U1STAbits.FERR == 1)
     {
-        // ·¢ÉúÖ¡´íÎó£ºÍ¨³£ÊÇµç´Å¸ÉÈÅ£¨dv/dt£©»ò²¨ÌØÂÊÑÏÖØÆ«Àë
-        U1STAbits.FERR = 0;   // Çå³ı´íÎó£¬¶ªÆúµ±Ç°ÊÜËğ×Ö½Ú
+        // å¸§é”™è¯¯é€šå¸¸æ˜¯å› ä¸ºç”µç£å¹²æ‰°ï¼Œdv/dt è¿‡å¤§ï¼Œæ•°æ®ä¼ è¾“åç§»
+        U1STAbits.FERR = 0;   // æ¸…é™¤æ ‡å¿—ï¼Œä¸¢å¼ƒå½“å‰é”™è¯¯å­—èŠ‚
     }
 
-    // --- 2. ½ÓÊÕ FIFO ´¦Àí ---
-    // Ê¹ÓÃ while Ñ­»·È·±£¶ÁÍêÓ²¼ş»º³åÇøÀïµÄËùÓĞ×Ö½Ú
-    while (U1STAbits.URXDA) 
+    // --- 2. è¯»å– FIFO æ•°æ® ---
+    // ä½¿ç”¨ while å¾ªç¯ç¡®ä¿å¤„ç†ç¡¬ä»¶æ¥æ”¶åˆ°çš„æ‰€æœ‰å­—èŠ‚
+    while (U1STAbits.URXDA)
     {
-        temp_byte = U1RXREG;  // ¶ÁÈ¡Ó²¼ş¼Ä´æÆ÷
+        temp_byte = U1RXREG;  // è¯»å–ç¡¬ä»¶å¯„å­˜å™¨
 
-        // --- 3. ×´Ì¬»úÓë±£»¤Âß¼­ ---
-        if (MB.FrameReady == 0) 
+        // --- 3. çŠ¶æ€æœºä¸ä¿æŠ¤é€»è¾‘ ---
+        if (MB.FrameReady == 0)
         {
-            // Õı³£×´Ì¬£º»º³åÇø¿ÕÏĞ£¬ÔÊĞí´æÈëÊı¾İ
+            // ç©ºé—²çŠ¶æ€ï¼Œæ­£åœ¨æ¥æ”¶ä¸­ï¼Œæ— å®Œæ•´å¸§
             if (MB.RxCnt < MB_BUF_SIZE)
             {
                 MB.RxBuf[MB.RxCnt] = temp_byte;
                 MB.RxCnt++;
-                
-                // ÊÕµ½ºÏ·¨×Ö½Ú£¬ÖØÖÃ 3.5T ¶¨Ê±Æ÷
-                // ×¢Òâ£ºÕâÀï½ö¸ºÔğÖØÖÃ£¬ÓÉ×¨ÃÅµÄ Timer ÖĞ¶Ï¸ºÔğÀÛ¼ÓºÍÅĞ¶Ï³¬Ê±
-                MB.Timer35T = 0; 
+
+                // æ”¶åˆ°åˆæ³•å­—èŠ‚ï¼Œé‡ç½® 3.5T è®¡æ—¶å™¨
+                // æ³¨æ„ï¼šå½“å‰æœªä½¿ç”¨ï¼Œä¸“é—¨çš„ Timer ä¸­æ–­è´Ÿè´£ç´¯åŠ å’Œåˆ¤æ–­è¶…æ—¶
+                MB.Timer35T = 0;
             }
-            else 
+            else
             {
-                // Òì³££ºµ¥Ö¡±¨ÎÄ³¬¹ıÁË¶¨ÒåµÄ»º³åÇø³¤¶È
-                // ²ßÂÔ£ºÍ¨³£Ñ¡ÔñÖØÖÃ¼ÆÊıÆ÷£¬µÈ´ıÏÂÒ»Ö¡£¬»òÕß¼ÇÂ¼´íÎó
-                MB.RxCnt = 0; 
+                // å¼‚å¸¸å¤„ç†ï¼šå¸§çš„é•¿åº¦è¶…è¿‡è§„å®šçš„ç¼“å†²åŒºé•¿åº¦
+                // ç­–ç•¥ï¼šé€šè¿‡æ¸…ç©ºæ•°æ®å¹¶ç­‰å¾…ä¸‹ä¸€å¸§ï¼Œæˆ–è€…è®°å½•å¼‚å¸¸
+                MB.RxCnt = 0;
             }
         }
-        else 
+        else
         {
-            // Òì³££ºÖ÷Ñ­»·ÉĞÎ´´¦ÀíÍêÉÏÒ»Ö¡£¬ĞÂ×Ö½Ú¾Íµ½´ïÁË
-            // ²ßÂÔ£ºÔÚ¸ßÑ¹ MPS »·¾³ÏÂ£¬ÎªÁË±£Ö¤µ±Ç°ÕıÔÚ´¦ÀíÖ¸ÁîµÄÍêÕûĞÔ£¬
-            // ÎÒÃÇÑ¡Ôñ¶ªÆúÕâ¸ö×Ö½Ú£¬²»¸²¸ÇÔ­ÓĞ»º³åÇø£¨·ÀÖ¹ CRC Ğ£ÑéÔÚ¼ÆËãÖĞ±»´Û¸Ä£©
-            MB.ErrorCount++; 
+            // å¼‚å¸¸ï¼šæ¥æ”¶è¿‡ç¨‹ä¸­ï¼Œå¦‚æœæœªå¤„ç†å®Œä¸€å¸§ï¼Œæœ‰æ–°çš„å­—èŠ‚åˆ°æ¥
+            // ç­–ç•¥ï¼šåœ¨é«˜å‹ MPS ç¯å¢ƒä¸‹ï¼Œä¸ºäº†ä¿è¯å½“å‰æŒ‡ä»¤å¤„ç†çš„ä¸€è‡´æ€§ï¼Œ
+            // é€‰æ‹©ä¸¢å¼ƒæ–°çš„å­—èŠ‚ï¼Œé¿å…ç ´ååŸæœ‰çš„ç¼“å†²åŒºï¼Œé˜²æ­¢ CRC æ ¡éªŒåœ¨è®¡ç®—ä¸­è¢«ç¯¡æ”¹
+            MB.ErrorCount++;
         }
     }
 
-    // --- 4. Çå³ıÖĞ¶Ï±êÖ¾ ---
+    // --- 4. æ¸…é™¤ä¸­æ–­æ ‡å¿— ---
     IFS0bits.U1RXIF = 0;
 }
 
 
 
-/* Æô¶¯·¢ËÍº¯Êı */
+/* æ•°æ®å‘é€å‡½æ•° */
 void Modbus_Start_Transmit(unsigned char len)
 {
     unsigned int crc;
     unsigned int i;
-    
+
     if (len > (MB_BUF_SIZE - 2)) {
         MB.ErrorCount++;
         return;
@@ -346,47 +361,47 @@ void Modbus_Start_Transmit(unsigned char len)
     crc = CRC16_Check((unsigned char *)MB.TxBuf, len);
     MB.TxBuf[len] = (unsigned char)(crc >> 8);
     MB.TxBuf[len + 1] = (unsigned char)(crc & 0xFF);
-    
+
     MB.TxLen = len + 2;
     MB.TxPtr = 0;
-    
-    // ÇĞ»»ÖÁ·¢ËÍÄ£Ê½ (ÓÃ»§Ó²¼şÂß¼­£º0 Îª·¢ËÍ)
-    LATFbits.LATF6 = 0; 
-    
-    // ²ÉÓÃÑ­»··¢ËÍ£¬·ÀÖ¹ÖĞ¶ÏÇ¶Ì×µ¼ÖÂÂß¼­»ìÂÒ
+
+    // åˆ‡æ¢åˆ°å‘é€æ¨¡å¼ (ç”¨æˆ·ç¡¬ä»¶é€»è¾‘ï¼š0 ä¸ºå‘é€)
+    LATFbits.LATF6 = 0;
+
+    // é‡‡ç”¨å¾ªç¯å‘é€ï¼Œé˜²æ­¢ä¸­æ–­åµŒå¥—å¯¼è‡´é€»è¾‘é”™è¯¯
     for(i = 0; i < MB.TxLen; i++)
     {
-        while(U1STAbits.UTXBF); // µÈ´ıÓ²¼ş FIFO ¿Õ¼ä
+        while(U1STAbits.UTXBF); // ç­‰å¾…ç¡¬ä»¶ FIFO ç©ºå‡ºç©ºé—´
         U1TXREG = MB.TxBuf[i];
     }
-    
-    // *** ¹Ø¼ü£ºµÈ´ıÒÆÎ»¼Ä´æÆ÷Çå¿Õ£¬È·±£×îºóÒ»¸ö Stop Bit Àë¿ªÒı½Å ***
-    while(!U1STAbits.TRMT); 
-    
-    // --- Ó°×ÓÊı¾İÇåÀí (Õë¶Ô RS485 ×Ô·¢×ÔÊÕ) ---
+
+    // *** å…³é”®ï¼šç­‰å¾…ç§»ä½å¯„å­˜å™¨æ¸…ç©ºï¼Œç¡®ä¿æœ€åä¸€ä¸ª Stop Bit ç¦»å¼€æ€»çº¿ ***
+    while(!U1STAbits.TRMT);
+
+    // --- å½±å“æ¥æ”¶æ¸…ç† (å…¼åš RS485 æ–¹å‘åˆ‡æ¢) ---
     {
         unsigned char dummy;
-        while(U1STAbits.URXDA) dummy = U1RXREG; // ¶Á¿Õ·¢ËÍ²úÉúµÄ»ØÁ÷Êı¾İ
-        U1STAbits.OERR = 0;                     // Ç¿ÖÆ¸´Î»Òç³ö´íÎó
-        IFS0bits.U1RXIF = 0;                    // Çå³ı×ÔÊÕµ¼ÖÂµÄÖĞ¶Ï±êÖ¾
+        while(U1STAbits.URXDA) dummy = U1RXREG; // æ¸…é™¤å‘é€å›ç¯æ¥æ”¶åˆ°çš„åƒåœ¾æ•°æ®
+        U1STAbits.OERR = 0;                     // å¼ºåˆ¶æ¸…é™¤æº¢å‡ºæ ‡å¿—
+        IFS0bits.U1RXIF = 0;                    // é˜²æ­¢å“åº”æ–°çš„ä¸­æ–­æ ‡å¿—
     }
-    
-    // ÇĞ»»»Ø½ÓÊÕÄ£Ê½ (ÓÃ»§Ó²¼şÂß¼­£º1 Îª½ÓÊÕ)
+
+    // åˆ‡æ¢å›æ¥æ”¶æ¨¡å¼ (ç”¨æˆ·ç¡¬ä»¶é€»è¾‘ï¼š1 ä¸ºæ¥æ”¶)
     LATFbits.LATF6 = 1;
 }
 
-/* UART ·¢ËÍÖĞ¶Ï */
+/* UART å‘é€ä¸­æ–­ */
 void __attribute__((__interrupt__)) _U1TXInterrupt (void)
 {
     IFS0bits.U1TXIF = 0;
-    if (MB.TxPtr < MB.TxLen) 
+    if (MB.TxPtr < MB.TxLen)
       {
         U1TXREG = MB.TxBuf[MB.TxPtr++];
-      } 
+      }
     else {
-        // µÈ´ıÓ²¼şÒÆÎ»¼Ä´æÆ÷·¢ÍêºóÔÙÀ­¸ß DE£¬·ÀÖ¹Ä©Î²×Ö½Ú½Ø¶Ï
-        while(!U1STAbits.TRMT); 
-        LATFbits.LATF6 = 1; // ÇĞ»»»Ø½ÓÊÕÄ£Ê½
+        // ç­‰å¾…ç¡¬ä»¶ç§»ä½å¯„å­˜å™¨æ¸…ç©ºå¹¶æ’¤é”€ DEï¼Œé˜²æ­¢æœ«å°¾å­—èŠ‚æˆªæ–­
+        while(!U1STAbits.TRMT);
+        LATFbits.LATF6 = 1; // åˆ‡æ¢å›æ¥æ”¶æ¨¡å¼
     }
 }
 /*
@@ -395,9 +410,9 @@ void __attribute__((__interrupt__)) _U1TXInterrupt (void)
 */
 /*
 *********************************************************************************************************
-* º¯ÊıÃû³Æ: Update_Modbus_Registers
-* ¹¦ÄÜÃèÊö: ½«ÏµÍ³±äÁ¿Í¬²½ÖÁ Modbus ¼Ä´æÆ÷Ó³Éä±í (Modbus_Regs[])
-* ±¸×¢: ÑÏ¸ñ¶ÔÓ¦´®¿Ú Uart2 µÄ±¨ÎÄÂß¼­£¬ÊµÏÖÊı¾İ¿çĞ­ÒéÍ¬²½
+* å‡½æ•°åç§°: Update_Modbus_Registers
+* å‡½æ•°åŠŸèƒ½: å°†ç³»ç»ŸçŠ¶æ€åŒæ­¥åˆ° Modbus å¯„å­˜å™¨æ˜ å°„åŒº (Modbus_Regs[])
+* å¤‡æ³¨: ä¸¥æ ¼å¯¹åº”ï¼Œéœ€åœ¨ Uart2 çš„æ³¢ç‰¹ç‡é€»è¾‘åŠæ•°æ®å¸§åè®®åŒæ­¥
 *********************************************************************************************************
 */
 void Update_Modbus_Registers(void)
@@ -407,12 +422,12 @@ void Update_Modbus_Registers(void)
     unsigned int SystemStatusBits = 0;
     unsigned int tempStatus = 0;
 
-    // --- 1. ÈıÏàµçÁ÷ (Æğ¶¯/ÔËĞĞ×´Ì¬ÏÂÏÔÊ¾ÕæÊµÖµ£¬·ñÔòÇåÁã) ---
+    // --- 1. ç”µæµé‡ (å¯åŠ¨/è¿è¡ŒçŠ¶æ€ï¼Œæ˜¾ç¤ºçœŸå®å€¼) ---
     if ((SysStatus == START) || (SysStatus == RUN))
     {
-        Modbus_Regs[0] = ADI.Ia; 
-        Modbus_Regs[1] = ADI.Ib; 
-        Modbus_Regs[2] = ADI.Ic; 
+        Modbus_Regs[0] = ADI.Ia;
+        Modbus_Regs[1] = ADI.Ib;
+        Modbus_Regs[2] = ADI.Ic;
     }
     else
     {
@@ -421,12 +436,12 @@ void Update_Modbus_Registers(void)
         Modbus_Regs[2] = 0;
     }
 
-    // --- 2. ÈıÏàµçÑ¹ ---
+    // --- 2. ç”µç½‘ç”µå‹ ---
     Modbus_Regs[3] = MainParams.Ua;
     Modbus_Regs[4] = MainParams.Ub;
     Modbus_Regs[5] = MainParams.Uc;
 
-    // --- 3. IOÊäÈëµã×´Ì¬·â°ü (Âß¼­È¡·´: 0ÎªÓĞĞ§) ---
+    // --- 3. IOè¾“å…¥çŠ¶æ€æ˜ å°„ (é€»è¾‘å–å: 0ä¸ºæœ‰æ•ˆ) ---
     if(INPUT_START == 0)    inputBits |= 0x0001;
     if(INPUT_STOP == 0)     inputBits |= 0x0002;
     if(INPUT_READY == 0)    inputBits |= 0x0004;
@@ -437,10 +452,10 @@ void Update_Modbus_Registers(void)
     if(INPUT_in8 == 0)      inputBits |= 0x0080;
     if(INPUT_in9 == 0)      inputBits |= 0x0100;
     if(INPUT_in10 == 0)     inputBits |= 0x0200;
-    if(Functionswitch.FWD_REV == 1) inputBits |= 0x8000; // 1Îª·´×ª
+    if(Functionswitch.FWD_REV == 1) inputBits |= 0x8000; // 1ä¸ºåè½¬
     Modbus_Regs[6] = inputBits;
 
-    // --- 4. IOÊä³öµã×´Ì¬·â°ü (Âß¼­: 1ÎªÓĞĞ§) ---
+    // --- 4. IOè¾“å‡ºçŠ¶æ€æ˜ å°„ (é€»è¾‘: 1ä¸ºæœ‰æ•ˆ) ---
     if(OUTPUT_READY == 1)   outputBits |= 0x0001;
     if(OUTPUT_START == 1)   outputBits |= 0x0002;
     if(OUTPUT_TRIGGER == 1) outputBits |= 0x0004;
@@ -453,19 +468,19 @@ void Update_Modbus_Registers(void)
     if(OUTPUT_K8 == 1)      outputBits |= 0x0200;
     Modbus_Regs[7] = outputBits;
 
-    // --- 5. ÏµÍ³ÔËĞĞ×´Ì¬Ó³Éä ---
+    // --- 5. ç³»ç»Ÿè¿è¡ŒçŠ¶æ€æ˜ å°„ ---
     tempStatus = SysStatus;
-    if (tempStatus == 0 || tempStatus == 1) 
+    if (tempStatus == 0 || tempStatus == 1)
     {
-        if (lowVoltageTest == 0xaaaa) Modbus_Regs[8] = 4; // µÍÑ¹²âÊÔ×´Ì¬
+        if (lowVoltageTest == 0xaaaa) Modbus_Regs[8] = 4; // ä½å‹æµ‹è¯•çŠ¶æ€
         else Modbus_Regs[8] = tempStatus;
     }
-    else if (tempStatus == 2 || tempStatus == 3) Modbus_Regs[8] = 2; // ÔËĞĞ/¹ıÔØÔËĞĞ
-    else if (tempStatus == 4) Modbus_Regs[8] = 3; // ÈíÍ£
-    else if (tempStatus == 5) Modbus_Regs[8] = 5; // ¹ÊÕÏ
+    else if (tempStatus == 2 || tempStatus == 3) Modbus_Regs[8] = 2; // èµ·åŠ¨/åœæ­¢çŠ¶æ€
+    else if (tempStatus == 4) Modbus_Regs[8] = 3; // åœæ­¢
+    else if (tempStatus == 5) Modbus_Regs[8] = 5; // è¿è¡Œ
     else Modbus_Regs[8] = 0;
 
-    // --- 6. ÏµÍ³ÊµÊ±²ÎÊı ---
+    // --- 6. ç³»ç»Ÿå®æ—¶æ•°æ® ---
     Modbus_Regs[9]  = MainParams.Temperature;
     Modbus_Regs[10] = Fault.Byte;
     Modbus_Regs[11] = StartParams.StartTime1s;
@@ -474,15 +489,15 @@ void Update_Modbus_Registers(void)
     Modbus_Regs[14] = compareACnt;
     Modbus_Regs[15] = ProtectParams.intevalmin;
 
-    // --- 7. ÏµÍ³×´Ì¬Î» SystemStatusBits ---
-    if(phasecompareError == 1) SystemStatusBits |= 0x0001; 
-    if(Input.Ready == 1)       SystemStatusBits |= 0x0002; 
-    if(StartOFTOK == 1)        SystemStatusBits |= 0x0004; 
+    // --- 7. ç³»ç»ŸçŠ¶æ€ä½ SystemStatusBits ---
+    if(phasecompareError == 1) SystemStatusBits |= 0x0001;
+    if(Input.Ready == 1)       SystemStatusBits |= 0x0002;
+    if(StartOFTOK == 1)        SystemStatusBits |= 0x0004;
     if(MainParams.Temperature < ProtectParams.Temperature || Functionswitch.TDetection == 0)
-                               SystemStatusBits |= 0x0008; 
+                               SystemStatusBits |= 0x0008;
     Modbus_Regs[16] = SystemStatusBits;
 
-    // --- 8. À©Õ¹ ADC ²ÎÊı ---
+    // --- 8. æ‰©å±• ADC æ•°æ® ---
     if (Functionswitch.Delay_Zero == 0) Modbus_Regs[17] = LT;
     else Modbus_Regs[17] = MainParams.In;
 
@@ -493,6 +508,7 @@ void Update_Modbus_Registers(void)
     Modbus_Regs[22] = AdcParams.Imax;
     Modbus_Regs[23] = AdcParams.Laststarttime;
     Modbus_Regs[24] = AdcParams.Ud;
+    Modbus_Regs[25] = Modbus_CommLost;   // é€šä¿¡ä¸­æ–­æ ‡å¿—: 1=å·²ä¸­æ–­, 0=æ­£å¸¸
 
   }
 
@@ -502,58 +518,99 @@ void Write_Modbus_Command(void)
     unsigned int begin;
     unsigned int ugmin;
 
-    // 1. »ñÈ¡ÉÏÎ»»úÏÂ·¢µÄÔ­Ê¼Êı¾İ (À´×Ô Modbus ¼Ä´æÆ÷ 0x0067)
-    // ¼ÙÉè Modbus_Slave_App ÒÑ¾­½«Êı¾İĞ´Èë StartParams.AdjustData
-    
-    // 2. ¼ÆËãÄ¿±êÇø¼äµÄ¿ç¶È (Span)
-    // Ôö¼Ó·ÀÓùĞÔ±à³Ì£ºÈ·±£ÉÏÏŞ´óÓÚÏÂÏŞ£¬·ÀÖ¹³öÏÖ¸ºÊı»ò·´ÏòÓ³Éä
+    /* ===================== é€šä¿¡ç›‘æµ‹ =====================
+     * è¯¥å‡½æ•°æ¯ 10ms è¢«ä¸»å¾ªç¯è°ƒç”¨ä¸€æ¬¡, å…¼ä½œé€šä¿¡çœ‹é—¨ç‹—:
+     * - Modbus_Slave_App åœ¨æ”¶åˆ°æœ¬ç«™æœ‰æ•ˆå¸§æ—¶å¤ä½ Modbus_CommTimer
+     * - è¶…è¿‡ MB_COMM_TIMEOUT_10MS æœªæ”¶åˆ°æœ‰æ•ˆå¸§, åˆ¤å®šé€šä¿¡ä¸­æ–­
+     * ==================================================== */
+    if (Modbus_CommTimer < 0xFF00) Modbus_CommTimer++;          /* ç©ºé—²è®¡æ—¶ç´¯åŠ  */
+    if (Modbus_CommTimer > MB_COMM_TIMEOUT_10MS)
+    {
+        Modbus_CommLost = 1;                                    /* åˆ¤å®šé€šä¿¡ä¸­æ–­ */
+    }
+
+    if (Modbus_CommLost)
+    {
+        /* ä»…è¿œç¨‹è®¾å®šæ¨¡å¼(ControlMode==4)éœ€è¦å¼ºåˆ¶é™ä½è§¦å‘è§’è¾“å‡º */
+        if (StartParams.ControlMode == 4)
+        {
+            /* ç›®æ ‡: ç‰©ç†è¾“å‡ºæœ€ä½, å³è§¦å‘å»¶æ—¶æœ€å¤§(BeginVoltage) */
+            StartParams.Data_remote = StartParams.BeginVoltage;
+            /* é‡æ–°è¿›å…¥æ–œå¡é€¼è¿‘, é¿å… SoftStart ç›´æ¥èµ‹å€¼é€ æˆè§’åº¦çªå˜ */
+            StartParams.FirstReachFlag = 0;
+            /* å¿«é€Ÿæ–œå¡: æ¯ 10ms æ­¥è¿›é€¼è¿‘ç›®æ ‡, çº¦ 1~1.3 ç§’èµ°å®Œå…¨ç¨‹ */
+            if (StartParams.Data < StartParams.Data_remote)
+            {
+                StartParams.Data += MB_COMM_FAST_STEP;
+                if (StartParams.Data > StartParams.Data_remote)
+                {
+                    StartParams.Data = StartParams.Data_remote;
+                }
+            }
+        }
+        return;                                                 /* ä¸­æ–­æœŸé—´ä¸å†é‡‡ç”¨ PLC ç›®æ ‡ */
+    }
+
+    // 1. è·å–å½“å‰æ–œå¡é˜¶æ®µåŸå§‹æ•°æ® (æ¥è‡ª Modbus å¯„å­˜å™¨ 0x0067)
+    // è¯´æ˜ Modbus_Slave_App å·²ç»å®Œæˆå†™å…¥ StartParams.AdjustData
+
+    // 2. è®¡ç®—ç›®æ ‡è¾“å‡ºçš„ç›®æ ‡ (Span)
+    // å°†è¿œç¨‹ç›®æ ‡å€¼å¿…é¡»é™åˆ¶åœ¨èµ·åŠ¨èŒƒå›´å†…ï¼Œé˜²æ­¢é”™è¯¯æ•°æ®å¼•èµ·è¾“å‡ºè·³å˜
     if (StartParams.Ugmin < StartParams.BeginVoltage)
     {
         ugmin=StartParams.Ugmin>>10;
         begin=StartParams.BeginVoltage>>10;
         uSpan = begin-ugmin;
 
-        // 3. ÏßĞÔËõ·Å¼ÆËã: Y = A + (X * Span) / 27648
-        // Ç¿ÖÆ×ª»»Îª unsigned long È·±£ 32 Î»³Ë·¨Ö´ĞĞ
+        // 3. è¿œç¨‹æ–œå¡è®¡ç®—: Y = A + (X * Span) / 27648
+        // å¼ºåˆ¶è½¬æ¢ä¸º unsigned long ç¡®ä¿ 32 ä½ä¹˜æ³•æ‰§è¡Œ
         ulTempCalc = (unsigned long)StartParams.AdjustData * uSpan;
-        
-        // Ö´ĞĞ³ı·¨²¢È¡Õû¹éÒ»»¯
-        // ¼ÓÉÏ 13824 (¼´ 27648/2) ¿ÉÊµÏÖËÄÉáÎåÈëĞ§¹û£¬Ìá¸ß¿ØÖÆ¾«¶È
+
+        // æ‰§è¡Œèˆå…¥ï¼Œå–çº¦ä¸ºä¸€åœˆ
+        // åŠ ä¸Š 13824 (å³ 27648/2) ä»¥å®ç°å››èˆäº”å…¥ï¼Œæé«˜æ§åˆ¶ç²¾åº¦
         StartParams.Data_remote = StartParams.Ugmin + (unsigned long)(((ulTempCalc + 13824) / 27648)<<10);
+
+        // è¿œç¨‹ç›®æ ‡å€¼å¿…é¡»é™åˆ¶åœ¨èµ·åŠ¨èŒƒå›´å†…ï¼Œé¿å…æ—§å€¼æˆ–å¼‚å¸¸å€¼å¼•èµ·è·³å˜
+        if(StartParams.Data_remote < StartParams.Ugmin)
+        {
+            StartParams.Data_remote = StartParams.Ugmin;
+        }
+        if(StartParams.Data_remote > StartParams.BeginVoltage)
+        {
+            StartParams.Data_remote = StartParams.BeginVoltage;
+        }
     }
 
     else
     {
-        // ÉÏÏÂÏŞÏàµÈµÄÇé¿ö
+        // ç”µå‹ç›¸ç­‰çš„æƒ…å†µ
         StartParams.Data_remote = StartParams.BeginVoltage;
     }
 
-     
+
  }
 /*
 *********************************************************************************************************
 *********************************************************************************************************
 */
-//¸ß×Ö½ÚµØÎ»Êä³ö£¬µÍ×Ö½Ú¸ßÎ»Êä³ö
-unsigned int CRC16_Check(unsigned char *Pushdata,unsigned char length)  
-{  
-  unsigned int  Reg_CRC = 0xffff;  
-  unsigned char Temp_reg = 0x00;  
-  unsigned char i,j;   
- 	
+/* CRC16 æ ¡éªŒå‡½æ•°: Modbus RTU ç»“æœä½å­—èŠ‚åœ¨å‰ */
+unsigned int CRC16_Check(unsigned char *Pushdata,unsigned char length)
+{
+  unsigned int  Reg_CRC = 0xffff;
+  unsigned char Temp_reg = 0x00;
+  unsigned char i,j;
+
   for( i = 0; i<length ;i++)
-   {  
-   Reg_CRC^= *Pushdata++;  
-   for (j = 0; j<8; j++)  
-   {       
-   	if (Reg_CRC & 0x0001)  
-   	Reg_CRC=Reg_CRC>>1^0xA001;  
-	else  
-	Reg_CRC >>=1;  
-   }    
-   }  
-   Temp_reg=Reg_CRC>>8;  
-   return (Reg_CRC<<8|Temp_reg);  
-} 
-
-
+   {
+   Reg_CRC^= *Pushdata++;
+   for (j = 0; j<8; j++)
+   {
+   	if (Reg_CRC & 0x0001)
+   	Reg_CRC=Reg_CRC>>1^0xA001;
+	else
+	Reg_CRC >>=1;
+   }
+   }
+   Temp_reg=Reg_CRC>>8;
+   return (Reg_CRC<<8|Temp_reg);
+}

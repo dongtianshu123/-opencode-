@@ -70,7 +70,8 @@ else
 
 	StartParams.StartTime = MainParams.SaveParams[1] * 100;
 
-	StartParams.LoopData = ( StartParams.BeginVoltage - StartParams.Ugmin) / 4000;
+	StartParams.LoopData = ( StartParams.BeginVoltage - StartParams.Ugmin) / StartParams.StartTime;
+    StartParams.LoopData_slow = ( StartParams.BeginVoltage - StartParams.Ugmin) / 4000;
 	StartParams.MaxLoopData = ( StartParams.BeginVoltage - StartParams.Ugmin) / MAXSTEP_TIME;
 //************* //¶î¶¨µçÁ÷	 ******************			
 	if(MainParams.SaveParams[3]>2000)

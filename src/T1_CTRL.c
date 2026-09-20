@@ -1,10 +1,10 @@
-//Ïå·®´óÁ¦¹¤Òµ¿ØÖÆ¹É·ÝÓÐÏÞ¹«Ë¾£¬¸ßÑ¹¹ÌÌ¬Æð¶¯×°ÖÃ£¬DSPIC30F5011ÏµÍ³
-//Ö÷¶¨Ê±Æ÷¿ØÖÆÎÄ¼þ£¬T1_CTRL.c
+//ï¿½å·®ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òµï¿½ï¿½ï¿½Æ¹É·ï¿½ï¿½ï¿½ï¿½Þ¹ï¿½Ë¾ï¿½ï¿½ï¿½ï¿½Ñ¹ï¿½ï¿½Ì¬ï¿½ï¿½×°ï¿½Ã£ï¿½DSPIC30F5011ÏµÍ³
+//ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½T1_CTRL.c
 
-//Í·ÎÄ¼þ
-#include "UserParams.h"	//ÓÃ»§ÏµÍ³ÅäÖÃ£¬³£Êý¶¨Òå¼°ÅäÖÃÖµ
-#include "Function.h"	//ÏµÍ³Íâ²¿µ÷ÓÃº¯ÊýÉùÃ÷£¬ÄÚ²¿µ÷ÓÃº¯ÊýÔÚ¶ÔÓ¦ÎÄ¼þÄÚÉùÃ÷
-#include "variable.h"	//ÏµÍ³È«¾Ö±äÁ¿ÉùÃ÷£¬¾Ö²¿±äÁ¿ÔÚ¶ÔÓ¦ÎÄ¼þÄÚÉùÃ÷
+//Í·ï¿½Ä¼ï¿½
+#include "UserParams.h"	//ï¿½Ã»ï¿½ÏµÍ³ï¿½ï¿½ï¿½Ã£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½å¼°ï¿½ï¿½ï¿½ï¿½Öµ
+#include "Function.h"	//ÏµÍ³ï¿½â²¿ï¿½ï¿½ï¿½Ãºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú²ï¿½ï¿½ï¿½ï¿½Ãºï¿½ï¿½ï¿½ï¿½Ú¶ï¿½Ó¦ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+#include "variable.h"	//ÏµÍ³È«ï¿½Ö±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú¶ï¿½Ó¦ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 
 
@@ -19,7 +19,9 @@ unsigned int step3=0;
 
 
 tSysTime SysTime;
-//**********T1ÖÐ¶Ï·þÎñ³ÌÐò*************//
+/* Atomic 16-bit elapsed-time clock; wraps every 655.36 seconds. */
+volatile unsigned int CurrentTick10ms = 0;
+//**********T1ï¿½Ð¶Ï·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½*************//
 void __attribute__((__interrupt__)) _T1Interrupt(void)
 {
 	if(ICflag==1)
@@ -45,6 +47,7 @@ void __attribute__((__interrupt__)) _T1Interrupt(void)
 
 	if(sysTimeCnt1 > 9)
 	{
+        CurrentTick10ms++;
 		SysTime.Ms10 = 1;
 		sysTimeCnt1 = 0;
 	}
@@ -67,12 +70,12 @@ void __attribute__((__interrupt__)) _T1Interrupt(void)
 		sysTimeCnt4 = 0;
 	}
 
-    // 3.5T Ö¡½áÊø¼ì²âÂß¼­
+    // 3.5T Ö¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¼ï¿½
     if (MB.RxCnt > 0) 
        {
         MB.Timer35T++;
         if (MB.Timer35T > 10) 
-          { // 9600²¨ÌØÂÊÏÂ >5ms ÈÏÎªÖ¡½áÊø
+          { // 9600ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ >5ms ï¿½ï¿½ÎªÖ¡ï¿½ï¿½ï¿½ï¿½
             MB.FrameReady = 1;
             MB.Timer35T = 0;
           }
@@ -87,7 +90,7 @@ void __attribute__((__interrupt__)) _T1Interrupt(void)
 	IFS0bits.T1IF=0;				//clear interrupt flag//
     return;
 }  
-void SoftStart(void)//1msÖ´ÐÐÖÜÆÚ
+void SoftStart(void)//1msÖ´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 {
 	StartParams.StartTimeCount= StartParams.StartTimeCount+1;
 	if(StartParams.StartTimeCount > 100)	
@@ -149,7 +152,7 @@ void SoftStart(void)//1msÖ´ÐÐÖÜÆÚ
 				{
 //					IEC1bits.IC4IE = 1;
 					IC4CONbits.ICM = 3;
-					IFS1bits.IC4IF = 1;              //ÇåÁãÖÐ¶Ï±êÖ¾
+					IFS1bits.IC4IF = 1;              //ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶Ï±ï¿½Ö¾
 					zeroCrossCnt1 = 0;
 					msCnt1 = 0;
 				}
@@ -172,22 +175,22 @@ void SoftStart(void)//1msÖ´ÐÐÖÜÆÚ
 		}
 	else if(StartParams.ControlMode == 1)
 	{
-		if( MainParams.Ia < StartParams.LimitCurrent)//IbÐ¡ÓÚÏÞÁ÷¶¨Öµ
+		if( MainParams.Ia < StartParams.LimitCurrent)//IbÐ¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öµ
 			{
-				if(MainParams.Ia < ProtectParams.FastCurrent)//IbÐ¡ÓÚ0.8±¶µÄÏÞÁ÷¶¨ÖÆÊ±
+				if(MainParams.Ia < ProtectParams.FastCurrent)//IbÐ¡ï¿½ï¿½0.8ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±
 				{
-						StartParams.Data = StartParams.Data - (StartParams.LoopData*StartParams.K1);
+						StartParams.Data = StartParams.Data - (StartParams.LoopData_slow*StartParams.K1);
 	
 						
 				}
-				else if(MainParams.Ia < ProtectParams.FastCurrent1)//IbÐ¡ÓÚ0.9±¶µÄÏÞÁ÷¶¨ÖÆÊ±
+				else if(MainParams.Ia < ProtectParams.FastCurrent1)//IbÐ¡ï¿½ï¿½0.9ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±
 				{
-						StartParams.Data = StartParams.Data - (StartParams.LoopData*StartParams.K2);
+						StartParams.Data = StartParams.Data - (StartParams.LoopData_slow*StartParams.K2);
 				}
 
 				else
 				{
-					StartParams.Data = StartParams.Data - (StartParams.LoopData/StartParams.K3);//Ib´óÓÚ0.9±¶ÏÞÁ÷¶¨ÖµÊ±£¬²½³¤³ý2
+					StartParams.Data = StartParams.Data - (StartParams.LoopData_slow/StartParams.K3);//Ibï¿½ï¿½ï¿½ï¿½0.9ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÖµÊ±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½2
 				}
 	
 											
@@ -199,9 +202,9 @@ void SoftStart(void)//1msÖ´ÐÐÖÜÆÚ
               }
                 
               else{
-               StartParams.Data = StartParams.Data - (StartParams.LoopData/StartParams.K4);
+               StartParams.Data = StartParams.Data - (StartParams.LoopData_slow/StartParams.K4);
                 }
-            }//Ib´óÓÚµÈÓÚÏÞÁ÷¶¨ÖµÊ±£¬²½³¤ËõÐ¡4±¶³ý4
+            }//Ibï¿½ï¿½ï¿½Úµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÖµÊ±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¡4ï¿½ï¿½ï¿½ï¿½4
 		
                            
         if(StartParams.Data < StartParams.Ugmin)
@@ -288,19 +291,64 @@ void SoftStart(void)//1msÖ´ÐÐÖÜÆÚ
 
     }
 	else if(StartParams.ControlMode == 4)
-		{
-			
-			StartParams.Data=StartParams.Data_remote;
-			
-			if(StartParams.Data < StartParams.Ugmin)
-			{
-				StartParams.Data = StartParams.Ugmin;
-			
-			}
+	 {
+          // è¿œç¨‹ç›®æ ‡å€¼å¿…é¡»è½åœ¨æœ‰æ•ˆèµ·åŠ¨èŒƒå›´å†…ï¼Œé¿å…æ—§å€¼/å¼‚å¸¸å€¼å¯¼è‡´è·³å˜
+          if(StartParams.LoopData == 0)
+          {
+             StartParams.LoopData = 1;
+          }
+          if(StartParams.Data_remote < StartParams.Ugmin)
+          {
+             StartParams.Data_remote = StartParams.Ugmin;
+          }
+          if(StartParams.Data_remote > StartParams.BeginVoltage)
+          {
+             StartParams.Data_remote = StartParams.BeginVoltage;
+          }
 
+          if(StartParams.Data < StartParams.Ugmin)
+          {
+           StartParams.Data = StartParams.Ugmin;
+          }
+          unsigned long target_upper = StartParams.Data_remote + StartParams.LoopData;
+          unsigned long target_lower = StartParams.Data_remote - StartParams.LoopData;
+
+         if(StartParams.FirstReachFlag == 0)
+         {
+
+            if(StartParams.Data>target_lower  && StartParams.Data<target_upper)
+              {
+                   StartParams.Data = StartParams.Data_remote;
+                   StartParams.FirstReachFlag = 1;  // ï¿½×´Îµï¿½Î»ï¿½ï¿½Ö®ï¿½ï¿½ï¿½Ù½ï¿½ï¿½ï¿½
+              }
+            else
+              {
+                              // === ï¿½×´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½LoopDataï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ===
+                   if( StartParams.Data < StartParams.Data_remote)
+                    {
+                      StartParams.Data += StartParams.LoopData;
+                     }
+                  else if(StartParams.Data > StartParams.Data_remote)
+                     {
+                      StartParams.Data -= StartParams.LoopData;
+                     }
+                  else
+                    {
+
+                    }
+
+              }
+
+         }
+        else
+          {
+           // === ï¿½×´Îµï¿½Î»ï¿½ï¿½Ö±ï¿½Ó¸ï¿½ï¿½ï¿½Ä¿ï¿½ï¿½Öµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ===
+            StartParams.Data=StartParams.Data_remote;
+          }			
+				
 				
 			StartParams.OutData = StartParams.Data >> 10;
-		}
+	  }
 
 
 
