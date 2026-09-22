@@ -34,7 +34,7 @@
 #define		UgMin			(UgMinTime * dFcyTime3 * 375)
 
 #define		MAXSTEP_TIME	2000  //2������
-#define		MINANGLE_TIME	2000  //�ѵ���С�ǶȺ�����?
+#define		MINANGLE_TIME	2000  //�ѵ���С�ǶȺ�����?
 
 //************** ϵͳIO���� **************
 #define		INPUT_START			PORTDbits.RD7	
@@ -72,12 +72,10 @@
 #define		FEEDBACK_B			PORTDbits.RD5
 #define		FEEDBACK_C			PORTDbits.RD4
 
-//************** �汾��Ϣ **************
+//************** �汾��Ϣ **************
 
 //************** �汾��Ϣ **************
 
-#define Version  2014
+#define Version  2015
 
 #endif
-
-

@@ -420,6 +420,7 @@ void Update_Modbus_Registers(void)
     unsigned int inputBits = 0;
     unsigned int outputBits = 0;
     unsigned int SystemStatusBits = 0;
+    unsigned int StartProcessBits = 0;
     unsigned int tempStatus = 0;
 
     // --- 1. 电流量 (启动/运行状态，显示真实值) ---
@@ -509,6 +510,20 @@ void Update_Modbus_Registers(void)
     Modbus_Regs[23] = AdcParams.Laststarttime;
     Modbus_Regs[24] = AdcParams.Ud;
     Modbus_Regs[25] = Modbus_CommLost;   // 通信中断标志: 1=已中断, 0=正常
+    Modbus_Regs[26] = AdcParams.delaylimit;
+
+    if(StartState.UpCarIaF == 1) StartProcessBits |= 0x0001;
+    if(StartState.UpCarIbF == 1) StartProcessBits |= 0x0002;
+    if(StartState.UpCarIcF == 1) StartProcessBits |= 0x0004;
+    if(StartState.StartNormF == 1) StartProcessBits |= 0x0008;
+    if(StartState.TurnRunF == 1) StartProcessBits |= 0x0010;
+    if(StartState.PulseF == 1) StartProcessBits |= 0x0020;
+    if(StartState.stopflag == 1) StartProcessBits |= 0x0040;
+    if(Input.Ready == 1) StartProcessBits |= 0x0080;
+    if(StartOFTOK == 1) StartProcessBits |= 0x0100;
+    if(StartState.ZeroOk == 1) StartProcessBits |= 0x0200;
+    if(MainParams.Temperature < ProtectParams.Temperature || Functionswitch.TDetection == 0) StartProcessBits |= 0x0400;
+    Modbus_Regs[27] = StartProcessBits;
 
   }
 
