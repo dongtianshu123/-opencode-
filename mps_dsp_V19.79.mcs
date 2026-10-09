@@ -2,7 +2,7 @@
 MagicCookie={0b13fe8c-dfe0-40eb-8900-6712719559a7}
 Version=1.0
 [File000]
-Location=G:\Project26\MPS\mps_dsp_20.14\demo-warehouse\ADInterrupt.o
+Location=D:\MyAIProject\MPS_DSP_20.12\demo-warehouse\ADInterrupt.o
 Folder=Intermediary
 DeviceName=dsPIC30F5011
 LanguageToolSuiteID={479DDE59-4D56-455E-855E-FFF59A3DB57E}
@@ -15,7 +15,7 @@ ToolArgsString=-g -Wall
 TraceCmdString=
 DebugOptions=
 [File001]
-Location=G:\Project26\MPS\mps_dsp_20.14\demo-warehouse\Current.o
+Location=D:\MyAIProject\MPS_DSP_20.12\demo-warehouse\Current.o
 Folder=Intermediary
 DeviceName=dsPIC30F5011
 LanguageToolSuiteID={479DDE59-4D56-455E-855E-FFF59A3DB57E}
@@ -28,7 +28,7 @@ ToolArgsString=-g -Wall
 TraceCmdString=
 DebugOptions=
 [File002]
-Location=G:\Project26\MPS\mps_dsp_20.14\demo-warehouse\DataEEPROM.o
+Location=D:\MyAIProject\MPS_DSP_20.12\demo-warehouse\DataEEPROM.o
 Folder=Intermediary
 DeviceName=dsPIC30F5011
 LanguageToolSuiteID={479DDE59-4D56-455E-855E-FFF59A3DB57E}
@@ -41,7 +41,7 @@ ToolArgsString=-g
 TraceCmdString=
 DebugOptions=
 [File003]
-Location=G:\Project26\MPS\mps_dsp_20.14\demo-warehouse\Delays.o
+Location=D:\MyAIProject\MPS_DSP_20.12\demo-warehouse\Delays.o
 Folder=Intermediary
 DeviceName=dsPIC30F5011
 LanguageToolSuiteID={479DDE59-4D56-455E-855E-FFF59A3DB57E}
@@ -54,7 +54,7 @@ ToolArgsString=-g -Wall
 TraceCmdString=
 DebugOptions=
 [File004]
-Location=G:\Project26\MPS\mps_dsp_20.14\demo-warehouse\init5011.o
+Location=D:\MyAIProject\MPS_DSP_20.12\demo-warehouse\init5011.o
 Folder=Intermediary
 DeviceName=dsPIC30F5011
 LanguageToolSuiteID={479DDE59-4D56-455E-855E-FFF59A3DB57E}
@@ -67,7 +67,7 @@ ToolArgsString=-g -Wall
 TraceCmdString=
 DebugOptions=
 [File005]
-Location=G:\Project26\MPS\mps_dsp_20.14\demo-warehouse\IO.o
+Location=D:\MyAIProject\MPS_DSP_20.12\demo-warehouse\IO.o
 Folder=Intermediary
 DeviceName=dsPIC30F5011
 LanguageToolSuiteID={479DDE59-4D56-455E-855E-FFF59A3DB57E}
@@ -80,7 +80,7 @@ ToolArgsString=-g -Wall
 TraceCmdString=
 DebugOptions=
 [File006]
-Location=G:\Project26\MPS\mps_dsp_20.14\demo-warehouse\MainCont.o
+Location=D:\MyAIProject\MPS_DSP_20.12\demo-warehouse\MainCont.o
 Folder=Intermediary
 DeviceName=dsPIC30F5011
 LanguageToolSuiteID={479DDE59-4D56-455E-855E-FFF59A3DB57E}
@@ -93,7 +93,7 @@ ToolArgsString=-g -Wall
 TraceCmdString=
 DebugOptions=
 [File007]
-Location=G:\Project26\MPS\mps_dsp_20.14\demo-warehouse\PhyVol.o
+Location=D:\MyAIProject\MPS_DSP_20.12\demo-warehouse\PhyVol.o
 Folder=Intermediary
 DeviceName=dsPIC30F5011
 LanguageToolSuiteID={479DDE59-4D56-455E-855E-FFF59A3DB57E}
@@ -106,7 +106,7 @@ ToolArgsString=-g -Wall
 TraceCmdString=
 DebugOptions=
 [File008]
-Location=G:\Project26\MPS\mps_dsp_20.14\demo-warehouse\Protect1.o
+Location=D:\MyAIProject\MPS_DSP_20.12\demo-warehouse\Protect1.o
 Folder=Intermediary
 DeviceName=dsPIC30F5011
 LanguageToolSuiteID={479DDE59-4D56-455E-855E-FFF59A3DB57E}
@@ -119,7 +119,7 @@ ToolArgsString=-g -Wall
 TraceCmdString=
 DebugOptions=
 [File009]
-Location=G:\Project26\MPS\mps_dsp_20.14\demo-warehouse\RelayFlow.o
+Location=D:\MyAIProject\MPS_DSP_20.12\demo-warehouse\RelayFlow.o
 Folder=Intermediary
 DeviceName=dsPIC30F5011
 LanguageToolSuiteID={479DDE59-4D56-455E-855E-FFF59A3DB57E}
@@ -132,7 +132,7 @@ ToolArgsString=-g -Wall
 TraceCmdString=
 DebugOptions=
 [File010]
-Location=G:\Project26\MPS\mps_dsp_20.14\demo-warehouse\T1_CTRL.o
+Location=D:\MyAIProject\MPS_DSP_20.12\demo-warehouse\T1_CTRL.o
 Folder=Intermediary
 DeviceName=dsPIC30F5011
 LanguageToolSuiteID={479DDE59-4D56-455E-855E-FFF59A3DB57E}
@@ -145,7 +145,7 @@ ToolArgsString=-g -Wall
 TraceCmdString=
 DebugOptions=
 [File011]
-Location=G:\Project26\MPS\mps_dsp_20.14\demo-warehouse\Uart1ModBus.o
+Location=D:\MyAIProject\MPS_DSP_20.12\demo-warehouse\Uart1ModBus.o
 Folder=Intermediary
 DeviceName=dsPIC30F5011
 LanguageToolSuiteID={479DDE59-4D56-455E-855E-FFF59A3DB57E}
@@ -158,7 +158,7 @@ ToolArgsString=-g -Wall
 TraceCmdString=
 DebugOptions=
 [File012]
-Location=G:\Project26\MPS\mps_dsp_20.14\demo-warehouse\Uart2.o
+Location=D:\MyAIProject\MPS_DSP_20.12\demo-warehouse\Uart2.o
 Folder=Intermediary
 DeviceName=dsPIC30F5011
 LanguageToolSuiteID={479DDE59-4D56-455E-855E-FFF59A3DB57E}
@@ -171,7 +171,7 @@ ToolArgsString=-g -Wall
 TraceCmdString=
 DebugOptions=
 [File013]
-Location=G:\Project26\MPS\mps_dsp_20.14\demo-warehouse\mps_dsp_V19.79.cof
+Location=D:\MyAIProject\MPS_DSP_20.12\demo-warehouse\mps_dsp_V19.79.cof
 Folder=Output
 DeviceName=dsPIC30F5011
 LanguageToolSuiteID={479DDE59-4D56-455E-855E-FFF59A3DB57E}
@@ -184,7 +184,7 @@ ToolArgsString=-o"$(BINDIR_)$(TARGETBASE).$(TARGETSUFFIX)" -Map="$(BINDIR_)$(TAR
 TraceCmdString=
 DebugOptions=
 [File014]
-Location=G:\Project26\MPS\mps_dsp_20.14\demo-warehouse\mps_dsp_V19.79.hex
+Location=D:\MyAIProject\MPS_DSP_20.12\demo-warehouse\mps_dsp_V19.79.hex
 Folder=Output
 DeviceName=dsPIC30F5011
 LanguageToolSuiteID={479DDE59-4D56-455E-855E-FFF59A3DB57E}

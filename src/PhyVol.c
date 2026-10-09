@@ -48,6 +48,65 @@ unsigned int interval;
 
 
 
+/* Only the explicitly selected low-voltage ramp test uses a free-running clock. */
+volatile unsigned int TestPulseActive = 0;
+
+void StopTestPulse(void)
+{
+    IEC1bits.T4IE = 0;
+    IEC1bits.T5IE = 0;
+    IEC0bits.T2IE = 0;
+    T4CONbits.TON = 0;
+    T5CONbits.TON = 0;
+    T2CONbits.TON = 0;
+    IFS1bits.T4IF = 0;
+    IFS1bits.T5IF = 0;
+    IFS0bits.T2IF = 0;
+    OUTPUT_PA = OUTPUT_PB = OUTPUT_PC = 0;
+    OUTPUT_EXTERN_TRIGGER = 0;
+    step4 = step5 = 0;
+    ICflag = ICcnt = 0;
+    actual_zero_flag = actual_zero_flag1 = 0;
+    TestPulseActive = 0;
+}
+
+static unsigned int TestPulseBlocked(void)
+{
+    if(TestPulseActive && (!StartState.Test || !StartState.PulseF ||
+       step11 != 3 || Input.Stop || Fault.Byte || MainParams.Ua >= 50))
+    {
+        if(MainParams.Ua >= 50) {Fault.Bits.UnnormalStart = 1;}
+        StopTestPulse();
+        return 1;
+    }
+    return 0;
+}
+
+void ServiceTestPulse(void)
+{
+    if(TestPulseBlocked()) {return;}
+    if(!StartState.Test || !StartState.PulseF || step11 != 3 ||
+       Input.Stop || Fault.Byte) {return;}
+    if(MainParams.Ua >= 50)
+    {Fault.Bits.UnnormalStart = 1; return;}
+    if(!TestPulseActive)
+    {
+        TestPulseActive = 1;
+        IEC1bits.IC4IE = 0;
+        IC4CONbits.ICM = 0;
+        IFS1bits.IC4IF = 0;
+        actual_zero_flag = actual_zero_flag1 = 0;
+        zcd_mgr.signal_quality = 0;
+        T4CONbits.TON = 0;
+        TMR4 = 0;
+        /* T4 ticks at 1 MHz: PR+1 ticks per period. */
+        PR4 = Functionswitch.Fre ? 16666 : 19999;
+        IFS1bits.T4IF = 0;
+        IEC1bits.T4IE = 1;
+        T4CONbits.TON = 1;
+    }
+}
+
 /**********************************计算平均间隔***********************************************/
 unsigned int calculate_average_interval(void)
 {
@@ -139,6 +198,7 @@ void InitIC( void )
 
 void InitTmr2(void)
 {
+    TestPulseActive = 0;
 	T2CON = 0;                   
     TMR2 = 0;                    
     T2CONbits.TSIDL = 0;        
@@ -209,6 +269,7 @@ void InitTmr2(void)
   
 void __attribute__((__interrupt__)) _IC4Interrupt (void)  //过零捕捉中断
 {    
+    if(StartState.Test) {IFS1bits.IC4IF = 0; return;}
     StartState.AZeroflag=1;
 	IFS1bits.IC4IF = 0;              //清零中断标志
 	IC4CONbits.ICM = 3;
@@ -259,10 +320,14 @@ void __attribute__((__interrupt__)) _IC4Interrupt (void)  //过零捕捉中断
 
 void __attribute__((__interrupt__)) _T5Interrupt(void)
 {
+    if(TestPulseBlocked()) {return;}
+
 
    
    
-	if((step4==1)&&(!INPUT_ZA)&&zcd_mgr.signal_quality)      //防抖判断  
+	if(TestPulseActive && step4==1)
+    {step4=2;}
+    else if((step4==1)&&(!INPUT_ZA)&&zcd_mgr.signal_quality)      //防抖判断  
 	{
 	
 			                               //如果是抖动
@@ -396,6 +461,8 @@ else {
 
 void __attribute__((__interrupt__)) _T2Interrupt(void)
 {
+    if(TestPulseBlocked()) {return;}
+
 	IFS0bits.T2IF=0;				//clear interrupt flag//
   
 
@@ -687,6 +754,14 @@ else if(step5 == 29)
 
 void __attribute__((__interrupt__)) _T4Interrupt(void)
 {
+    if(TestPulseBlocked()) {return;}
+    if(TestPulseActive)
+    {
+        IFS1bits.T4IF = 0;
+        zero_cross_processing();
+        return;
+    }
+
 	           
    /*
 		TMR5 = 0; 

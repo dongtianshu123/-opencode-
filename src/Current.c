@@ -27,28 +27,7 @@ unsigned int pwturnflag;
 unsigned int PULSEWidth1;//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Â»ï¿½ï¿½ï¿½
 extern unsigned int PULSEWidth;
 extern unsigned int pwturnflag;
-static unsigned int pf_angle_bypass_count;
-static unsigned char pf_angle_bypass_ready;
 
-static void UpdatePfAngleBypassConfirm(void)
-{
-    if(Protectswitch.sampletest == 1
-        && AdcParams.delaylimit > 0
-        && (unsigned int)(StartParams.Data >> 10) < AdcParams.delaylimit)
-    {
-        if(pf_angle_bypass_count < 2)
-        {pf_angle_bypass_count++;}
-    }
-    else
-    {pf_angle_bypass_count = 0;}
-
-    pf_angle_bypass_ready = (pf_angle_bypass_count >= 2);
-}
-
-static unsigned char IsPfAngleBypassReady(void)
-{
-    return pf_angle_bypass_ready;
-}
 
 void AdcDescend(void)
 {   
@@ -64,30 +43,15 @@ void AdcDescend(void)
     AdcParams.In_value=sqrt(AdcParams.siAdTemp8/AdcParams.FILTER_N1);
 
     AdcParams.Ps_value=__builtin_mulss(AdcParams.Uab_value, AdcParams.Ia_value);//ï¿½ï¿½ï¿½Ú¹ï¿½ï¿½ï¿½
-    if(AdcParams.Ps_value > 0)
-    {
-      signed long limittemp;
-      AdcParams.cos_value=(double)AdcParams.siAdTemp10/(AdcParams.FILTER_N1*AdcParams.Ps_value);
-      if(AdcParams.cos_value > 1.0)
-        {AdcParams.cos_value = 1.0;}
-      else if(AdcParams.cos_value < -1.0)
-        {AdcParams.cos_value = -1.0;}
-      AdcParams.acos_int=(signed int)(acos(AdcParams.cos_value)*100.0);
-      limittemp=__builtin_mulss(AdcParams.acos_int,3185);
-      AdcParams.delaylimit=__builtin_divsd(limittemp,100)+100;
-      AdcParams.pf_int=(signed int)(AdcParams.cos_value*100.0);
-    }
-    else
-    {
-      AdcParams.cos_value = 0;
-      AdcParams.acos_int = 0;
-      AdcParams.delaylimit = 0;
-      AdcParams.pf_int = 0;
-    }
+    AdcParams.cos_value=(double)AdcParams.siAdTemp10/(AdcParams.FILTER_N1*AdcParams.Ps_value);
+   //AdcParams.acos_int=(signed int)(acos(AdcParams.cos_value)*100.0); 
+   //limittemp=__builtin_mulss(AdcParams.acos_int,3185);
+   //AdcParams.delaylimit=__builtin_divsd(limittemp,100)+100;
+   AdcParams.pf_int=(signed int)(AdcParams.cos_value*100.0);
     
   if((MainParams.Ia> ProtectParams.RatingCurrent
 			|| MainParams.Ib> ProtectParams.RatingCurrent
-			|| MainParams.Ic> ProtectParams.RatingCurrent)&&Protectswitch.sampletest==1)            //ï¿½Ð¶Ï¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ð¶¯µï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú¶î¶¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½Öµï¿½ï¿½ï¿½ï¿½?sï¿½Ð¶ï¿½ï¿½ð¶¯¹ï¿½ï¿½ï¿½
+			|| MainParams.Ic> ProtectParams.RatingCurrent)&&Protectswitch.sampletest==1)            //ï¿½Ð¶Ï¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ð¶¯µï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú¶î¶¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½Öµï¿½ï¿½ï¿½ï¿?sï¿½Ð¶ï¿½ï¿½ð¶¯¹ï¿½ï¿½ï¿½
   {
    if(AdcParams.pf<0)
    {samcnt1++;
@@ -127,16 +91,16 @@ void AdcDescend(void)
        }
     
         
-	ulCofTemp1 = __builtin_muluu(AdcParams.CofI, AdcParams.Ia_value);  //Aï¿½ï¿½ï¿½ï¿½ï¿½?
+	ulCofTemp1 = __builtin_muluu(AdcParams.CofI, AdcParams.Ia_value);  //Aï¿½ï¿½ï¿½ï¿½ï¿?
 	MainParams.Ia = __builtin_divud(ulCofTemp1,COF_I);
     
-	ulCofTemp1 = __builtin_muluu(AdcParams.CofI, AdcParams.Ib_value);  //Bï¿½ï¿½ï¿½ï¿½ï¿½?
+	ulCofTemp1 = __builtin_muluu(AdcParams.CofI, AdcParams.Ib_value);  //Bï¿½ï¿½ï¿½ï¿½ï¿?
 	MainParams.Ib = __builtin_divud(ulCofTemp1,COF_I);
 
-	ulCofTemp1 = __builtin_muluu(AdcParams.CofI, AdcParams.Ic_value);  //Cï¿½ï¿½ï¿½ï¿½ï¿½?
+	ulCofTemp1 = __builtin_muluu(AdcParams.CofI, AdcParams.Ic_value);  //Cï¿½ï¿½ï¿½ï¿½ï¿?
 	MainParams.Ic = __builtin_divud(ulCofTemp1,COF_I);
 
-	ulCofTemp1 = __builtin_muluu(AdcParams.CofI_zero, AdcParams.In_value);  //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½?
+	ulCofTemp1 = __builtin_muluu(AdcParams.CofI_zero, AdcParams.In_value);  //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿?
 	MainParams.In = __builtin_divud(ulCofTemp1,COF_I);
 
 //	ulCofTemp1 = __builtin_muluu(AdcParams.CofI, ADI.IcOri);
@@ -179,7 +143,6 @@ void CurrentCheck(void)
 	
 	if((step11==3)&&(StartState.stopflag==0))  //ï¿½ï¿½ï¿½ï¿½ï¿½Ð»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä£Ê½ï¿½ÂºÍ·ï¿½ï¿½ï¿½Í£Ä£Ê½ï¿½Â²ï¿½ï¿½Ð¶ï¿½
 	{
-        UpdatePfAngleBypassConfirm();
 		if(MainParams.Ia> ProtectParams.RatingCurrent
 			|| MainParams.Ib> ProtectParams.RatingCurrent
 			|| MainParams.Ic> ProtectParams.RatingCurrent)
@@ -211,7 +174,7 @@ void CurrentCheck(void)
             {AdcParams.CarUpTimesIa = 0;}
         }
 
-        if(StartState.UpCarIaF)// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        if(StartState.UpCarIaF)// ¸üÐÂÀúÊ·×î´óµçÁ÷
           {
 		    if (MainParams.Ia < AdcParams.MaxIa )
 		       {
@@ -228,7 +191,7 @@ void CurrentCheck(void)
                                   PULSEWidth1=2777;
                                   if(StartParams.Data > StartParams.Ugmin)
                                      {
-                                      StartParams.Data = StartParams.Data - (StartParams.LoopData<<StartParams.K1); // Ã¿ 10ms ï¿½ï¿½Ð¡ K1ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ½ï¿½ï¿½È«ï¿½ï¿½
+                                      StartParams.Data = StartParams.Data - (StartParams.LoopData<<StartParams.K1); // Ã¿ 10ms ¼õÐ¡ K1²½³¤£¬Æ½»¬È«¿ª
                                      }
                                   else
                                      {
@@ -245,11 +208,11 @@ void CurrentCheck(void)
 					             Delay2sCnt1++;
 				              if(Delay2sCnt1 > 2&& Protectswitch.sampletest==0)
 				                {StartState.TurnRunF= 1;}
-                              if(IsPfAngleBypassReady())
+                              if(AdcParams.pf>=StartParams.cosa && Protectswitch.sampletest==1)
                                  {StartState.TurnRunF= 1;}
 				          }
 
-                      else if(IsPfAngleBypassReady())
+                      else if(AdcParams.pf>=StartParams.cosa && Protectswitch.sampletest==1)
                           {StartState.TurnRunF= 1;}
 			           	 else
 				           {
@@ -291,7 +254,7 @@ void CurrentCheck(void)
             {AdcParams.CarUpTimesIc = 0;}
         }
 
-        if(StartState.UpCarIcF)// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        if(StartState.UpCarIcF)// ¸üÐÂÀúÊ·×î´óµçÁ÷
          {
 		        if (MainParams.Ic < AdcParams.MaxIc )
 		          {
@@ -308,7 +271,7 @@ void CurrentCheck(void)
                                   PULSEWidth1=2777;
                                   if(StartParams.Data > StartParams.Ugmin)
                                      {
-                                      StartParams.Data = StartParams.Data - (StartParams.LoopData<<StartParams.K1); // Ã¿ 10ms ï¿½ï¿½Ð¡ K1ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ½ï¿½ï¿½È«ï¿½ï¿½
+                                      StartParams.Data = StartParams.Data - (StartParams.LoopData<<StartParams.K1); // Ã¿ 10ms ¼õÐ¡ K1²½³¤£¬Æ½»¬È«¿ª
                                      }
                                   else
                                      {
@@ -325,11 +288,11 @@ void CurrentCheck(void)
 					             Delay2sCnt2++;
 				              if(Delay2sCnt2 > 2&& Protectswitch.sampletest==0)
 				                {StartState.TurnRunF= 1;}
-                              if(IsPfAngleBypassReady())
+                              if(AdcParams.pf>=StartParams.cosa && Protectswitch.sampletest==1)
                                  {StartState.TurnRunF= 1;}
 				             }
 
-                         else if(IsPfAngleBypassReady())
+                         else if(AdcParams.pf>=StartParams.cosa && Protectswitch.sampletest==1)
                                {StartState.TurnRunF= 1;}
 			           	 else
 				               {
@@ -354,8 +317,6 @@ void CurrentCheck(void)
           Delay2sCnt2=0;
           AdcParams.MaxIa=0;
           AdcParams.MaxIc=0;
-          pf_angle_bypass_count=0;
-          pf_angle_bypass_ready=0;
 
     }
 	

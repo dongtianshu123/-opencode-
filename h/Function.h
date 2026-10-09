@@ -81,3 +81,6 @@ extern void Delay10ms(void);
 extern void Delay60ms(void);
 #endif 
 
+
+void ServiceTestPulse(void);
+void StopTestPulse(void);

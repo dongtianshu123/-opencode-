@@ -1,6 +1,7 @@
                                                       #include <p30F5011.h>
 #include "variable.h"	//ϵͳȫ�ֱ����������ֲ������ڶ�Ӧ�ļ�������
 #include "UserParams.h"
+#include "Function.h"
 
 #define START_DELAY_CNT 100
 #define STARTCOMPARE 50
@@ -61,6 +62,9 @@ tRelay Relay;
 
 void StartDataIni(void)
 {	
+    /* Latch test selection for this start; Ua units are 0.01 kV. */
+    StartState.Test = (lowVoltageTest == 0xaaaa &&
+                       StartParams.ControlMode == 0 && MainParams.Ua < 50);
     PULSEWidth1=600;
     pwturnflag=0;
 	StartState.PulseF = 0;
@@ -132,6 +136,7 @@ else
 }
 void StopFlow(void)
 {
+    if(TestPulseActive) {StopTestPulse();}
 	StartState.PulseF = 0;
     StartState.stopflag=0;
     Uart2.commandtest=0;

@@ -637,3 +637,5 @@ extern tzcd_mgr zcd_mgr;
 
 extern tModbus_Ctrl MB;
 #endif  
+
+extern volatile unsigned int TestPulseActive;

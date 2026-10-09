@@ -166,12 +166,11 @@ ProtectParams.intevalmin=StartParams.StartOverFre;  //当前允许起动间隔写为参数设
 
                IORead();
 
-			if(lowVoltageTest==0xaaaa && 
-		   	StartParams.ControlMode==0 &&
-		 	MainParams.Ua<30)
-			{StartState.Test = 1;}
-			else
-			{StartState.Test = 0;}
+            if(step11 == 0 || step11 == 1)
+            {
+                StartState.Test = (lowVoltageTest == 0xaaaa &&
+                    StartParams.ControlMode == 0 && MainParams.Ua < 50);
+            }
 		}
 
 		if(SysTime.Ms5)
@@ -219,6 +218,7 @@ ProtectParams.intevalmin=StartParams.StartOverFre;  //当前允许起动间隔写为参数设
 			{
 				SoftStart();
 			}
+            ServiceTestPulse();
 		}
 	}
 }
