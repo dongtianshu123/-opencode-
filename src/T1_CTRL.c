@@ -32,6 +32,8 @@ void __attribute__((__interrupt__)) _T1Interrupt(void)
 			ICflag=0;
            // OUTPUT_TRIGGER = 0;
             OUTPUT_EXTERN_TRIGGER=0;
+/* 正常路径：关闭捕获约15ms后重新开启IC4，等待真实过零。
+ * 低压测试期间不重新开启，避免真实事件打断固定测试时基。 */
             if(!StartState.Test && !TestPulseActive)
             {
                 IFS1bits.IC4IF = 0;

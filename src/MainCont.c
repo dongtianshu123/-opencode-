@@ -166,6 +166,8 @@ ProtectParams.intevalmin=StartParams.StartOverFre;  //当前允许起动间隔写为参数设
 
                IORead();
 
+/* 待机/就绪时更新低压测试选择；起动初始化再次确认并在起动期间保持。
+ * 入口：原低压测试选项+斜坡模式(ControlMode=0)+Ua<50。 */
             if(step11 == 0 || step11 == 1)
             {
                 StartState.Test = (lowVoltageTest == 0xaaaa &&
@@ -218,6 +220,8 @@ ProtectParams.intevalmin=StartParams.StartOverFre;  //当前允许起动间隔写为参数设
 			{
 				SoftStart();
 			}
+/* 检查低压测试时基的启动/退出。正常模式立即返回；
+ * 即使退出测试也继续调用，才能清理已运行的测试定时器。 */
             ServiceTestPulse();
 		}
 	}

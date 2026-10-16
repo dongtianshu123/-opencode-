@@ -60,6 +60,8 @@ extern unsigned int noPowerCnt1;
 eSysStatus SysStatus;
 tRelay Relay;
 
+/* 每次起动确认低压斜坡测试条件，后续沿用本次Test标志。
+ * 选择测试本身不会立刻发脉冲，仍须原起动流程置PulseF并进入步骤3。 */
 void StartDataIni(void)
 {	
     /* Latch test selection for this start; Ua units are 0.01 kV. */
@@ -136,6 +138,7 @@ else
 }
 void StopFlow(void)
 {
+/* 原停止流程中关闭测试专用时基及脉冲，随后执行原停止和捕获复位。 */
     if(TestPulseActive) {StopTestPulse();}
 	StartState.PulseF = 0;
     StartState.stopflag=0;

@@ -49,8 +49,12 @@ unsigned int interval;
 
 
 /* Only the explicitly selected low-voltage ramp test uses a free-running clock. */
+/* 低压测试时基运行标志。与正常运行时的“丢过零模拟接管”不同：
+ * 测试直接使用设定的50/60Hz，不需要先学习真实过零。 */
 volatile unsigned int TestPulseActive = 0;
 
+/* 停止低压测试：关闭T4时基、T5延时及T2脉冲定时器，清除输出和状态。
+ * 本函数不负责重新开启真实捕获；原StopFlow后续代码负责恢复IC4。 */
 void StopTestPulse(void)
 {
     IEC1bits.T4IE = 0;
@@ -70,6 +74,9 @@ void StopTestPulse(void)
     TestPulseActive = 0;
 }
 
+/* 仅当测试已运行时检查退出条件；返回1表示本次已关闭测试输出。
+ * 取消测试、禁止脉冲、离开起动步骤3、停止、故障或Ua达到50均退出。
+ * Ua单位为0.01kV；达到0.50kV还置异常起动故障。 */
 static unsigned int TestPulseBlocked(void)
 {
     if(TestPulseActive && (!StartState.Test || !StartState.PulseF ||
@@ -82,6 +89,11 @@ static unsigned int TestPulseBlocked(void)
     return 0;
 }
 
+/* 主循环约每10ms调用：检查测试条件，只在首次满足条件时启动T4。
+ * 正常模式Test=0时直接返回，不接管真实过零。
+ * Test=1、PulseF=1、step11=3、无停止/故障且Ua<50才允许启动。
+ * TestPulseActive防止每次调用都清零T4，否则T4无法计满一个周期。
+ * 启动后关闭IC4，清除真实事件标志；T4独立计时，函数本身不发三相脉冲。 */
 void ServiceTestPulse(void)
 {
     if(TestPulseBlocked()) {return;}
@@ -108,6 +120,8 @@ void ServiceTestPulse(void)
 }
 
 /**********************************计算平均间隔***********************************************/
+/* 正常过零使用最近4个记录的平均周期。当前没有有效样本计数，
+ * 冷启动历史未填满时平均值包含初始零值；本次只注释，不修改算法。 */
 unsigned int calculate_average_interval(void)
 {
   unsigned long sum=0;
@@ -121,6 +135,8 @@ unsigned int calculate_average_interval(void)
   return(unsigned int)(sum>>2);
 }
 /**********************************信号质量检测***********************************************/
+/* 真实捕获质量判断：当前范围固定约19.42~21.50ms，主要对应50Hz。
+ * 注意：范围外前两次仍可返回1；60Hz及恢复后的长间隔需单独验证。 */
 unsigned char check_signal_quality(unsigned int current_interval)
 { static unsigned char error_count=0;
   //频率范围检查(46.5Hz-51.5Hz,对应19420us-21500us)
@@ -144,6 +160,8 @@ unsigned char check_signal_quality(unsigned int current_interval)
 
 }
 /**********************************信号质量检测***********************************************/
+/* 真实周期被接受后，将T4从零开始计时，期限为模拟周期+1000us。
+ * 下一真实事件及时到达会再次重置T4；未到达则T4超时进入模拟接管。 */
  void reset_timer4(void)
 {
    T4CONbits.TON = 0;             //关闭定时器
@@ -155,6 +173,10 @@ unsigned char check_signal_quality(unsigned int current_interval)
 }
 
 /**********************************统一的过零处理子程序***********************************************/
+/* 三条路径共用的脉冲起点：真实IC4、正常丢信号后的T4、低压测试T4。
+ * 只有PulseF允许输出才启动T5；先等待约1.667ms(50Hz)/1.389ms(60Hz)。
+ * 设置step4=1，后续由T5装载OutData延时并与T2完成脉冲序列。
+ * 同时关闭IC4；正常模式由T1约15ms后重新使能捕获。 */
 void zero_cross_processing(void)
 {
 
@@ -267,6 +289,9 @@ void InitTmr2(void)
 }
 	
   
+/* 真实过零入口：低压测试时忽略；正常模式读取IC4BUF计算周期，
+ * 更新历史和质量，合格时刷新T4后备时基并启动统一脉冲流程。
+ * actual_zero_flag表示之后第一次T4接管需要处理1ms补偿。 */
 void __attribute__((__interrupt__)) _IC4Interrupt (void)  //过零捕捉中断
 {    
     if(StartState.Test) {IFS1bits.IC4IF = 0; return;}
@@ -318,6 +343,9 @@ void __attribute__((__interrupt__)) _IC4Interrupt (void)  //过零捕捉中断
 	return;
 }
 
+/* 触发延时与首组脉冲：测试模式直接通过step4=1，不依赖ZA电平。
+ * 正常真实信号仍按原ZA电平防抖；正常模拟接管仍要求ZA为低。
+ * 因此正常模拟接管与低压测试不是同一个分支，ZA保持高的情况需验证。 */
 void __attribute__((__interrupt__)) _T5Interrupt(void)
 {
     if(TestPulseBlocked()) {return;}
@@ -363,6 +391,8 @@ void __attribute__((__interrupt__)) _T5Interrupt(void)
    {
         TMR5 = 0;                               //如果不是抖动
 		PR5 = StartParams.OutData;       	     //装载触发角延时
+/* 正常丢信号首次接管比预计真实事件晚1ms，此处从触发延时减去1ms。
+ * 当前没有OutData<1000的下限处理；本次保留原算法。 */
         if(actual_zero_flag1==1)
           {
            actual_zero_flag1=0;
@@ -752,6 +782,11 @@ else if(step5 == 29)
     return;
 }   
 
+/* T4分两种用途：
+ * 1.TestPulseActive=1：固定50/60Hz低压测试，每周期直接启动统一流程并返回。
+ * 2.否则：保留原丢过零接管算法，沿用先前学习的模拟周期。
+ * 首次正常接管发生在周期+1ms；下一间隔减1ms，并标记T5补偿。
+ * 真实捕获恢复且被质量判断接受后，会再次重置T4并由IC4触发。 */
 void __attribute__((__interrupt__)) _T4Interrupt(void)
 {
     if(TestPulseBlocked()) {return;}

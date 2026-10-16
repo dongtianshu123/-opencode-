@@ -122,7 +122,7 @@ Data EEPROM Memory  [Origin = 0x7ffc00, Length = 0x400]
 
 section                    address   length (PC units)   length (bytes) (dec)
 -------                    -------   -----------------   --------------------
-_033703f06aca027f         0x7ffc00               0x100           0x100  (256)
+_033613f06ad1c7ab         0x7ffc00               0x100           0x100  (256)
 
                         Total data EEPROM used (bytes):          0x100  (256) 25%
 
@@ -2772,8 +2772,8 @@ __c30_signature
  .isr             0x005e8c          0x2 default_isr
                   0x005e8c                  _DefaultInterrupt
 
-_033703f06aca027f
+_033613f06ad1c7ab
                     0xfc00        0x100 load address 0x7ffc00  
- _033703f06aca027f
+ _033613f06ad1c7ab
                     0xfc00        0x100 MainCont.o
                     0xfc00                  EPConfigS
