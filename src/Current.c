@@ -4,7 +4,7 @@
 #include "math.h"
 
 #define COF_U 780
-#define COF_I 161// KZX 3.0/3.1 -161  KZX 3.3/3.4 -77
+#define COF_I 77// KZX 3.0/3.1 -161  KZX 3.3/3.4 -77
 #define COF_IN 165
 #define COF_TEMPRATURE 2000
 #define	I_DECREASE		100
