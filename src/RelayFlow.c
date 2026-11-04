@@ -338,7 +338,8 @@ void RelayFlow(void)
                  }
 
 				
-				if(Input.Start)
+				if(Input.Start && !Input.Stop &&
+                   (Functionswitch.singlestart || INPUT_STOP))
 				{   
                     if(Functionswitch.Contactor==1)
                     {Relay.Scc=1;} //�𶯽Ӵ����պ�����

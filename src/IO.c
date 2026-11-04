@@ -58,7 +58,7 @@ void IORead(void) //10ms
  
    if(Functionswitch.singlestart==0)
    {
- 	if(!INPUT_START)
+ 	if(!INPUT_START && INPUT_STOP && !Input.Stop)
 	{
 		inputStartCnt2 = 0;
 		inputStartCnt1++;
