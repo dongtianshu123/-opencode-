@@ -12,6 +12,12 @@ if '--baseline' in sys.argv:
 source = '\n'.join(x for x in source.splitlines() if not x.startswith('#include'))
 source = source[:source.index('if(!INPUT_READY)')] + '\n}\n'
 source = re.sub(r'/\*.*?\*/|//[^\n]*', '', source, flags=re.S)
+relay = (ROOT/'src/RelayFlow.c').read_bytes().decode('latin1')
+guard = re.search(r'if\((Input.Start && !Input.Stop.*?)\)\s*\{', relay, re.S)[1]
+source += '\nunsigned int CanStart(void) { return '+guard+'; }\n'
+if 'StartReleaseRequired' in relay:
+    cancel = re.search(r'    if\(Functionswitch.singlestart && INPUT_START && step11 == 2\)\s*Input.Stop = 1;', relay)[0]
+    source += '\nvoid CancelDelay(void) { '+cancel+' }\n'
 cases = r'''
 unsigned int i;
 Functionswitch.singlestart = 0;
@@ -28,9 +34,10 @@ if(!Input.Start) return 2;
 extra = ROOT/'tests/start_stop_extra.inc'
 if extra.exists(): cases += extra.read_text()
 harness = r'''
-typedef struct { unsigned int Start, Stop; } tInput;
-struct { unsigned int singlestart; } Functionswitch;
+typedef struct { unsigned int Start, Stop, Ready; } tInput;
+struct { unsigned int singlestart, FBstart; } Functionswitch;
 unsigned int step11, x1, x2;
+struct { unsigned int SaveParams[62]; } MainParams;
 #define INPUT_START x1
 #define INPUT_STOP x2
 SOURCE

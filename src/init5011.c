@@ -234,10 +234,7 @@ else
   {Functionswitch.stoptrip=0;}
 
  int  temp3=MainParams.SaveParams[29]&0x0008; //单点起动压板
-if (temp3==0x0008)
-  {Functionswitch.singlestart=1;}
-else
-  {Functionswitch.singlestart=0;}
+ApplyStartMode(temp3 == 0x0008);
 
  int  temp4=MainParams.SaveParams[29]&0x0010; //温度检测
 if (temp4==0x0010)

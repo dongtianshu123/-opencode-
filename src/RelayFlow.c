@@ -263,6 +263,9 @@ void RelayFlow(void)
      * - RunOpenPulse() 必须�?return 前调用：RequestRunOpenPulse() 只设标志位，
      *   RunOpenPulse() 才是真正执行分闸脉冲时序的函数，缺少会导致故障时接触器无法断开
      */
+    /* Cancel single-wire start delay before any gate pulse can be enabled. */
+    if(Functionswitch.singlestart && INPUT_START && step11 == 2)
+        Input.Stop = 1;
     if(Fault.Byte != 0)
     {
         if(step11 != 7)
@@ -289,7 +292,8 @@ void RelayFlow(void)
        else
         {
    	        if (Uart2.commandreset==1)
-              {ProtectParams.faultflag=0;
+              {ResetStartCommands();
+               ProtectParams.faultflag=0;
                Relay.Sco=1;
                Fault.Byte=0;
                Uart2.commandreset=0;
@@ -338,8 +342,9 @@ void RelayFlow(void)
                  }
 
 				
-				if(Input.Start && !Input.Stop &&
-                   (Functionswitch.singlestart || INPUT_STOP))
+				if(Input.Start && !Input.Stop && INPUT_STOP && !StartReleaseRequired &&
+                   Input.Ready && !Functionswitch.FBstart &&
+                   (!Functionswitch.singlestart || !INPUT_START))
 				{   
                     if(Functionswitch.Contactor==1)
                     {Relay.Scc=1;} //�𶯽Ӵ����պ�����
@@ -425,7 +430,8 @@ void RelayFlow(void)
   else if (step11==7)  //����
      {
    	   if (Uart2.commandreset==1)
-         {ProtectParams.faultflag=0;
+         {ResetStartCommands();
+               ProtectParams.faultflag=0;
           Relay.Sco=1;
           Fault.Byte=0;
           Uart2.commandreset=0;

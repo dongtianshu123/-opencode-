@@ -84,3 +84,7 @@ extern void Delay60ms(void);
 
 void ServiceTestPulse(void);
 void StopTestPulse(void);
+
+extern unsigned int StartReleaseRequired;
+extern void ResetStartCommands(void);
+extern void ApplyStartMode(unsigned int requested);

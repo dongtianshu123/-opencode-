@@ -52,130 +52,82 @@ unsigned int		OUTPUT_EXTERN_TRIP;
 unsigned int        OUTPUT_NO_USE;
 unsigned int        OUTPUT_EXTERN_TRIGGER;
 
-tInput  Input; 
-void IORead(void) //10ms
-{   
- 
-   if(Functionswitch.singlestart==0)
-   {
- 	if(!INPUT_START && INPUT_STOP && !Input.Stop)
-	{
-		inputStartCnt2 = 0;
-		inputStartCnt1++;
-		if(inputStartCnt1 > 10)
-		{	
-			inputStartCnt1 = 0;
-			Input.Start = 1;
-            Input.Stop = 0;
-		}		
-	}
-    else
-   {
-     inputStartCnt1=0;
-     
-    }
+tInput  Input;
+unsigned int StartReleaseRequired = 1;
+static unsigned int startReleaseCnt;
 
-    
-     
-/*******************************************/
-	if(!INPUT_STOP)
-	{
-		inputStopCnt2 = 0;
-		inputStopCnt1++;
-		if(inputStopCnt1 > 10)
-		{	
-			inputStopCnt1 = 0;
-			Input.Stop = 1;
-            Input.Start = 0;
-		}		
-	}
-    else
-   {
-    inputStopCnt1 = 0;
-   }
-	
- }
-
-else
+void ResetStartCommands(void)
 {
-
-
-   if ((!INPUT_START)==1 && step11==1)
-   {	
-		inputStartCnt3++;
-     	if(inputStartCnt3 > 5)
-		{	
-			inputStartCnt3 = 0;
-			Input.Start = 1;
-            Input.Stop = 0;
-            
-		}	
-    }
-   else
-   {inputStartCnt3 = 0;}
-
-   if ((!INPUT_START)==0 && step11>=3&&step11<=10)
-   {	
-		inputStopCnt3++;
-     	if(inputStopCnt3 > 5)
-		{	
-			inputStopCnt3 = 0;
-			Input.Stop = 1;
-            Input.Start = 0;
-            step1=0;
-		}	
-    }
-   else
-   {inputStopCnt3 = 0;}
-
-    	if(Input.Start == 1)
-	{
-		inputStartCnt3 = 0;
-		inputStartCnt4++;
-		if(inputStartCnt4 > 5)
-		{	
-			inputStartCnt4 = 0;
-			Input.Start = 0;
-            
-		}		
-	 }
-    	if(Input.Stop == 1)
-	{
-		inputStopCnt3 = 0;
-		inputStopCnt4++;
-		if(inputStopCnt4 > 5)
-		{	
-			inputStopCnt4 = 0;
-			Input.Stop = 0;
-		}		
-	}
-
-  
+    Input.Start = Input.Stop = 0;
+    inputStartCnt1 = inputStartCnt2 = inputStartCnt3 = inputStartCnt4 = 0;
+    inputStopCnt1 = inputStopCnt2 = inputStopCnt3 = inputStopCnt4 = 0;
+    startReleaseCnt = 0;
+    StartReleaseRequired = 1;
 }
 
+void ApplyStartMode(unsigned int requested)
+{
+    /* Apply only in WAIT/READY; retain a running cycle's input semantics. */
+    if((step11 == 0 || step11 == 1) &&
+       Functionswitch.singlestart != requested)
+    {
+        Functionswitch.singlestart = requested;
+        ResetStartCommands();
+    }
+}
 
-	if(Input.Start == 1)
-	{
-		inputStartCnt1 = 0;
-		inputStartCnt2++;
-		if(inputStartCnt2 > 5)
-		{	
-			inputStartCnt2 = 0;
-			Input.Start = 0;
-            
-		}		
-	 }
-   if(Input.Stop == 1)
-	{
-		inputStopCnt1 = 0;
-		inputStopCnt2++;
-		if(inputStopCnt2 > 10)
-		{	
-			inputStopCnt2 = 0;
-			Input.Stop = 0;
-		}		
-	}
-/*******************************************/
+void IORead(void) /* Called by the 100 ms task. */
+{
+    unsigned int stopHeld;
+    ApplyStartMode((MainParams.SaveParams[29] & 0x0008) != 0);
+    if(step11 == 7) ResetStartCommands();
+    if(StartReleaseRequired)
+    {
+        Input.Start = 0;
+        if(INPUT_START && (step11 == 0 || step11 == 1))
+        {
+            if(++startReleaseCnt >= 6) StartReleaseRequired = 0;
+        }
+        else startReleaseCnt = 0;
+    }
+
+    /* X2 is a stop input in BOTH modes. Never clear a held stop for start. */
+    stopHeld = !INPUT_STOP || (Functionswitch.singlestart && INPUT_START &&
+                              step11 >= 2 && step11 != 7);
+    if(stopHeld)
+    {
+        Input.Start = 0;
+        inputStartCnt1 = inputStartCnt3 = 0;
+        if(inputStopCnt1 < 11) inputStopCnt1++;
+        if(inputStopCnt1 >= (Functionswitch.singlestart ? 6 : 11))
+            Input.Stop = 1;
+        inputStopCnt2 = 0;
+    }
+    else
+    {
+        inputStopCnt1 = 0;
+        if(Input.Stop && ++inputStopCnt2 >= 11)
+        {
+            Input.Stop = 0;
+            inputStopCnt2 = 0;
+        }
+        if(!StartReleaseRequired && !INPUT_START && !Input.Stop &&
+           (!Functionswitch.singlestart || step11 == 1))
+        {
+            if(++inputStartCnt1 >= (Functionswitch.singlestart ? 6 : 11))
+            {
+                inputStartCnt1 = 0;
+                inputStartCnt2 = 0;
+                Input.Start = 1;
+            }
+        }
+        else inputStartCnt1 = 0;
+    }
+    if(Input.Start && ++inputStartCnt2 >= 6)
+    {
+        inputStartCnt2 = 0;
+        Input.Start = 0;
+    }
 	if(!INPUT_READY)
 	{
 		inputReadyCnt2 = 0;
