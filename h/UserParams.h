@@ -76,7 +76,7 @@
 
 //************** �汾��Ϣ **************
 
-#define Version  2015
+#define Version  2018
 
 #endif
 
